@@ -32,3 +32,5 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 - Chưa xác minh học thuật 1.000/1.000 câu. Thiếu tài liệu gốc, tiếp tục phần có thể làm độc lập. P05 chỉ tổng hợp sau khi nhận đủ bốn handoff cùng phiên bản.
 - A quản lý file này. Mỗi nhánh phụ chỉ ghi trong phạm vi được giao. Khi nhận handoff, ghi ngày, SHA, phạm vi đã kiểm/tổng, S0–S3, bằng chứng, phần còn thiếu và bước tiếp theo.
 - Trước khi phát hành sau này, loại docs, tools và audits khỏi artifact. Workflow hiện đóng gói cả repo.
+
+- Worktrees đã tạo từ 15d8f1764177b3e3c8a19886889d28c64c74047: _worktrees/p01-theory, _worktrees/p02-numeric, _worktrees/p03-style, _worktrees/p04-coverage.
