@@ -18,3 +18,7 @@
 P05 style audit flags 557 as S2 due to unequal option length and a single explicit mapping. It flags 287 as S2 due to the universal claim about adding an out-of-vocabulary word. P09 roadmap identifies 466, 720, and 918 as candidate replacements. Original source labels in bank.json point to course PDFs whose pages were not available in this checkout. Therefore the official links above support the concepts, while claims tied to the course’s exact page numbers remain **needs-source** until those PDFs are supplied. No evidence was found that 287’s fixed-vocabulary behavior or 557’s permutation check is blocked.
 
 **Overall** `PASS` for all five concept checks, with the source-page limitation recorded as an issue. No deployment, web edit, or commit was performed.
+
+## Independent review correction
+
+The first draft misstated the ε=2 core set. The correct ε=2 cores are 3, 12 and 13, with 6 and 8 as noise. At ε=3, 14 is also core. The least-integer result ε=3 is unchanged. This correction was checked against the ten values in Q466's table and the DBSCAN definitions cited above.
