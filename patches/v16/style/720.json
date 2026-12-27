@@ -1,0 +1,34 @@
+{
+  "id": 720,
+  "base_bank_sha256": "057c651d49304d96dbfc65220bec2a19eda65eb78eee7faad44dd2fd561cc9d6",
+  "version": "16.1",
+  "issue": "P03-S2-720",
+  "reason": "Tối ưu lift với ràng buộc biên của bảng giao dịch.",
+  "sources": [
+    "association-pattern-mining.pdf · tr. 14–16",
+    "association-pattern-mining.pdf · tr. 73–74"
+  ],
+  "evidence": "reports/v16/RESEARCH.md",
+  "before": {
+    "q": "Trong 120 giỏ hàng, có 48 giỏ chứa A, 60 giỏ chứa B và 30 giỏ chứa cả hai. Nếu giữ nguyên tổng số giỏ và hai số đếm 48 và 60, số giỏ chứa cả A và B phải tăng thêm bao nhiêu để lift của luật A → B bằng 1,5?",
+    "a": 6,
+    "formula": "Lift(A → B) là tỷ số giữa số giỏ có cả hai mặt hàng và số giỏ kỳ vọng nếu hai mặt hàng độc lập. Số kỳ vọng bằng n(A) × n(B)/N, với N là tổng số giỏ.",
+    "steps": [
+      "Số giỏ chung khi giả định độc lập là 48 × 60/120 = 24.",
+      "Để đạt lift bằng 1,5 thì số giỏ chung cần có là 1,5 × 24 = 36.",
+      "Hiện đã có 30 giỏ chung. Số cần tăng thêm là 36 − 30 = 6 giỏ."
+    ],
+    "e": "Lift(A → B) là tỷ số giữa số giỏ có cả hai mặt hàng và số giỏ kỳ vọng nếu hai mặt hàng độc lập. Số kỳ vọng bằng n(A) × n(B)/N, với N là tổng số giỏ.\nSố giỏ chung khi giả định độc lập là 48 × 60/120 = 24.\nĐể đạt lift bằng 1,5 thì số giỏ chung cần có là 1,5 × 24 = 36.\nHiện đã có 30 giỏ chung. Số cần tăng thêm là 36 − 30 = 6 giỏ."
+  },
+  "after": {
+    "q": "Trong 120 giỏ hàng, 48 giỏ có A, 60 giỏ có B và 30 giỏ có cả hai. Có thể phân bố lại hai mặt hàng giữa các giỏ, giữ nguyên tổng số giỏ và số giỏ chứa từng mặt hàng. Lift lớn nhất có thể đạt của luật A → B bằng bao nhiêu?",
+    "a": 2,
+    "formula": "Gọi x là số giỏ chung sau khi phân bố lại, N là tổng số giỏ. Lift = xN / [n(A) × n(B)], với n(A), n(B) là hai số đếm cố định.",
+    "steps": [
+      "Thay số được lift = 120x / (48 × 60) = x/24. Lift tăng theo x.",
+      "Số giỏ chung không vượt quá 48. Có thể đạt 48 bằng cách cho cả 48 giỏ có A đều chứa B, thêm 12 giỏ chỉ có B và 60 giỏ không có mặt hàng nào trong hai mặt hàng này.",
+      "Lift lớn nhất là 48/24 = 2. Số 30 chỉ mô tả giao ban đầu. Nhập 2."
+    ],
+    "e": "Gọi x là số giỏ chung sau khi phân bố lại, N là tổng số giỏ. Lift = xN / [n(A) × n(B)], với n(A), n(B) là hai số đếm cố định.\nThay số được lift = 120x / (48 × 60) = x/24. Lift tăng theo x.\nSố giỏ chung không vượt quá 48. Có thể đạt 48 bằng cách cho cả 48 giỏ có A đều chứa B, thêm 12 giỏ chỉ có B và 60 giỏ không có mặt hàng nào trong hai mặt hàng này.\nLift lớn nhất là 48/24 = 2. Số 30 chỉ mô tả giao ban đầu. Nhập 2."
+  }
+}

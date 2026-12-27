@@ -1,0 +1,33 @@
+{
+  "id": 918,
+  "base_bank_sha256": "057c651d49304d96dbfc65220bec2a19eda65eb78eee7faad44dd2fd561cc9d6",
+  "version": "16.1",
+  "issue": "P03-S2-918",
+  "reason": "Xác định ngưỡng đảo chiều bất đẳng thức của khoảng cách tiếp cận.",
+  "sources": [
+    "Book2-DataMiningTheTextbook.pdf · tr. 276–278"
+  ],
+  "evidence": "reports/v16/RESEARCH.md",
+  "before": {
+    "q": "Bảng dưới đây liệt kê toàn bộ láng giềng của p khi k = 3. Với mỗi điểm q, dₖ(q) là khoảng cách đến láng giềng gần thứ k của q. Khoảng cách tiếp cận được tính theo R(p,q) = max{d(p,q), dₖ(q)}. Biết dₖ(p) = 5, hãy tính hiệu R(p,a) − R(a,p).",
+    "a": 1,
+    "formula": "Khoảng cách tiếp cận R(p,q) = max{d(p,q), dₖ(q)}. Khi đi từ p tới q, ta lấy khoảng cách thứ k của điểm đích q.",
+    "steps": [
+      "Theo chiều p đến a, điểm đích là a. Ta có d(p,a) = 2 và dₖ(a) = 6 nên R(p,a) = max{2, 6} = 6.",
+      "Theo chiều ngược lại, điểm đích là p. Khoảng cách giữa hai điểm vẫn là 2 nhưng dₖ(p) = 5 nên R(a,p) = max{2, 5} = 5.",
+      "Hiệu theo đúng thứ tự đề bài là 6 − 5 = 1. Hai khoảng cách tiếp cận không nhất thiết đối xứng."
+    ],
+    "e": "Khoảng cách tiếp cận R(p,q) = max{d(p,q), dₖ(q)}. Khi đi từ p tới q, ta lấy khoảng cách thứ k của điểm đích q.\nTheo chiều p đến a, điểm đích là a. Ta có d(p,a) = 2 và dₖ(a) = 6 nên R(p,a) = max{2, 6} = 6.\nTheo chiều ngược lại, điểm đích là p. Khoảng cách giữa hai điểm vẫn là 2 nhưng dₖ(p) = 5 nên R(a,p) = max{2, 5} = 5.\nHiệu theo đúng thứ tự đề bài là 6 − 5 = 1. Hai khoảng cách tiếp cận không nhất thiết đối xứng."
+  },
+  "after": {
+    "q": "Cho R(p,q) = max{d(p,q), dₖ(q)}, trong đó dₖ(q) là khoảng cách đến láng giềng thứ k của q. Với k = 3, dₖ(p) = 5 và d(p,a) = d(a,p) như bảng, chỉ xét biểu thức khi thay giá trị 6 ở ô dₖ(a) bằng biến x. Số nguyên dương x nhỏ nhất để R(p,a) > R(a,p) là bao nhiêu?",
+    "a": 6,
+    "formula": "Khoảng cách tiếp cận lấy cực đại giữa khoảng cách hai điểm và khoảng cách thứ k tại điểm đích. Chỉ thay x trong biểu thức, không tính lại mật độ.",
+    "steps": [
+      "Ở hàng a, d(p,a) = 2. Theo chiều từ a về p, R(a,p) = max{2, 5} = 5.",
+      "Theo chiều từ p đến a, R(p,a) = max{2, x}. Vì 2 < 5 nên max{2, x} > 5 khi và chỉ khi x > 5.",
+      "Tại x = 5 hai chiều bằng nhau. Số nguyên nhỏ nhất thỏa bất đẳng thức nghiêm là 6. Nhập 6."
+    ],
+    "e": "Khoảng cách tiếp cận lấy cực đại giữa khoảng cách hai điểm và khoảng cách thứ k tại điểm đích. Chỉ thay x trong biểu thức, không tính lại mật độ.\nỞ hàng a, d(p,a) = 2. Theo chiều từ a về p, R(a,p) = max{2, 5} = 5.\nTheo chiều từ p đến a, R(p,a) = max{2, x}. Vì 2 < 5 nên max{2, x} > 5 khi và chỉ khi x > 5.\nTại x = 5 hai chiều bằng nhau. Số nguyên nhỏ nhất thỏa bất đẳng thức nghiêm là 6. Nhập 6."
+  }
+}

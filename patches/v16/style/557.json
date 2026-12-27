@@ -1,0 +1,43 @@
+{
+  "id": 557,
+  "base_bank_sha256": "057c651d49304d96dbfc65220bec2a19eda65eb78eee7faad44dd2fd561cc9d6",
+  "version": "16.1",
+  "issue": "P03-S2-557",
+  "reason": "Kiểm tra song ánh giữa nhãn cụm thay vì nhận diện phương án có ánh xạ.",
+  "sources": [
+    "data-clustering.pdf · tr. 55–58"
+  ],
+  "evidence": "reports/v16/RESEARCH.md",
+  "before": {
+    "q": "Hai lần chạy K-means trên cùng năm điểm theo cùng thứ tự cho hai dãy nhãn (1, 1, 2, 2, 3) và (3, 3, 1, 1, 2). Phép kiểm tra nào đủ để xác nhận hai cách phân cụm chỉ khác nhau ở tên cụm?",
+    "o": [
+      "So sánh hai tổng SSE.",
+      "So sánh số cụm không rỗng.",
+      "Đổi tên đồng thời các cụm của lần đầu theo 1→3, 2→1, 3→2 rồi so từng vị trí.",
+      "So sánh bộ kích thước đã sắp xếp."
+    ],
+    "idea": "Tên cụm là ký hiệu tùy ý. Nếu một phép đổi tên một-một áp dụng nhất quán cho cả năm vị trí biến dãy thứ nhất thành dãy thứ hai thì các điểm cùng cụm vẫn giữ nguyên nhóm.",
+    "why": [
+      "Nhiều phân hoạch khác nhau có thể đạt cùng SSE.",
+      "Cùng số cụm chưa cho biết điểm nào đi cùng nhau.",
+      "Ánh xạ là song ánh và biến toàn bộ dãy đầu thành dãy sau.",
+      "Đổi chỗ hai điểm giữa các cụm vẫn giữ nguyên kích thước."
+    ]
+  },
+  "after": {
+    "q": "Hai lần chạy K-means trên cùng năm điểm theo cùng thứ tự cho các nhãn (1, 1, 2, 2, 3) và (3, 3, 1, 1, 2). Đổi tên đồng thời các nhãn của lần đầu theo quy tắc nào để khớp lần sau ở mọi vị trí?",
+    "o": [
+      "1 → 2, 2 → 3, 3 → 1",
+      "1 → 3, 2 → 2, 3 → 1",
+      "1 → 3, 2 → 1, 3 → 2",
+      "1 → 1, 2 → 3, 3 → 2"
+    ],
+    "idea": "Ghép hai nhãn tại cùng vị trí. Mỗi nhãn cũ phải đi tới đúng một nhãn mới và hai nhãn cũ khác nhau không được trùng đích.",
+    "why": [
+      "Đây là phép đổi ngược từ lần sau về lần đầu. Điểm đầu tiên phải có nhãn 3, không phải 2.",
+      "Hai điểm đầu khớp nhưng nhãn 2 của điểm thứ ba cần đổi thành 1.",
+      "Hai điểm đầu chuyển thành 3, hai điểm kế tiếp thành 1, điểm cuối thành 2. Cả năm vị trí đều khớp.",
+      "Chỉ đổi chỗ 2 và 3 giữ nguyên nhãn 1 ở hai điểm đầu, trái với kết quả lần sau."
+    ]
+  }
+}

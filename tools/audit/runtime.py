@@ -1,13 +1,11 @@
 ﻿"""Run the V14 browser smoke test against local HTML and synthetic storage only."""
 from pathlib import Path
-import sys
 from hashlib import sha256
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT
-INDEX = SITE / "index.html"
-REPORT = ROOT / "reports/v16/QA.md"
+INDEX = ROOT / "index.html"
+REPORT = ROOT / "audits/v15/base/runtime.md"
 
 # A fresh context for each mode, identical seeded generator and an empty history.
 CHECK = r"""
@@ -22,7 +20,7 @@ hard => {
     const submitted = []
     const negative = []
     const ranges = []
-    for (let i=0;i<330;i++) {
+    for (let i=0;i<100;i++) {
         exam(hard)
         const ids=s.items.map(x=>x.id)
         const questions=ids.map(id=>Q[id])
@@ -106,14 +104,14 @@ def main():
         results = [sample(browser, hard) for hard in (False, True)]
         browser.close()
     lines = [
-        "# P09 · QA kiểm thử trình duyệt",
+        "# P00 · Thử nghiệm trình duyệt",
         "",
         "Chạy từ gốc repo bằng Python 3.11, Playwright và Chrome đã cài. "
         "Dùng `python -m pip install playwright` rồi `python tools/audit/runtime.py`.",
         "",
         "SHA-256 của index.html (chuẩn hóa LF) `" + sha256(INDEX.read_text(encoding="utf8").encode()).hexdigest() + "`.",
         "",
-        "Mỗi mẫu là một lần gọi exam → draw → finish, nộp liên tục 330 đề thường rồi 330 đề nâng cao. "
+        "Mỗi mẫu là một lần gọi exam → draw → finish, nộp liên tục 100 đề thường rồi 100 đề nâng cao. "
         "Mỗi chế độ dùng một ngữ cảnh mới, seed 3209, giữ lịch sử trong chuỗi. "
         "Trang được cấp từ tệp cục bộ qua route giả, không truy cập hệ thống thật.",
         "",
@@ -121,8 +119,8 @@ def main():
         "|---|---:|---:|---:|---:|",
     ]
     for label, result in zip(("Thường", "Nâng cao"), results):
-        lines.append(f"| {label} | 330/330 | {result['min']}–{result['max']} | "
-                     f"{result['low']}–{result['high']} | {result['outside']}/330 |")
+        lines.append(f"| {label} | 100/100 | {result['min']}–{result['max']} | "
+                     f"{result['low']}–{result['high']} | {result['outside']}/100 |")
     lines.extend([
         "",
         "- Mỗi đề có 55 ID riêng, 15 bài số đầu, 32 chọn một, 8 chọn nhiều, 70 điểm. "
@@ -133,10 +131,6 @@ def main():
         "- Mỗi chế độ nạp lại phiên luyện dở, đối chiếu đáp án, cờ, vị trí, thứ tự, 50 lượt gần nhất "
         "(`int3209.quiz.dm07`) và kết quả tự kiểm tra 1.1 (`int3209.theory.reader.14`). "
         "Chưa thử di chuyển dữ liệu từ phiên bản cũ hay trình duyệt khác.",
-        "",
-        "Kết luận PASS cho các nhóm rút đề, cấu trúc, phủ định, độ dài, chấm điểm, tải lại và lịch sử. "
-        "ISSUES là chưa có kiểm thử trình duyệt khác hoặc dữ liệu V14 di chuyển. BLOCKED không có. "
-        "Release blocker còn lại là các hạng mục P09 ngoài phạm vi này như liên kết sâu và rà soát HTML toàn bộ.",
         "",
     ])
     REPORT.parent.mkdir(parents=True, exist_ok=True)

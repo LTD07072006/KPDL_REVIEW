@@ -1,0 +1,43 @@
+{
+  "id": 287,
+  "base_bank_sha256": "057c651d49304d96dbfc65220bec2a19eda65eb78eee7faad44dd2fd561cc9d6",
+  "version": "16.1",
+  "issue": "P03-S2-287",
+  "reason": "Phân biệt tần suất với số tọa độ khác 0 khi gặp từ ngoài từ điển.",
+  "sources": [
+    "8. NLP.pdf · tr. 36–40"
+  ],
+  "evidence": "reports/v16/RESEARCH.md",
+  "before": {
+    "q": "Ta biểu diễn câu “mèo đuổi chó” bằng mô hình túi từ với từ điển theo thứ tự [mèo, đuổi, chó]. Hệ thống chuyển chữ hoa thành chữ thường, đếm số lần xuất hiện của từng từ và bỏ qua các từ ngoài từ điển. Chọn tất cả các phát biểu ĐÚNG.",
+    "o": [
+      "“Chó đuổi mèo” và câu gốc khác vai tác thể nhưng cùng vector.",
+      "“Mèo đuổi mèo” có tổng số đếm bằng ba dù chỉ hai chiều khác 0.",
+      "Thêm một từ ngoài từ điển luôn làm tăng số chiều khi từ điển cố định.",
+      "Bỏ từ “đuổi” khỏi câu gốc làm chiều thứ hai bằng 0."
+    ],
+    "idea": "Túi từ chỉ lưu số lần từng từ xuất hiện theo thứ tự cố định của từ điển. Vì thế “mèo đuổi chó” và “chó đuổi mèo” đều cho (1, 1, 1) dù nghĩa khác nhau.",
+    "why": [
+      "Đảo chủ thể và đối tượng vẫn cho (1,1,1).",
+      "Có hai lần mèo và không có chó, cho (2,1,0).",
+      "Từ điển cố định có ba mục. Từ nằm ngoài từ điển bị bỏ qua nên số chiều của vector vẫn bằng ba.",
+      "Thiếu từ đuổi nên chiều thứ hai bằng 0."
+    ]
+  },
+  "after": {
+    "q": "Mô hình túi từ đếm số lần xuất hiện theo từ điển [mèo, đuổi, chó], bỏ qua từ ngoài từ điển và không phân biệt chữ hoa với chữ thường. Từ câu “Mèo đuổi chó”, xét riêng từng thay đổi sau. Chọn tất cả nhận định ĐÚNG.",
+    "o": [
+      "Đảo thành “Chó đuổi mèo” cho cùng vectơ đếm.",
+      "Đổi “chó” thành “mèo” cho tổng số đếm bằng 3.",
+      "Đổi “chó” thành “cá” cho ba tọa độ khác 0.",
+      "Bỏ “đuổi” làm tọa độ thứ hai giảm đi một đơn vị."
+    ],
+    "idea": "Câu gốc cho (1, 1, 1). Đếm theo từng mục của từ điển sau mỗi thay đổi, rồi phân biệt tổng tần suất với số mục có tần suất dương.",
+    "why": [
+      "Đảo trật tự không đổi số lần xuất hiện của từng từ. Vectơ vẫn là (1, 1, 1).",
+      "Hai lần “mèo” và một lần “đuổi” cho (2, 1, 0). Tổng bằng 3 dù chỉ có hai tọa độ dương.",
+      "“Cá” không được đếm. Vectơ (1, 1, 0) có ba tọa độ nhưng chỉ hai tọa độ khác 0.",
+      "Tọa độ thứ hai đếm từ “đuổi”. Bỏ từ này làm giá trị giảm từ 1 xuống 0."
+    ]
+  }
+}
