@@ -1,14 +1,14 @@
-﻿# INT3209 · Theo dõi 20 phase
+# INT3209 · Theo dõi 20 phase
 
 Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](docs/INT3209-KPDL-Context-V14.md)
 
 | Phase | Mốc | Công việc | Phụ thuộc và chủ trì | Trạng thái | Bằng chứng hoặc giao việc |
 |---|---|---|---|---|---|
 | P00 | V15 | Chốt phiên bản và tạo bộ kiểm tra nền | Mã nguồn · A | Hoàn thành | [Báo cáo](audits/v15/base/baseline.md) |
-| P01 | V15 | Đọc và kiểm chứng toàn bộ 720 câu lý thuyết | Sau P00 · B | Sẵn sàng, chưa chạy | [Prompt](audits/v15/base/P01.md) |
-| P02 | V15 | Tính lại độc lập 280 bài điền số | Sau P00 · C | Sẵn sàng, chưa chạy | [Prompt](audits/v15/base/P02.md) |
-| P03 | V15 | Tìm trùng ý và đánh giá phong cách DM01 | Sau P00 · E | Sẵn sàng, chưa chạy | [Prompt](audits/v15/base/P03.md) |
-| P04 | V15 | Kiểm tra độ phủ 24 PDF, hình và bài hướng dẫn | Sau P00 · D | Sẵn sàng, chưa chạy | [Prompt](audits/v15/base/P04.md) |
+| P01 | V15 | Đọc và kiểm chứng toàn bộ 720 câu lý thuyết | Sau P00 · B | 720/720 đã so khóa, chờ PDF | [Báo cáo](audits/v15/theory/THEORY_AUDIT.md) |
+| P02 | V15 | Tính lại độc lập 280 bài điền số | Sau P00 · C | 280/280 khớp số, chờ rà giả thiết | [Báo cáo](audits/v15/numeric/NUMERICAL_VERIFICATION.md) |
+| P03 | V15 | Tìm trùng ý và đánh giá phong cách DM01 | Sau P00 · E | 5 đề xuất S2, chờ mẫu gốc | [Báo cáo](audits/v15/style/EXAM_STYLE_AUDIT.md) |
+| P04 | V15 | Kiểm tra độ phủ 24 PDF, hình và bài hướng dẫn | Sau P00 · D | 24/24 đã lập ma trận, 0/24 PDF đã đọc | [Báo cáo](audits/v15/coverage/GUIDE_AUDIT.md) |
 | P05 | V15 | Hợp nhất phát hiện và chốt thứ tự sửa | Sau P01–P04 · A và E | Chờ | — |
 | P06 | V16 | Tạo cách sửa dữ liệu có kiểm soát | Sau P05 · A | Chờ | — |
 | P07 | V16 | Sửa khóa, dữ kiện, lời giải và nguồn | Sau P06 · B và C | Chờ | — |
@@ -34,9 +34,12 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 - Trước khi phát hành sau này, loại docs, tools và audits khỏi artifact. Workflow hiện đóng gói cả repo.
 - Bốn worktree nằm cạnh thư mục repo, tại `../_worktrees/` gồm `p01-theory`, `p02-numeric`, `p03-style`, `p04-coverage`. Các nhánh audit cùng xuất phát từ bản P00 đã có bộ công cụ `0dc7948`. Kiểm tra SHA hiện tại bằng `git worktree list` trước khi giao việc.
 
+## Ngày 27/12/2026 · P01–P04
 
-## Swarm run
+Các nhánh xuất phát từ 3395e55226efc4fd6f54d898baebd9289a8637a9. Chỉ thu nhận kết quả kiểm định nội bộ. P05 chưa chạy. Không push hoặc deploy.
 
-- P01–P04 ran in independent worktrees from P00. P02 and P03 completed their assigned audits. P04 completed structural coverage and primary-source research, but class PDFs remain unavailable. P01 is a checkpoint at 540/720 with 180 not_checked and no content changes. P05 must wait for the missing P01 work or explicitly accept this gap.
-- Current orchestrator branch contains the audit artifacts only. No website HTML changed and no production deployment occurred.
-
+- P01 đã đối chiếu 2.880 lựa chọn và lưu lập luận theo ID. 720 câu cần nguồn. Có lượt phải làm lại, xem [bàn giao](audits/v15/theory/THEORY_AUDIT.md).
+- P02 tại 94d82cf có 280 bài chạy lại bằng mã, 0 bài chỉ tính tay. Bộ so phát hiện 280/280 khóa bị thay trên dữ liệu thử. Chưa chứng nhận tính đầy đủ của mọi giả thiết.
+- P03 tại acaa035 đã quét 499.500 cặp, đọc 99 ứng viên. [Ba cặp](audits/v15/style/SEMANTIC_DUPLICATES.md) và hai phương án có dấu hiệu gợi đáp án. Năm ID đích S2 là 466, 720, 918, 287, 557. Không xác nhận S0, S1 hoặc S3.
+- P04 tại 4b8f671 có [1.898 trích dẫn](audits/v15/coverage/SLIDE_COVERAGE.csv), [phân loại hình](audits/v15/coverage/VISUAL_COVERAGE.md) và [nguồn nghiên cứu](audits/v15/coverage/RESEARCH_NOTES.md). Chờ [tài liệu lớp](audits/v15/base/source-inventory.md) và hai mẫu Google Docs.
+- Bước tiếp theo là kiểm tra đúng trang các nguồn còn thiếu, đánh giá từng lời giải và xử lý điểm chưa chắc chắn trước khi chốt phạm vi sửa. Không tự coi thiếu tài liệu là lỗi của ngân hàng.
