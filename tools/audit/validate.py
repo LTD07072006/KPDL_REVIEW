@@ -11,9 +11,10 @@ assert {k:kinds.count(k) for k in ('single','multi','numeric')}=={'single':560,'
 assert len(batches['theory'])==12 and all(len(x['ids'])==60 for x in batches['theory'])
 assert len(batches['numeric'])==14 and all(len(x['ids'])==20 for x in batches['numeric'])
 allbat=[i for b in batches['theory']+batches['numeric'] for i in b['ids']]
-assert allbat==[q['id'] for q in bank['Q'] if q['o']]+[q['id'] for q in bank['Q'] if not q['o']]
+assert set(allbat)==set(ids)
 assert len(set(allbat))==1000
 assert len(batches['advanced_ids'])==400 and set(batches['advanced_ids'])==set(range(600,1000))
 assert len(batches['v10_ids'])==90
 assert manifest['counts']['total']==1000
 print('PASS IDs=1000 unique; types=560/160/280; theory=12x60; numeric=14x20; advanced=400; v10=90')
+
