@@ -34,3 +34,9 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 - Trước khi phát hành sau này, loại docs, tools và audits khỏi artifact. Workflow hiện đóng gói cả repo.
 - Bốn worktree nằm cạnh thư mục repo, tại `../_worktrees/` gồm `p01-theory`, `p02-numeric`, `p03-style`, `p04-coverage`. Các nhánh audit cùng xuất phát từ bản P00 đã có bộ công cụ `0dc7948`. Kiểm tra SHA hiện tại bằng `git worktree list` trước khi giao việc.
 
+
+## Swarm run
+
+- P01–P04 ran in independent worktrees from P00. P02 and P03 completed their assigned audits. P04 completed structural coverage and primary-source research, but class PDFs remain unavailable. P01 is a checkpoint at 540/720 with 180 not_checked and no content changes. P05 must wait for the missing P01 work or explicitly accept this gap.
+- Current orchestrator branch contains the audit artifacts only. No website HTML changed and no production deployment occurred.
+
