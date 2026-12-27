@@ -31,5 +31,4 @@ Total page-context runs 18, plus 6 deep-link checks and the complete interaction
 
 ## Gaps and limits
 
-The dry run covers the source tree only. The final build must be passed as `argv[1]` and rerun. Random exam generation, all 330+ exam seeds, and legacy V14 migration are outside this UI-only suite. Browser engine coverage is Chromium only. There is no local server. The example and theory traversals use browser DOM clicks and compare against embedded data, so they do not establish academic correctness. The bank test uses question #1 and checks persistence after reload. Source index.html SHA-256 is 2b027c072f5dde46e1a79f50a5dcc874e244dc8c3a89334102a417ec053764f3.
-
+Final rerun on dist-v16 passed on both viewports, SHA-256 8f9079892ddbb53f66a138f8760324f565b0ec16bd485d392eb886054edfb743. Random exam generation, all 330+ exam seeds, and legacy V14 migration are outside this UI-only suite. Browser engine coverage is Chromium only. There is no local server. The example and theory traversals use browser DOM clicks and compare against embedded data, so they do not establish academic correctness. The bank test uses question #1 and checks persistence after reload. Source index.html SHA-256 is 2b027c072f5dde46e1a79f50a5dcc874e244dc8c3a89334102a417ec053764f3.

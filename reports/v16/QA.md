@@ -1,18 +1,19 @@
-# P09 · QA kiểm thử trình duyệt
+# P09 · Kết quả bản chạy cục bộ
 
-Chạy từ gốc repo bằng Python 3.11, Playwright và Chrome đã cài. Dùng `python -m pip install playwright` rồi `python tools/audit/runtime.py`.
+SHA-256 index.html V16 `8f9079892ddbb53f66a138f8760324f565b0ec16bd485d392eb886054edfb743`. Mốc trước audit 7d2a7cc5e66540bbf6d6441572f33400f5300b91.
 
-SHA-256 của index.html (chuẩn hóa LF) `0642f772063ecc536bd12503fc3fd5cbc41c380a739dc4842001dc822a3ecf46`.
+| Nhóm | Kết quả | Bằng chứng |
+|---|---|---|
+| P05 | PASS | 1.000 ID khớp báo cáo, 5 phát hiện S2 ở 5 ID |
+| P06 | PASS | Build không vá khớp byte, vá hai lần giống nhau, từ chối bản ghi cũ bị đổi, quay lại V14 |
+| Phiên V14 | PASS | Cùng origin giả lập. Phiên dở, bài nộp, thiếu trường, chọn nhiều đảo thứ tự, số thập phân và danh sách sai. Giữ điểm cũ, làm lại câu đã đổi. Khóa dm07 không thay đổi |
+| V14 và bản vá | PASS có giới hạn | 280 kết quả gốc, 280 khóa thay giả lập bị phát hiện. Đối chiếu lại 5 câu mới bằng phép tính riêng trong test_p09_runtime.py |
+| Ma trận | PASS | [Phân bố](DISTRIBUTION.md). Kiểm tra tất cả ID, nhóm, bảng, dữ liệu hình và nguồn giữ nguyên. Trang nằm trong giới hạn khai báo theo P04 |
+| Rút đề | PASS | [660 đề](EXAMS.md) gồm 7 cặp số liền nhau và 1 bài đơn, 32 chọn một và 8 chọn nhiều. Đủ 55 ID, 70 điểm, 16 nhóm và 5–6 câu ba nhóm cuối |
+| Trình duyệt | PASS | [Hai kích thước](UI.md), 9 trang, 50 ví dụ và 65 câu riêng. Chromium trên máy tính với khung nhìn mô phỏng điện thoại |
+| Đóng gói | PASS | CRC và nội dung 9 tệp HTML khớp bản dựng |
+| Nguồn lớp | BLOCKED | 0/24 PDF đối chiếu trực tiếp. Xem [nguồn bổ sung](RESEARCH.md) |
 
-Mỗi mẫu là một lần gọi exam → draw → finish, nộp liên tục 330 đề thường rồi 330 đề nâng cao. Mỗi chế độ dùng một ngữ cảnh mới, seed 3209, giữ lịch sử trong chuỗi. Trang được cấp từ tệp cục bộ qua route giả, không truy cập hệ thống thật.
+## Giới hạn
 
-| Chế độ | Đạt | Đúng dài nhất /40 | Phủ định /40 | Ngoài 9–14 phủ định |
-|---|---:|---:|---:|---:|
-| Thường | 330/330 | 10–14 | 9–14 | 0/330 |
-| Nâng cao | 330/330 | 10–14 | 9–14 | 0/330 |
-
-- Mỗi đề có 55 ID riêng, 15 bài số đầu, 32 chọn một, 8 chọn nhiều, 70 điểm. 13 nhóm đầu có 3–4 câu mỗi nhóm, 3 nhóm cuối có 1–3 câu mỗi nhóm và 5–6 câu gộp. Đề nâng cao chỉ có ID từ 600. So độ dài cực đại đúng > sai, gồm 8/32 chọn một và 10–14/40 lý thuyết.
-- Nộp theo khóa với dấu phẩy và đảo thứ tự chọn nhiều đạt 70/70. Mỗi chế độ thử một đáp án thiếu hoặc lệch 0,001 cho từng ID, kiểm thêm ±0,0005, +0,00051, chuỗi rỗng và ký hiệu %. Đây là test bộ chấm, chưa xác minh tính đúng học thuật.
-- Mỗi chế độ nạp lại phiên luyện dở, đối chiếu đáp án, cờ, vị trí, thứ tự, 50 lượt gần nhất (`int3209.quiz.dm07`) và kết quả tự kiểm tra 1.1 (`int3209.theory.reader.14`). Chưa thử di chuyển dữ liệu từ phiên bản cũ hay trình duyệt khác.
-
-Kết luận PASS cho các nhóm rút đề, cấu trúc, phủ định, độ dài, chấm điểm, tải lại và lịch sử. ISSUES là chưa có kiểm thử trình duyệt khác hoặc dữ liệu V14 di chuyển. BLOCKED không có. Release blocker còn lại là các hạng mục P09 ngoài phạm vi này như liên kết sâu và rà soát HTML toàn bộ.
+Chưa xác nhận S0/S1 trong phạm vi thử. Không dùng dữ liệu cá nhân. Chưa thử Safari, Firefox hay điện thoại thật. Lượt phản biện đầu tiên của 466 và 918 thiếu bảng. Sau đó đã kiểm tra lại bằng bảng và phép tính trong mã kiểm thử. Không tính hai lượt đó là phản biện mù đầy đủ. Đã sửa lỗi liệt kê các lõi DBSCAN trong ghi chú nghiên cứu. Các bản vá giữ nguyên g, kể cả cặp 466/467, 720/721 và nhóm 918/919/920. Câu 918 vẫn gần 904 về công thức nhưng yêu cầu tìm ngưỡng nghiêm thay cho việc tính hai giá trị.

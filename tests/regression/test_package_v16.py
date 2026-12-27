@@ -1,9 +1,21 @@
-﻿from pathlib import Path
-import subprocess,sys,tempfile,zipfile
-ROOT=Path(__file__).resolve().parents[2]
-with tempfile.TemporaryDirectory() as d:
- out=Path(d)/'dist'; z=Path(d)/'x.zip'
- p=subprocess.run([sys.executable,str(ROOT/'tools/build/package_v16.py'),'--out',str(out),'--zip',str(z)],cwd=ROOT,text=True,capture_output=True,check=True)
- assert len(list(out.glob('*.html')))==9
- with zipfile.ZipFile(z) as f: assert len(f.namelist())==9 and f.testzip() is None
-print('PASS V16 candidate build, byte-identical V14 pages and valid ZIP')
+from pathlib import Path
+import tempfile,sys,zipfile
+root=Path(__file__).resolve().parents[2]
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(root/'tools/build'))
+from build_v16 import build,package,PAGES
+
+def test_zip():
+    with tempfile.TemporaryDirectory() as d:
+        site=Path(d)/'site'
+        build(site)
+        z=Path(d)/'check.zip'
+        package(site,z)
+        with zipfile.ZipFile(z) as archive:
+            assert archive.namelist()==PAGES and archive.testzip() is None
+            for page in PAGES:
+                assert archive.read(page)==(root/'dist-v16'/page).read_bytes()
+        print('PASS ZIP allowlist, CRC and all 9 pages')
+
+if __name__=='__main__':
+    test_zip()

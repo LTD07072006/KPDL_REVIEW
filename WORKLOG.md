@@ -9,11 +9,11 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 | P02 | V15 | Tính lại độc lập 280 bài điền số | Sau P00 · C | 280/280 khớp số, chờ rà giả thiết | [Báo cáo](audits/v15/numeric/NUMERICAL_VERIFICATION.md) |
 | P03 | V15 | Tìm trùng ý và đánh giá phong cách DM01 | Sau P00 · E | 5 đề xuất S2, chờ mẫu gốc | [Báo cáo](audits/v15/style/EXAM_STYLE_AUDIT.md) |
 | P04 | V15 | Kiểm tra độ phủ 24 PDF, hình và bài hướng dẫn | Sau P00 · D | 24/24 đã lập ma trận, 0/24 PDF đã đọc | [Báo cáo](audits/v15/coverage/GUIDE_AUDIT.md) |
-| P05 | V15 | Hợp nhất phát hiện và chốt thứ tự sửa | Sau P01–P04 · A và E | Chờ | — |
-| P06 | V16 | Tạo cách sửa dữ liệu có kiểm soát | Sau P05 · A | Chờ | — |
-| P07 | V16 | Sửa khóa, dữ kiện, lời giải và nguồn | Sau P06 · B và C | Chờ | — |
-| P08 | V16 | Thay câu trùng và cải thiện phương án nhiễu | Sau P06 · D | Chờ | — |
-| P09 | V16 | Kiểm thử độc lập và đóng gói V16 | Sau P07 và P08 · A tích hợp, E kiểm tra | Chờ | — |
+| P05 | V15 | Hợp nhất phát hiện và chốt thứ tự sửa | Sau P01–P04 · A và E | Đã hợp nhất | [Báo cáo](audits/v15/ACADEMIC_AUDIT.md) |
+| P06 | V16 | Tạo cách sửa dữ liệu có kiểm soát | Sau P05 · A | Đạt | [Báo cáo](reports/v16/QA.md) |
+| P07 | V16 | Sửa khóa, dữ kiện, lời giải và nguồn | Sau P06 · B và C | Không có S0/S1 đã biết, chờ PDF | [Báo cáo](patches/v16/academic/HANDOFF.md) |
+| P08 | V16 | Thay câu trùng và cải thiện phương án nhiễu | Sau P06 · D | Đã xử lý 5 S2 | [Báo cáo](reports/v16/DISTRIBUTION.md) |
+| P09 | V16 | Kiểm thử độc lập và đóng gói V16 | Sau P07 và P08 · A tích hợp, E kiểm tra | Đạt bản thử offline | [Báo cáo](reports/v16/RELEASE_NOTES.md) |
 | P10 | V17 | Bổ sung câu hỏi đọc hình thật sự | Sau P09 · D thiết kế, B kiểm chứng | Chờ | — |
 | P11 | V17 | Mô phỏng thuật toán từng bước | Sau P09 · C xử lý phép tính, D hiển thị | Chờ | — |
 | P12 | V17 | Hoàn thiện bài giảng và lời giải tính toán | Sau P09 và bản đồ P04 · B | Chờ | — |
@@ -43,3 +43,7 @@ Các nhánh xuất phát từ 3395e55226efc4fd6f54d898baebd9289a8637a9. Chỉ th
 - P03 tại acaa035 đã quét 499.500 cặp, đọc 99 ứng viên. [Ba cặp](audits/v15/style/SEMANTIC_DUPLICATES.md) và hai phương án có dấu hiệu gợi đáp án. Năm ID đích S2 là 466, 720, 918, 287, 557. Không xác nhận S0, S1 hoặc S3.
 - P04 tại 4b8f671 có [1.898 trích dẫn](audits/v15/coverage/SLIDE_COVERAGE.csv), [phân loại hình](audits/v15/coverage/VISUAL_COVERAGE.md) và [nguồn nghiên cứu](audits/v15/coverage/RESEARCH_NOTES.md). Chờ [tài liệu lớp](audits/v15/base/source-inventory.md) và hai mẫu Google Docs.
 - Bước tiếp theo là kiểm tra đúng trang các nguồn còn thiếu, đánh giá từng lời giải và xử lý điểm chưa chắc chắn trước khi chốt phạm vi sửa. Không tự coi thiếu tài liệu là lỗi của ngân hàng.
+
+## V16 · P05–P09
+
+Từ 7d2a7cc. P05 hợp nhất 1.000 ID. P06 tách bản vá khỏi HTML nguồn. P07 không có S0/S1 đã biết. P08 xử lý 5 S2, P09 thử 660 đề. Đọc [ghi chú V16](reports/v16/RELEASE_NOTES.md) trước khi dùng. Chưa xuất bản. Chưa có PDF lớp.
