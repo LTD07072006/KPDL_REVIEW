@@ -1,0 +1,11 @@
+﻿{
+  "schema": "INT3209-V16-patch-v1",
+  "base_bank_sha256": "057c651d49304d96dbfc65220bec2a19eda65eb78eee7faad44dd2fd561cc9d6",
+  "changes": [],
+  "policy": {
+    "source_field": "Q[id]",
+    "version_field": "bank_version",
+    "history": "old answers stay attached to their original bank version",
+    "meaning_change": "requires redo and never reassigns an old answer to another ID"
+  }
+}
