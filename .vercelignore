@@ -1,0 +1,6 @@
+﻿.vercel
+.git
+*.zip
+_inspect_kpdl/
+_deploy_stage/
+README-deploy.md

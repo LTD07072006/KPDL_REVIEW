@@ -1,0 +1,4 @@
+﻿.vercel
+*.zip
+_inspect_kpdl/
+_deploy_stage/
