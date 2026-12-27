@@ -4,7 +4,7 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 
 | Phase | Mốc | Công việc | Phụ thuộc và chủ trì | Trạng thái | Bằng chứng hoặc giao việc |
 |---|---|---|---|---|---|
-| P00 | V15 | Chốt phiên bản và tạo bộ kiểm tra nền | Mã nguồn · A | Đã kiểm tra nền | [Báo cáo](audits/v15/base/baseline.md) |
+| P00 | V15 | Chốt phiên bản và tạo bộ kiểm tra nền | Mã nguồn · A | Hoàn thành | [Báo cáo](audits/v15/base/baseline.md) |
 | P01 | V15 | Đọc và kiểm chứng toàn bộ 720 câu lý thuyết | Sau P00 · B | Sẵn sàng, chưa chạy | [Prompt](audits/v15/base/P01.md) |
 | P02 | V15 | Tính lại độc lập 280 bài điền số | Sau P00 · C | Sẵn sàng, chưa chạy | [Prompt](audits/v15/base/P02.md) |
 | P03 | V15 | Tìm trùng ý và đánh giá phong cách DM01 | Sau P00 · E | Sẵn sàng, chưa chạy | [Prompt](audits/v15/base/P03.md) |
@@ -32,5 +32,4 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 - Chưa xác minh học thuật 1.000/1.000 câu. Thiếu tài liệu gốc, tiếp tục phần có thể làm độc lập. P05 chỉ tổng hợp sau khi nhận đủ bốn handoff cùng phiên bản.
 - A quản lý file này. Mỗi nhánh phụ chỉ ghi trong phạm vi được giao. Khi nhận handoff, ghi ngày, SHA, phạm vi đã kiểm/tổng, S0–S3, bằng chứng, phần còn thiếu và bước tiếp theo.
 - Trước khi phát hành sau này, loại docs, tools và audits khỏi artifact. Workflow hiện đóng gói cả repo.
-
-- Worktrees đã tạo từ 15d8f1764177b3e3c8a19886889d28c64c74047: _worktrees/p01-theory, _worktrees/p02-numeric, _worktrees/p03-style, _worktrees/p04-coverage.
+- Bốn worktree nằm cạnh thư mục repo, tại `../_worktrees/` gồm `p01-theory`, `p02-numeric`, `p03-style`, `p04-coverage`. Các nhánh audit cùng xuất phát từ bản P00 đã có bộ công cụ `f15d8f1`. Kiểm tra SHA hiện tại bằng `git worktree list` trước khi giao việc.
