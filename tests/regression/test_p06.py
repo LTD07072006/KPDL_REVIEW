@@ -35,7 +35,8 @@ def test_build():
         assert (site/'index.html').read_bytes()==(root/'index.html').read_bytes()
 
 def test_migration():
-    with sync_playwright() as pw:
+    with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+        b.build(Path(tmp))
         browser=pw.chromium.launch(channel='chrome')
         for case in ('draft','submitted','missing'):
             page=browser.new_page()
@@ -52,7 +53,7 @@ def test_migration():
               if(which==='missing'){delete db.history;delete db.log;delete c.order;delete s.pos}
               save();return localStorage.getItem(key)
             }""",case)
-            old=root/'dist-v16/index.html'
+            old=Path(tmp)/'index.html'
             page.reload()
             assert page.evaluate("localStorage.getItem('int3209.quiz.dm07')")==legacy
             assert page.evaluate("key==='int3209.quiz.v16' && !('287' in db.log) && !('466' in db.log)")
