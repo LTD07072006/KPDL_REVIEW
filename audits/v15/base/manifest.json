@@ -1,0 +1,36 @@
+{
+  "schema": "INT3209-P00-v1",
+  "source": {
+    "file": "index.html",
+    "commit": "aa7b1ecd46e218893eb38379b3ba5e53b6093a67",
+    "sha256": "0642f772063ecc536bd12503fc3fd5cbc41c380a739dc4842001dc822a3ecf46"
+  },
+  "bank_sha256": "057c651d49304d96dbfc65220bec2a19eda65eb78eee7faad44dd2fd561cc9d6",
+  "hash_format": "SHA-256 of UTF-8 with LF newlines",
+  "counts": {
+    "single": 560,
+    "multi": 160,
+    "numeric": 280,
+    "total": 1000,
+    "theory": 720,
+    "advanced": 400,
+    "v10": 90
+  },
+  "blocks": {
+    "Q": 1000,
+    "T": 16,
+    "S": 16,
+    "files": 24,
+    "manualData": 9,
+    "manualTopics": 9,
+    "thBook": 11,
+    "thFigs": 39
+  },
+  "missing_sources_report": "source-inventory.md",
+  "id_rule": "Q[id] is question number id+1. manualTopics links use question numbers.",
+  "order": "single, multi, numeric; then t, id. Batches numbered from 1 per family.",
+  "flags": {
+    "advanced_ids": "id >= 600",
+    "v10_ids": "g starts with v10-"
+  }
+}
