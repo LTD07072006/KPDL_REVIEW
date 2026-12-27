@@ -1,4 +1,4 @@
-# INT3209 · Theo dõi 20 phase
+﻿# INT3209 · Theo dõi 20 phase
 
 Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](docs/INT3209-KPDL-Context-V14.md)
 
@@ -32,4 +32,5 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 - Chưa xác minh học thuật 1.000/1.000 câu. Thiếu tài liệu gốc, tiếp tục phần có thể làm độc lập. P05 chỉ tổng hợp sau khi nhận đủ bốn handoff cùng phiên bản.
 - A quản lý file này. Mỗi nhánh phụ chỉ ghi trong phạm vi được giao. Khi nhận handoff, ghi ngày, SHA, phạm vi đã kiểm/tổng, S0–S3, bằng chứng, phần còn thiếu và bước tiếp theo.
 - Trước khi phát hành sau này, loại docs, tools và audits khỏi artifact. Workflow hiện đóng gói cả repo.
-- Bốn worktree nằm cạnh thư mục repo, tại `../_worktrees/` gồm `p01-theory`, `p02-numeric`, `p03-style`, `p04-coverage`. Các nhánh audit cùng xuất phát từ bản P00 đã có bộ công cụ `f15d8f1`. Kiểm tra SHA hiện tại bằng `git worktree list` trước khi giao việc.
+- Bốn worktree nằm cạnh thư mục repo, tại `../_worktrees/` gồm `p01-theory`, `p02-numeric`, `p03-style`, `p04-coverage`. Các nhánh audit cùng xuất phát từ bản P00 đã có bộ công cụ `0dc7948`. Kiểm tra SHA hiện tại bằng `git worktree list` trước khi giao việc.
+
