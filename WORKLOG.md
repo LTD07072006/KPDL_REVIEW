@@ -17,9 +17,9 @@ Ngày 28/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 | P10 | V17 | Bổ sung câu hỏi đọc hình thật sự | Sau P09 · D thiết kế, B kiểm chứng | 24 câu luyện riêng, chờ ID thay thế | [Báo cáo](reports/v17/visual.md) |
 | P11 | V17 | Mô phỏng thuật toán từng bước | Sau P09 · C xử lý phép tính, D hiển thị | 8 mô phỏng, 24 bộ dữ kiện | [Báo cáo](reports/v17/sim.md) |
 | P12 | V17 | Hoàn thiện bài giảng và lời giải tính toán | Sau P09 và bản đồ P04 · B | Thêm 12 mục và 9 ví dụ, chờ PDF | [Báo cáo](reports/v17/RESEARCH.md) |
-| P13 | V18 | Thống kê lỗi và tạo buổi luyện cá nhân | Sau P09 · A hoặc C | Chờ | — |
-| P14 | V18 | Lịch ôn cách quãng và sao lưu tiến độ | Sau P13 · C | Chờ | — |
-| P15 | V18 | Flashcards và tờ công thức | Sau P12 · B hoặc D | Chờ | — |
+| P13 | V18 | Thống kê lỗi và tạo buổi luyện cá nhân | Sau P09 · A hoặc C | Đạt 4 hồ sơ thử | [Báo cáo](reports/v18/stats.md) |
+| P14 | V18 | Lịch ôn cách quãng và sao lưu tiến độ | Sau P13 · C | Đạt 2 múi giờ và sao lưu | [Báo cáo](reports/v18/schedule.md) |
+| P15 | V18 | Flashcards và tờ công thức | Sau P12 · B hoặc D | 45 thẻ và 59 mục công thức | [Báo cáo](reports/v18/cards.md) |
 | P16 | V19 | Bộ đề cố định DM01–DM10 và chế độ thi | Sau P09 · A hoặc B | Chờ | — |
 | P17 | V19 | Luyện vấn đáp theo đề cương | Sau P12 hoặc P09 nếu dùng bài hiện có · B và E | Chờ | — |
 | P18 | V20 | Giao diện, khả năng tiếp cận và hiệu năng | Sau khi tích hợp các tính năng được chọn · D, E kiểm tra độc lập | Chờ | — |
@@ -51,4 +51,7 @@ Từ 7d2a7cc. P05 hợp nhất 1.000 ID. P06 tách bản vá khỏi HTML nguồn
 ## V17 · P10–P12 · 28/12/2026
 
 Từ 182a903e. Ba nhóm thực hiện đọc hình, mô phỏng và nghiên cứu bài học. Bản tích hợp chạy offline, giữ nguyên 1.000 ID của V16. [Ghi chú và kiểm thử](reports/v17/RELEASE_NOTES.md). Chưa triển khai. Chờ danh sách ID thay thế được duyệt và bản PDF gốc.
-V18 P13-P15 hoan tat. Ban offline V18 co thong ke, lich on, sao luu JSON, 45 the va to cong thuc A4. Chua deploy.
+
+## V18 · P13–P15 · 28/12/2026
+
+Từ 35225c6. [Bản offline](reports/v18/RELEASE_NOTES.md) bổ sung nhật ký riêng, buổi 15 câu, lịch ôn, sao lưu và thẻ học. Chưa triển khai.
