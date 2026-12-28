@@ -131,10 +131,17 @@ const oral19Data=[
 const oral19Key='int3209.oral19.v1'
 const oral19Scores={}
 let oral19Warning=false
+// Read the early aggregate once, then prefer independent per-chain entries.
 try{
  const values=JSON.parse(localStorage.getItem(oral19Key)||'{}')
  if(!values || typeof values!=='object'||Array.isArray(values)) throw Error()
  for(const {id} of oral19Data) if([0,1,2,3].includes(values[id])) oral19Scores[id]=values[id]
+}catch{oral19Warning=true}
+try{
+ for(const {id} of oral19Data){
+  const v=localStorage.getItem(oral19Key+'.'+id)
+  if(/^[0-3]$/.test(v))oral19Scores[id]=Number(v)
+ }
 }catch{oral19Warning=true}
 
 function oral19Weak(){
@@ -148,7 +155,7 @@ function oral19Status(id){
 function oral19Rate(id,value){
  if(!Number.isInteger(id)||id<1||id>oral19Data.length||![0,1,2,3].includes(value))return false
  oral19Scores[id]=value
- try{localStorage.setItem(oral19Key,JSON.stringify(oral19Scores));oral19Warning=false}
+ try{localStorage.setItem(oral19Key+"."+id,String(value));oral19Warning=false}
  catch{oral19Warning=true}
  $('oralWeak19').innerHTML=oral19Weak()
  $('oralStatus19').textContent=oral19Status(id)

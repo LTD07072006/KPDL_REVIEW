@@ -77,6 +77,31 @@ def oral(page,url):
     print('24 oral chains, weak list, source links, return, score isolation PASS',flush=True)
 
 
+def two_tabs(browser,site):
+    ctx=browser.new_context()
+    url='https://audit.invalid/KPDL_REVIEW/index.html'
+    ctx.route('**/*',lambda r:r.fulfill(path=site/'index.html',content_type='text/html; charset=utf-8')
+              if r.request.url==url else r.abort())
+    a,b=ctx.new_page(),ctx.new_page()
+    for page,n in [(a,7),(b,10)]:
+        page.goto(url+'#van-dap/'+str(n))
+    for page in (a,b):
+        page.locator('.oral19 input[value="1"]').check()
+    for page in (a,b):
+        page.reload()
+        assert page.locator('#oralWeak19 a').count()==2
+        assert page.locator('.oral19 input:checked').input_value()=='1'
+        page.goto(url+'#dm02')
+        page.locator('#fixedMark').wait_for()
+    a.locator('.fixed19 input.num').fill('42')
+    b.locator('#fixedMark').click()
+    assert 'tab' in b.locator('#fixedError').inner_text()
+    a.reload()
+    assert a.locator('.fixed19 input.num').input_value()=='42'
+    ctx.close()
+    print('Two tabs: oral 7 and 10 survive, stale DM02 tab cannot replace draft PASS',flush=True)
+
+
 def rollback(browser):
     ctx=browser.new_context()
     page=ctx.new_page()
@@ -127,5 +152,6 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
     papers(page,url)
     oral(page,url)
     assert not errors,errors
+    two_tabs(browser,site)
     rollback(browser)
     browser.close()

@@ -11,7 +11,7 @@ read = v18.prior.read
 def integrate(src, version):
     end = '\nopenManualLink()\n</script>'
     scripts = ['fixed/sets', 'fixed/fixed', 'oral/oral', 'access/navigation']
-    js = '\n;\n'.join(read(path+'.js') for path in scripts)
+    js = f'const release20={version};\n' + '\n;\n'.join(read(path+'.js') for path in scripts)
     css = '\n'.join(read(path+'.css') for path in ['fixed/fixed', 'oral/oral', 'access/access'])
     screen = next(line for line in src.splitlines() if line.startswith('function screen('))
     new_screen = """function screen(p,html,top=true){
@@ -19,7 +19,8 @@ def integrate(src, version):
  page=p
  app.innerHTML=html
  after20(p,top)
- save()
+ if(p<11)save()
+ else $('foot').textContent='INT3209 · V'+release20+' · Đề cố định và vấn đáp lưu riêng trên thiết bị.'
 }"""
     for old, new in [
         ('Bản 18',f'Bản {version}'),

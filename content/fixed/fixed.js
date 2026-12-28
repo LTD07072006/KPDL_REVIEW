@@ -3,7 +3,7 @@ function fixed19(exam=1) {
   fixed19.open(Number(exam))
 }
 ;(function(api,{sets,original}){
-  const cache = new Map(), dirty = new Set()
+  const cache = new Map(), dirty = new Set(), previous = new Map()
   let paper, questions, state, key, unsaved
   const blank = a => Array.isArray(a) ? !a.length : !a.trim()
   const filledCount = () => state.answers.filter(a=>!blank(a)).length
@@ -24,7 +24,18 @@ function fixed19(exam=1) {
   }
   function persist(){
     cache.set(key,state)
-    try {localStorage.setItem(key,JSON.stringify(state));dirty.delete(key);unsaved=false}
+    try {
+      if(previous.has(key)&&localStorage.getItem(key)!==previous.get(key)){
+        dirty.add(key)
+        unsaved=true
+        return
+      }
+      const raw=JSON.stringify(state)
+      localStorage.setItem(key,raw)
+      previous.set(key,raw)
+      dirty.delete(key)
+      unsaved=false
+    }
     catch {dirty.add(key);unsaved=true}
   }
   function open(n){
@@ -32,7 +43,13 @@ function fixed19(exam=1) {
     questions=paper.items.map(({id})=>(paper===sets[0]?original:Q)[id])
     key='int3209.fixed19.'+paper.code
     let saved=cache.get(key)
-    try {if(!dirty.has(key))saved=JSON.parse(localStorage.getItem(key))||saved} catch {}
+    try {
+      if(!dirty.has(key)){
+        const raw=localStorage.getItem(key)
+        previous.set(key,raw)
+        saved=JSON.parse(raw)||saved
+      }
+    }catch{}
     state=valid(saved)?saved:fresh()
     persist()
     render()
@@ -64,7 +81,7 @@ function fixed19(exam=1) {
         $('fixedProgress').textContent=filledCount()+'/55 câu đã trả lời'
         $('fixedCell'+i).classList.toggle('chosen',!blank(state.answers[i]))
         $('fixedCell'+i).setAttribute('aria-label','Câu '+(i+1)+(blank(state.answers[i])?', bỏ trống':', đã trả lời')+(state.marked[i]?', đã đánh dấu':''))
-        $('fixedError').textContent=unsaved?'Không lưu được. Giữ tab này mở.':''
+        $('fixedError').textContent=unsaved?'Không lưu được hoặc đề đã đổi ở tab khác. Giữ tab này mở để xem câu trả lời.':''
         return
       }
       if(!paper.items[i].order.includes(value))return
@@ -126,7 +143,7 @@ function fixed19(exam=1) {
       <div class="row spread"><span class="chip">Câu ${i+1} / 55 · ${types[type(q)]} · ${weight(q)} điểm</span>
       ${state.done?'':button('Mark',state.marked[i]?'Bỏ đánh dấu':'Đánh dấu','mark',state.marked[i]?'flag':'')}</div>
       <h2 id="fixedQuestion" tabindex="-1" class="question">${esc(q.q)}</h2>${q.image||''}${table}${options}
-      <p id="fixedError" class="notice" role="alert">${unsaved?'Không lưu được. Giữ tab này mở.':''}</p>
+      <p id="fixedError" class="notice" role="alert">${unsaved?'Không lưu được hoặc đề đã đổi ở tab khác. Giữ tab này mở để xem câu trả lời.':''}</p>
       ${why}<div class="row spread">${step(i-1,'Câu trước')}${state.practice&&!show?button('Check','Chấm câu','check','primary'):''}${step(i+1,'Câu sau')}</div>
       </article><aside class="card">
       ${state.done?`<h2 id="fixedResult" tabindex="-1">Điểm ${score()}/70</h2>`:

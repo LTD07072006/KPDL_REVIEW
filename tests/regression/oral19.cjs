@@ -7,7 +7,7 @@ const key='int3209.oral19.v1', store=new Map([['int3209.quiz.v18','unchanged']])
 const nodes={oralStatus19:{},oralWeak19:{}}
 function boot(blocked=false){
  const env={thBook,files,esc:String,$:id=>nodes[id],screen:(p,h)=>{assert.equal(p,12);env.html=h},
-  localStorage:{getItem:k=>store.get(k),setItem(k,v){assert.equal(k,key);if(blocked)throw Error('quota');store.set(k,v)}}}
+  localStorage:{getItem:k=>store.get(k),setItem(k,v){assert.ok(k.startsWith(key+"."));if(blocked)throw Error('quota');store.set(k,v)}}}
  vm.runInNewContext(src+'\nthis.data=oral19Data',env)
  return env
 }
