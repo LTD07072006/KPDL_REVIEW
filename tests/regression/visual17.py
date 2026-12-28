@@ -31,7 +31,8 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width":width,"height":820})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto((ROOT / (sys.argv[1] if len(sys.argv)>1 else 'dist-v17') / Path('index.html')).as_uri())
+        site = ROOT / (sys.argv[1] if len(sys.argv)>1 else 'dist-v17')
+        page.goto((site / 'index.html').as_uri())
         bank = page.evaluate("JSON.stringify(Q)")
         page.evaluate("visual17()")
         root = page.locator(".v17read")
@@ -56,8 +57,15 @@ with sync_playwright() as pw:
                 assert "Trường hợp biên" in msg
                 page.keyboard.press("Tab")
             assert root.evaluate("e=>e.scrollWidth<=e.clientWidth+1 && e.getBoundingClientRect().right<=innerWidth+1"), i
-            if i:
+            if site.name in ("dist-v21", "dist-v22"):
+                link = root.locator("[role=status] a:focus")
+                assert link.count() == 1, (i+1, "theory link focus")
+                assert link.get_attribute("href").startswith("#ly-thuyet/"), i+1
                 page.keyboard.press("Tab")
+            if i:
+                assert root.locator("footer button:first-child:focus").count() == 1, i+1
+                page.keyboard.press("Tab")
+            assert root.locator("footer button:last-child:focus").count() == 1, i+1
             page.keyboard.press("Enter")
         assert root.locator("select").input_value() == "0"
         assert bank == page.evaluate("JSON.stringify(Q)")

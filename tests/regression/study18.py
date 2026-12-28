@@ -6,7 +6,7 @@ sys.path.insert(0,str(root/'tools/audit'))
 from extract import extract
 release=sys.argv[1] if len(sys.argv)>1 else 'dist-v18'
 site=root/release/'index.html'
-assert extract(site)==extract(root/('dist-v18' if release=='dist-v20' else 'dist-v17')/'index.html')
+assert extract(site)==extract(root/('dist-v18' if release in ('dist-v20','dist-v21','dist-v22') else 'dist-v17')/'index.html')
 with zipfile.ZipFile(root.parent/('INT3209-KPDL-1000-'+release[5:]+'.zip')) as z:
     assert len(z.namelist())==9 and not z.testzip()
     for f in z.namelist():

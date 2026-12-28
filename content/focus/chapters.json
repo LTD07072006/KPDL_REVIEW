@@ -1,0 +1,638 @@
+[
+  {
+    "g": 1,
+    "title": "Giới thiệu KPDL",
+    "goal": "Chọn đúng bài toán, đơn vị quan sát và tiêu chí thành công trước khi xây mô hình.",
+    "prereq": [],
+    "points": [
+      {
+        "lesson": "1.1",
+        "text": "Một mẫu lặp lại chỉ hữu ích khi biết nó đại diện cho ai, xuất hiện trong giai đoạn nào và giúp thay đổi quyết định gì."
+      },
+      {
+        "lesson": "1.2",
+        "text": "CRISP-DM gồm hiểu nghiệp vụ, hiểu dữ liệu, chuẩn bị, mô hình hóa, đánh giá và triển khai. Kết quả đánh giá có thể khiến nhóm đặt lại mục tiêu."
+      },
+      {
+        "lesson": "1.3",
+        "text": "Dự đoán nhãn đã định nghĩa là phân lớp. Dự đoán đại lượng liên tục là hồi quy. Tự tìm nhóm từ dữ liệu là phân cụm."
+      },
+      {
+        "lesson": "1.4",
+        "text": "Xác định một dòng biểu diễn gì trước khi đếm. Cùng bảng bán hàng có thể cho số khách, số đơn hoặc số dòng sản phẩm khác nhau."
+      },
+      {
+        "lesson": "1.6",
+        "text": "Muốn đo hiệu quả trên khách mới, giữ mọi dòng của cùng khách ở một phía trong mỗi lần chia tập."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "1.2",
+        "claim": "Trong CRISP-DM, so tiền thu thêm từ chiến dịch với chi phí liên hệ thuộc pha mô hình hóa.",
+        "correct": false,
+        "why": "Đây là đánh giá theo tiêu chí nghiệp vụ. Ở pha mô hình hóa, ta có thể đã so các mô hình theo độ chính xác kỹ thuật."
+      },
+      {
+        "lesson": "1.4",
+        "claim": "Nếu chỉ biết An đã mua cả trà lẫn bánh trong tháng, số đơn chứa đồng thời hai món có thể bằng 0.",
+        "correct": true,
+        "why": "An có thể mua trà hôm thứ Hai và bánh hôm thứ Sáu. Cần mã đơn để kiểm tra hai món có chung giỏ hay không."
+      },
+      {
+        "lesson": "1.5",
+        "claim": "Luật X ⇒ Y đúng với 82% người mua X, nên chọn nhóm X sẽ tăng tỉ lệ mua Y so với toàn bộ khách.",
+        "correct": false,
+        "why": "Nếu toàn bộ khách đã mua Y với tỉ lệ 90%, nhóm X thấp hơn mức nền 8 điểm phần trăm. Cần biết tỉ lệ Y chung."
+      },
+      {
+        "lesson": "1.3",
+        "claim": "Dự đoán một trong ba mã loại khách 10, 20, 30 từ các ví dụ có nhãn là phân lớp.",
+        "correct": true,
+        "why": "Các số chỉ là tên nhóm. Đổi mã sang A, B, C vẫn giữ nguyên mục tiêu dự đoán."
+      }
+    ]
+  },
+  {
+    "g": 2,
+    "title": "Hiểu dữ liệu",
+    "goal": "Đọc đúng thang đo và hình phân phối để chọn thống kê hoặc phép kiểm định.",
+    "prereq": [
+      1
+    ],
+    "points": [
+      {
+        "lesson": "2.1",
+        "text": "Định danh chỉ cho biết giống hay khác. Thứ bậc cho phép xếp hạng. Thang khoảng cho phép so hiệu, còn thang tỉ lệ có gốc 0 có ý nghĩa."
+      },
+      {
+        "lesson": "2.3",
+        "text": "Hộp kéo từ Q₁ đến Q₃, rộng IQR = Q₃ − Q₁. Theo Tukey, râu chạm quan sát xa nhất còn trong hai rào cách mép hộp 1,5 IQR."
+      },
+      {
+        "lesson": "2.4",
+        "text": "Histogram có khoảng rộng khác nhau cần dùng mật độ trên trục đứng để diện tích cột biểu thị tần số hoặc tần suất."
+      },
+      {
+        "lesson": "2.6",
+        "text": "Pearson đo liên hệ tuyến tính. Spearman dùng hạng để đo xu hướng đơn điệu. Cả hai đều cần kiểm tra đồ thị trước khi diễn giải."
+      },
+      {
+        "lesson": "2.7",
+        "text": "Trong bảng chéo, giả thuyết độc lập cho kỳ vọng E = tổng hàng × tổng cột / tổng mẫu. Cộng (O−E)²/E qua các ô để tính χ² khi E dương."
+      },
+      {
+        "lesson": "2.8",
+        "text": "Sắp xếp trước khi lấy phân vị. Nếu đề dùng nội suy tuyến tính với chỉ số từ 0, tính h = (n−1)p rồi nội suy giữa hai vị trí kề nhau."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "2.5",
+        "claim": "Trên đồ thị Q–Q, các điểm có thể nằm đúng trên một đường thẳng dù hai mẫu có trung vị khác nhau.",
+        "correct": true,
+        "why": "Nếu B bằng A cộng 3 ở mọi phân vị, đường thẳng là B = A + 3. Tại phân vị 50%, B vẫn cao hơn 3."
+      },
+      {
+        "lesson": "2.2",
+        "claim": "Có 1.440 bản ghi cách nhau một phút từ một cảm biến là đủ để coi mẫu gồm 1.440 quan sát độc lập.",
+        "correct": false,
+        "why": "Hai phút liền kề có thể cùng phản ánh một trạng thái kéo dài. Số dòng chưa xác định mức phụ thuộc theo thời gian."
+      },
+      {
+        "lesson": "2.6",
+        "claim": "Nếu Pearson bằng 0 thì biết X không thể giúp dự đoán Y.",
+        "correct": false,
+        "why": "Với X lần lượt là −1, 0, 1 và Y = X², hai tích độ lệch trái dấu triệt tiêu nhau. Biết X vẫn xác định được Y."
+      },
+      {
+        "lesson": "2.3",
+        "claim": "Nếu Q₁ = 4 và Q₃ = 10, điểm 19 còn nằm trong rào trên theo quy tắc 1,5 IQR.",
+        "correct": true,
+        "why": "IQR bằng 6 nên rào trên là 10 + 9 = 19. Điểm đúng bằng rào vẫn được giữ khi xác định râu."
+      }
+    ]
+  },
+  {
+    "g": 3,
+    "title": "Tiền xử lý dữ liệu",
+    "goal": "Chọn phép biến đổi phù hợp và ngăn thông tin từ tập kiểm tra lọt vào tập học.",
+    "prereq": [
+      2
+    ],
+    "points": [
+      {
+        "lesson": "3.1",
+        "text": "Chia tập trước khi học quy tắc điền thiếu. Khi kiểm định chéo, ước lượng lại quy tắc bằng phần huấn luyện của từng lượt."
+      },
+      {
+        "lesson": "3.2",
+        "text": "Trước khi nối bảng, kiểm tra khóa, đơn vị đo và quan hệ một–nhiều. Đếm lại số dòng và tổng giá trị sau nối để phát hiện nhân bản."
+      },
+      {
+        "lesson": "3.3",
+        "text": "Chia thùng đồng độ rộng giữ khoảng giá trị bằng nhau. Chia đồng độ sâu nhắm đến số mẫu bằng nhau. Làm mịn thay giá trị bằng đại diện của thùng."
+      },
+      {
+        "lesson": "3.4",
+        "text": "Min–max dùng (x−min)/(max−min). Z-score dùng (x−μ)/σ. Kiểm tra cột hằng trước khi chia và giữ tham số của tập học khi áp dụng."
+      },
+      {
+        "lesson": "3.5",
+        "text": "PCA tìm các hướng trực giao giữ phương sai lớn trên dữ liệu đã định tâm. Chọn số thành phần theo lượng phương sai cần giữ và mục tiêu sử dụng."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "3.7",
+        "claim": "Sau khi học min–max trên miền 10 đến 30, một mẫu kiểm tra có thể có giá trị chuẩn hóa bằng 1,5.",
+        "correct": true,
+        "why": "Với x = 40, ta được (40−10)/(30−10) = 1,5. Chỉ khi cắt miền về [0,1] kết quả mới dừng ở 1."
+      },
+      {
+        "lesson": "3.5",
+        "claim": "Hai điểm khác nhau trước PCA luôn có tọa độ khác nhau sau khi chỉ giữ PC1.",
+        "correct": false,
+        "why": "Hai điểm (1,−1) và (−1,1) cùng chiếu về gốc trên hướng (1,1). Khác biệt dọc phương bị bỏ sẽ mất."
+      },
+      {
+        "lesson": "3.6",
+        "claim": "Một mẫu bootstrap có đúng n lượt rút từ n dòng vẫn có thể bỏ sót nhiều dòng gốc.",
+        "correct": true,
+        "why": "Mỗi lần rút có hoàn lại. Chẳng hạn từ A, B, C có thể rút A, A, C và bỏ sót B."
+      },
+      {
+        "lesson": "3.4",
+        "claim": "Nhân một cột với 3 sẽ nhân đóng góp của cột đó vào bình phương khoảng cách Euclid với 3.",
+        "correct": false,
+        "why": "Độ lệch tăng ba lần nên bình phương độ lệch tăng chín lần. Thứ tự láng giềng có thể thay đổi."
+      }
+    ]
+  },
+  {
+    "g": 4,
+    "title": "Luật kết hợp",
+    "goal": "Đếm đúng giao dịch, tỉa ứng viên và đánh giá luật so với mức nền.",
+    "prereq": [
+      1
+    ],
+    "points": [
+      {
+        "lesson": "4.1",
+        "text": "Support của mẫu X là số giỏ chứa toàn bộ X chia tổng số giỏ. Một giỏ chứa nhiều bản sao của cùng mục vẫn chỉ góp một lượt."
+      },
+      {
+        "lesson": "4.2",
+        "text": "Apriori nối các tập phổ biến rồi loại ứng viên có ít nhất một tập con không phổ biến. Các ứng viên còn lại phải được đếm trên dữ liệu."
+      },
+      {
+        "lesson": "4.3",
+        "text": "Tập phổ biến đóng khi không có tập lớn hơn chứa nó với cùng số đếm. Tập cực đại khi không có tập lớn hơn chứa nó còn phổ biến."
+      },
+      {
+        "lesson": "4.4",
+        "text": "Confidence(X ⇒ Y) = số giỏ có cả X và Y / số giỏ có X. Đảo luật giữ nguyên tử số và đổi nhóm làm mẫu số."
+      },
+      {
+        "lesson": "4.5",
+        "text": "Khi chiếu FP-tree theo mục C, lần ngược từng nút C về gốc. Bỏ C khỏi đường đi và dùng số đếm tại chính nút C làm trọng số tiền tố."
+      },
+      {
+        "lesson": "4.6",
+        "text": "Lift = confidence(X ⇒ Y) / support(Y). Giá trị lớn hơn 1 cho biết Y xuất hiện trong nhóm X nhiều hơn mức nền, khi các mẫu số dương."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "4.2",
+        "claim": "Nếu AB, AC, BC đều phổ biến thì ABC cũng phổ biến.",
+        "correct": false,
+        "why": "Với ba giỏ AB, AC, BC và ngưỡng đếm 1, mỗi cặp đều đạt nhưng không có giỏ nào chứa cả ba."
+      },
+      {
+        "lesson": "4.3",
+        "claim": "Tập A có thể đóng dù tập AB cũng phổ biến.",
+        "correct": true,
+        "why": "Với hai giỏ A và AB, ngưỡng 1, A có số đếm 2 và AB có số đếm 1. A đóng vì không tập lớn hơn nào có cùng số đếm 2."
+      },
+      {
+        "lesson": "4.7",
+        "claim": "Trong 17 giỏ, ngưỡng support ít nhất 20% đòi hỏi ít nhất 4 giỏ.",
+        "correct": true,
+        "why": "17 × 0,2 = 3,4. Ba giỏ chỉ đạt khoảng 17,65%, nên phải làm tròn lên đến 4."
+      },
+      {
+        "lesson": "4.6",
+        "claim": "Nếu hai chiều của một luật có confidence khác nhau thì lift cũng khác nhau.",
+        "correct": false,
+        "why": "Khi hai vế đều có support dương, lift bằng support của phần đồng xuất hiện chia tích support hai vế. Đổi thứ tự hai thừa số giữ nguyên kết quả."
+      }
+    ]
+  },
+  {
+    "g": 5,
+    "title": "Phân cụm",
+    "goal": "Chọn cách tạo cụm theo hình dạng dữ liệu và giải thích thay đổi khi chỉnh tham số.",
+    "prereq": [
+      10
+    ],
+    "points": [
+      {
+        "lesson": "5.2",
+        "text": "Đọc cây tích tụ từ lá lên. Nếu quy ước gộp ở độ cao ≤ h, mỗi lần nối hai cụm dưới hoặc đúng đường cắt làm giảm số cụm đi một."
+      },
+      {
+        "lesson": "5.3",
+        "text": "Giữa hai cụm, single linkage lấy khoảng cách nhỏ nhất, complete lấy lớn nhất, average lấy trung bình mọi cặp chéo. Single dễ nối chuỗi."
+      },
+      {
+        "lesson": "5.4",
+        "text": "K-means luân phiên gán về tâm gần nhất và lấy trung bình từng cụm. SSE là tổng bình phương khoảng cách tới tâm được gán."
+      },
+      {
+        "lesson": "5.5",
+        "text": "Đường khuỷu gợi ý nơi thêm tâm bắt đầu ít cải thiện chi phí. So nhiều lần khởi tạo và xem cụm có ý nghĩa thực tế hay không."
+      },
+      {
+        "lesson": "5.6",
+        "text": "Trong DBSCAN, lõi có ít nhất MinPts điểm trong bán kính ε theo quy ước tính cả chính nó. Điểm biên chạm lõi nhưng không đủ mật độ để lan cụm."
+      },
+      {
+        "lesson": "5.7",
+        "text": "Silhouette dùng a là khoảng cách trung bình trong cụm và b là trung bình nhỏ nhất tới một cụm khác. Với cụm nhiều điểm và max(a,b) > 0, s = (b−a)/max(a,b)."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "5.4",
+        "claim": "Nếu không còn điểm đổi cụm trong K-means thì đã tìm được SSE nhỏ nhất trong mọi cách chia cùng k.",
+        "correct": false,
+        "why": "Đó là nghiệm ổn định của lần chạy hiện tại. Một cách khởi tạo khác có thể đưa thuật toán tới phân hoạch có SSE thấp hơn."
+      },
+      {
+        "lesson": "5.9",
+        "claim": "Một điểm biên chung nằm trong bán kính của hai lõi luôn nối hai cụm lõi thành một.",
+        "correct": false,
+        "why": "DBSCAN chỉ mở rộng từ lõi. Nếu đường nối duy nhất đi qua một điểm không đủ điều kiện lõi, hai nhóm lõi có thể vẫn tách biệt."
+      },
+      {
+        "lesson": "5.7",
+        "claim": "Với a = 6 và b = 4, điểm có silhouette âm dù nó vẫn có thể nằm rất gần một điểm cùng cụm.",
+        "correct": true,
+        "why": "Hệ số bằng (4−6)/6 = −1/3. Một cặp gần vẫn có thể đi cùng khoảng cách trung bình lớn tới các điểm khác trong cụm."
+      },
+      {
+        "lesson": "5.8",
+        "claim": "Trong hỗn hợp hai Gaussian, tại vị trí có cùng mật độ thành phần dương, trách nhiệm có thể là 0,8 và 0,2.",
+        "correct": true,
+        "why": "Mỗi mật độ còn được nhân với trọng số trộn. Nếu hai trọng số là 0,8 và 0,2 thì khi chuẩn hóa, thừa số mật độ chung triệt tiêu."
+      }
+    ]
+  },
+  {
+    "g": 6,
+    "title": "Phân lớp",
+    "goal": "Chọn mô hình phân lớp, đọc ma trận nhầm lẫn và nhận ra tác động của ngưỡng.",
+    "prereq": [
+      10
+    ],
+    "points": [
+      {
+        "lesson": "6.1",
+        "text": "Dùng tập học để ước lượng tham số, tập xác thực để chọn mô hình và ngưỡng. Chỉ đánh giá cuối trên tập kiểm thử độc lập."
+      },
+      {
+        "lesson": "6.3",
+        "text": "Độ giảm hỗn tạp bằng độ hỗn tạp cha trừ trung bình có trọng số của các nút con. Trọng số là tỉ lệ số mẫu đi vào mỗi nút."
+      },
+      {
+        "lesson": "6.4",
+        "text": "Naive Bayes so P(c) × ∏ⱼ P(xⱼ ∣ c) giữa các lớp. Giả thiết độc lập có điều kiện được đặt bên trong mỗi lớp."
+      },
+      {
+        "lesson": "6.5",
+        "text": "k-NN dựa vào khoảng cách và cách bỏ phiếu. Chuẩn hóa đặc trưng trước khi tìm láng giềng nếu muốn hạn chế ảnh hưởng của đơn vị đo."
+      },
+      {
+        "lesson": "6.8",
+        "text": "Precision = TP/(TP+FP) xét nhóm dự báo dương. Recall = TP/(TP+FN) xét nhóm dương thật. Khi mẫu số bằng 0 phải nêu quy ước."
+      },
+      {
+        "lesson": "6.7",
+        "text": "ROC đặt FPR trên trục ngang và TPR trên trục dọc. Hạ ngưỡng để nhận thêm mẫu, gom toàn bộ mẫu có cùng điểm trong một lần thay đổi."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "6.2",
+        "claim": "Đổi điều kiện gốc từ x ≤ 4 sang x < 4 có thể đổi nhãn của một điểm dù mọi nút phía dưới giữ nguyên.",
+        "correct": true,
+        "why": "Điểm x = 4 chuyển nhánh ngay từ gốc. Nếu hai đường đi kết thúc ở hai lá khác nhãn thì dự báo đổi."
+      },
+      {
+        "lesson": "6.6",
+        "claim": "Với SVM lề mềm, mẫu có nhãn t = +1 và f(x) = 0,4 vừa được phân đúng vừa chịu phạt hinge.",
+        "correct": true,
+        "why": "Dấu của f là dương, nhưng t × f chỉ bằng 0,4. Tổn thất max(0, 1−t × f) bằng 0,6."
+      },
+      {
+        "lesson": "6.8",
+        "claim": "Mô hình phát hiện được 90% ca bệnh thật thì 90% cảnh báo của nó chính xác.",
+        "correct": false,
+        "why": "Phát hiện 9 trong 10 ca cho recall 90%. Nếu có thêm 21 cảnh báo sai, precision chỉ là 9/30 = 30%."
+      },
+      {
+        "lesson": "6.11",
+        "claim": "Hai mẫu khác nhãn cùng điểm 0,7 có thể được tách bằng cách đổi quy tắc từ ≥ 0,7 sang > 0,7.",
+        "correct": false,
+        "why": "Quy tắc đầu nhận cả hai, quy tắc sau loại cả hai. Một ngưỡng trên cùng điểm không thể tách cặp này."
+      }
+    ]
+  },
+  {
+    "g": 7,
+    "title": "Học sâu",
+    "goal": "Theo dõi kích thước, trọng số và đường truyền thông tin qua các tầng mạng.",
+    "prereq": [
+      6
+    ],
+    "points": [
+      {
+        "lesson": "7.2",
+        "text": "Nơron tính z = w·x + b rồi áp dụng hàm kích hoạt. ReLU giữ phần dương và đưa phần âm về 0. Sigmoid tại z = 0 cho 0,5."
+      },
+      {
+        "lesson": "7.3",
+        "text": "Lan truyền xuôi tính dự đoán và mất mát. Lan truyền ngược tính gradient. Bộ tối ưu dùng gradient để cập nhật tham số."
+      },
+      {
+        "lesson": "7.4",
+        "text": "Bộ lọc CNN dùng chung trọng số ở các vị trí. Trong phép trượt minh họa, nhân từng ô với trọng số cùng vị trí rồi cộng trước khi áp dụng kích hoạt."
+      },
+      {
+        "lesson": "7.8",
+        "text": "Với dilation 1, kích thước mỗi chiều đầu ra là ⌊(N+2P−K)/S⌋ + 1 nếu kernel K vừa miền đệm. P là đệm mỗi bên và S là bước trượt."
+      },
+      {
+        "lesson": "7.6",
+        "text": "Trong LSTM, cổng quên điều tiết phần nhớ cũ, cổng vào điều tiết phần ghi mới. Cổng ra lọc thông tin từ trạng thái nhớ để tạo trạng thái ẩn."
+      },
+      {
+        "lesson": "7.7",
+        "text": "Attention so truy vấn với các khóa. Softmax tạo trọng số tổng bằng 1 cho mỗi truy vấn rồi dùng các trọng số đó cộng các vectơ giá trị."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "7.3",
+        "claim": "Với 101 mẫu và batch 20, giữ cả lô cuối và cập nhật sau mỗi lô sẽ có 5 lần cập nhật trong một epoch.",
+        "correct": false,
+        "why": "Năm lô đủ kích thước dùng 100 mẫu. Mẫu thứ 101 tạo lô thứ sáu nên có 6 lần cập nhật."
+      },
+      {
+        "lesson": "7.5",
+        "claim": "Hai vùng có kết quả max pooling giống nhau vẫn có thể cho kết quả average pooling khác nhau.",
+        "correct": true,
+        "why": "Vùng [5,1,1,1] và [5,5,5,5] cùng có max là 5 nhưng trung bình lần lượt là 2 và 5."
+      },
+      {
+        "lesson": "7.6",
+        "claim": "Nếu cổng ra LSTM bằng 0 thì toàn bộ bộ nhớ ở bước đó bị xóa.",
+        "correct": false,
+        "why": "Khi cổng ra đóng, hₜ bằng 0. Nếu cổng quên bằng 1 và cổng vào bằng 0, cₜ vẫn giữ nguyên cₜ₋₁."
+      },
+      {
+        "lesson": "7.7",
+        "claim": "Cộng cùng một số vào mọi điểm trước softmax trong một hàng sẽ giữ nguyên trọng số chú ý của hàng đó.",
+        "correct": true,
+        "why": "Sau phép mũ, mọi tử số và mẫu số đều nhân với cùng một hệ số dương. Hệ số này triệt tiêu khi chia."
+      }
+    ]
+  },
+  {
+    "g": 8,
+    "title": "Xử lý ngôn ngữ",
+    "goal": "Chọn biểu diễn còn giữ được thông tin cần cho tác vụ xử lý văn bản.",
+    "prereq": [
+      3,
+      7
+    ],
+    "points": [
+      {
+        "lesson": "8.1",
+        "text": "Khoảng trắng trong tiếng Việt thường tách tiếng. Quyết định ghép tiếng thành từ làm thay đổi số token, tần số và các cặp từ kề nhau."
+      },
+      {
+        "lesson": "8.2",
+        "text": "Nhận dạng thực thể tìm đoạn và loại thực thể. Trích xuất quan hệ cần thêm hướng liên hệ. Phân tích sự kiện cần xác định hành động và vai tham gia."
+      },
+      {
+        "lesson": "8.3",
+        "text": "TF đo mức xuất hiện trong tài liệu. DF đếm số tài liệu chứa từ. Với IDF = ln(N/df), từ xuất hiện trong mọi tài liệu có trọng số IDF bằng 0."
+      },
+      {
+        "lesson": "8.4",
+        "text": "Vectơ tĩnh gán cùng biểu diễn cho một mục từ. Mô hình theo ngữ cảnh có thể tạo hai vectơ khác nhau cho hai lần xuất hiện của cùng từ."
+      },
+      {
+        "lesson": "8.6",
+        "text": "ROUGE-n so các cụm n đơn vị liên tiếp với bản chuẩn. Tăng n đòi hỏi khớp cả trật tự trên đoạn dài hơn. So các mô hình trên cùng n và cùng thước đo."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "8.7",
+        "claim": "Nếu tách theo từ, “Lan gọi Nam” và “Nam gọi Lan” có cùng vectơ đếm từ nhưng không có bigram chung.",
+        "correct": true,
+        "why": "Cả hai có mỗi từ một lần. Câu đầu có Lan–gọi và gọi–Nam, câu sau có Nam–gọi và gọi–Lan."
+      },
+      {
+        "lesson": "8.3",
+        "claim": "Một từ lặp 30 lần trong đúng một tài liệu của bộ 100 tài liệu có df bằng 30.",
+        "correct": false,
+        "why": "DF của từ là 1 vì chỉ có một tài liệu chứa nó. Số 30 là TF theo cách đếm thô trong tài liệu đó."
+      },
+      {
+        "lesson": "8.2",
+        "claim": "Hai câu có cùng danh sách thực thể và cùng nhãn thực thể vẫn có thể mô tả hai quan hệ ngược hướng.",
+        "correct": true,
+        "why": "“Lan giúp An” và “An giúp Lan” đều có hai tên người. Chủ thể và đối tượng của hành động giúp đã hoán đổi."
+      },
+      {
+        "lesson": "8.5",
+        "claim": "Trong đồ thị từ, đường đi ngắn nhất giữa hai từ luôn bằng hiệu tuyệt đối hai chỉ số trong chuỗi.",
+        "correct": false,
+        "why": "Hiệu chỉ số cho số bước dọc chuỗi. Nếu thêm cạnh cú pháp trực tiếp giữa vị trí 1 và 5, đường đi theo cạnh đó chỉ dài 1."
+      }
+    ]
+  },
+  {
+    "g": 9,
+    "title": "Hệ gợi ý",
+    "goal": "Phân biệt dự đoán điểm với xếp hạng và chọn đúng nguồn tín hiệu.",
+    "prereq": [
+      4,
+      10
+    ],
+    "points": [
+      {
+        "lesson": "9.1",
+        "text": "Lọc theo nội dung so đặc trưng món với sở thích. Lọc cộng tác khai thác tương tác của nhiều người. Ràng buộc do người dùng cung cấp hỗ trợ gợi ý dựa trên tri thức."
+      },
+      {
+        "lesson": "9.2",
+        "text": "Ma trận người–món có người theo hàng, món theo cột. Tìm người tương tự bằng các món cùng đánh giá. Tìm món tương tự bằng những người cùng đánh giá chúng."
+      },
+      {
+        "lesson": "9.3",
+        "text": "Trong mô hình nhân tử ẩn cơ bản, điểm dự đoán là tích vô hướng giữa vectơ người và món. Cả hướng lẫn độ dài đều có thể ảnh hưởng thứ hạng."
+      },
+      {
+        "lesson": "9.4",
+        "text": "Lượt xem và mua là tín hiệu ngầm. Giỏ hàng cho biết đồng xuất hiện, còn dự đoán món tiếp theo cần giữ thứ tự hành động."
+      },
+      {
+        "lesson": "9.5",
+        "text": "Precision@k lấy số món đúng trong k kết quả chia k. Recall@k chia số đó cho tổng món liên quan. Reciprocal rank xét hạng đúng đầu tiên."
+      },
+      {
+        "lesson": "9.6",
+        "text": "DCG giảm đóng góp theo thứ hạng. NDCG chia DCG cho mức lý tưởng cùng k và cùng công thức gain khi mức lý tưởng dương."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "9.2",
+        "claim": "Trên thang điểm 0–5, có thể thay mọi ô chưa chấm bằng 0 trước khi tính trung bình điểm đã chấm.",
+        "correct": false,
+        "why": "Người chấm 0 và 4, bỏ trống một ô, có trung bình 2. Thêm một số 0 vào mẫu sẽ hạ trung bình xuống 4/3."
+      },
+      {
+        "lesson": "9.5",
+        "claim": "Với đúng hai món liên quan X và Y, hai danh sách [X,Z,Y] và [Z,X,Y] có cùng recall@3 nhưng reciprocal rank khác nhau.",
+        "correct": true,
+        "why": "Cả hai tìm đủ X và Y nên recall@3 bằng 1. Món đúng đầu tiên ở hạng 1 và 2 nên reciprocal rank là 1 và 1/2."
+      },
+      {
+        "lesson": "9.3",
+        "claim": "Xếp hạng theo cosine luôn giữ nguyên thứ tự xếp theo tích vô hướng khi cố định người dùng.",
+        "correct": false,
+        "why": "Với người (1,0), món (2,2) có tích bằng 2 còn (1,0) có tích bằng 1. Cosine lần lượt xấp xỉ 0,707 và 1, nên thứ tự đảo."
+      },
+      {
+        "lesson": "9.4",
+        "claim": "Một món chưa từng được nhấp vẫn có thể phù hợp với người dùng.",
+        "correct": true,
+        "why": "Có thể hệ thống chưa từng hiển thị món đó cho họ. Thiếu lượt nhấp còn phụ thuộc vào cơ hội tiếp xúc."
+      }
+    ]
+  },
+  {
+    "g": 10,
+    "title": "Khoảng cách và độ tương tự",
+    "goal": "Chọn độ đo theo kiểu biến và dự đoán tác động của việc đổi thang hoặc đổi chuẩn.",
+    "prereq": [
+      3
+    ],
+    "points": [
+      {
+        "lesson": "10.1",
+        "text": "Với cùng vectơ độ lệch, L₁ cộng trị tuyệt đối, L₂ lấy căn tổng bình phương, L∞ lấy độ lệch tuyệt đối lớn nhất. Luôn có L∞ ≤ L₂ ≤ L₁."
+      },
+      {
+        "lesson": "10.2",
+        "text": "Cosine chia tích vô hướng cho tích hai độ dài khác 0. Jaccard trên hai tập có hợp khác rỗng lấy kích thước giao chia kích thước hợp."
+      },
+      {
+        "lesson": "10.3",
+        "text": "Với dữ liệu hỗn hợp, quy từng độ khác biệt về thang chung. Khi bỏ thuộc tính thiếu, chia tổng có trọng số cho tổng trọng số thực sự được dùng."
+      },
+      {
+        "lesson": "10.4",
+        "text": "KL(P∥Q) tính kỳ vọng theo P của log(P/Q). Với chuỗi, Levenshtein tìm chi phí nhỏ nhất qua chèn, xóa hoặc thay thế ký tự."
+      },
+      {
+        "lesson": "10.5",
+        "text": "Một metric phải không âm, bằng 0 khi và chỉ khi hai đối tượng trùng nhau, đối xứng và thỏa bất đẳng thức tam giác."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "10.1",
+        "claim": "Một điểm ngoài quả cầu L₁ bán kính 3 vẫn có thể nằm bên trong quả cầu L₂ cùng tâm và bán kính.",
+        "correct": true,
+        "why": "Với độ lệch (2,2), L₁ bằng 4 còn L₂ bằng √8 ≈ 2,83. Hai chuẩn cho hai kết luận khác nhau."
+      },
+      {
+        "lesson": "10.2",
+        "claim": "Cosine giữa (1,2) và (2,4) bằng 1 nên khoảng cách Euclid của chúng bằng 0.",
+        "correct": false,
+        "why": "Hai vectơ cùng hướng nhưng khác độ dài. Hiệu có độ dài √5, nên khoảng cách Euclid dương."
+      },
+      {
+        "lesson": "10.3",
+        "claim": "Hai thuộc tính so được có độ khác biệt 0,2 và 0,8. Khi bỏ thuộc tính thứ ba bị thiếu và dùng trọng số đều, khoảng cách trung bình là 0,5.",
+        "correct": true,
+        "why": "Chỉ hai thuộc tính tham gia. Tổng bằng 1 chia cho 2, thay vì chia cho cả ba cột."
+      },
+      {
+        "lesson": "10.5",
+        "claim": "Độ khác biệt 1 − cosine thỏa bất đẳng thức tam giác trên các vectơ đơn vị.",
+        "correct": false,
+        "why": "Với ba hướng 0°, 60° và 120°, đi thẳng cho 1,5. Tổng hai chặng qua 60° chỉ bằng 0,5 + 0,5 = 1."
+      }
+    ]
+  },
+  {
+    "g": 11,
+    "title": "Phát hiện ngoại lai",
+    "goal": "Nhận diện đúng nhóm so sánh, tính mật độ cục bộ và đọc dấu điểm ngoại lai.",
+    "prereq": [
+      5
+    ],
+    "points": [
+      {
+        "lesson": "11.1",
+        "text": "Ngoại lai toàn cục khác phần lớn tập dữ liệu. Ngoại lai theo bối cảnh cần nhóm so sánh phù hợp, chẳng hạn các lần đo cùng khung giờ."
+      },
+      {
+        "lesson": "11.2",
+        "text": "Với điểm p và láng giềng o, khoảng cách tiếp cận là max(d(p,o), dₖ(o)). LRD của p bằng nghịch đảo của trung bình các khoảng cách tiếp cận khi trung bình đó dương."
+      },
+      {
+        "lesson": "11.2",
+        "text": "LOF của p bằng LRD trung bình của láng giềng chia LRD của p. Gần 1 gợi ý mật độ tương tự, lớn hơn 1 cho thấy p thưa hơn lân cận."
+      },
+      {
+        "lesson": "11.3",
+        "text": "Nếu hệ thống lưu −LOF, điểm càng âm tương ứng LOF càng lớn. Đổi cả dấu ngưỡng và chiều bất đẳng thức khi lọc."
+      }
+    ],
+    "traps": [
+      {
+        "lesson": "11.1",
+        "claim": "Hai lần đo lưu lượng cùng bằng 40 phải có cùng kết luận ngoại lai theo giờ.",
+        "correct": false,
+        "why": "Nếu khoảng thường gặp lúc 02 giờ là 1–5 và lúc 10 giờ là 30–60 thì chỉ số đo đầu nằm ngoài khoảng tương ứng."
+      },
+      {
+        "lesson": "11.2",
+        "claim": "Một điểm có LRD rất nhỏ vẫn có thể có LOF bằng 1.",
+        "correct": true,
+        "why": "Nếu LRD của điểm và LRD trung bình của láng giềng đều bằng 0,02 thì tỉ số bằng 1. Cả vùng có thể cùng thưa."
+      },
+      {
+        "lesson": "11.3",
+        "claim": "Với quy tắc LOF > 1,5, điểm lưu dưới dạng −LOF bằng −1,5 không vượt ngưỡng.",
+        "correct": true,
+        "why": "Điều kiện tương đương −LOF < −1,5. Dấu nhỏ hơn nghiêm ngặt loại trường hợp bằng ngưỡng."
+      },
+      {
+        "lesson": "11.2",
+        "claim": "Nếu d(p,o) = 2, dₖ(p) = 5 và dₖ(o) = 3 thì khoảng cách tiếp cận từ p tới o bằng 5.",
+        "correct": false,
+        "why": "Lấy khoảng cách k của láng giềng o làm mức sàn. Kết quả là max(2,3) = 3. Dùng 5 sẽ đổi vai trò của hai điểm."
+      }
+    ]
+  }
+]

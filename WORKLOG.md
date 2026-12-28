@@ -59,3 +59,16 @@ Từ 35225c6. [Bản offline](reports/v18/RELEASE_NOTES.md) bổ sung nhật ký
 ## V19 và V20 · P16–P19 · 28/12/2026
 
 Từ 455a207, dựng hai mốc và nghiệm thu gói V20 tại c17ebe8. [Kiểm tra độc lập](reports/v20/review.md) phát hiện một lỗi mất điểm giữa hai tab, đã [sửa và thử lại](reports/v20/recheck.md). [Toàn bộ kiểm thử bản sạch](reports/v20/clean-run.txt) đạt. Bản bàn giao chỉ gồm chín trang HTML offline. [Cách sử dụng và quay lại V18](reports/v20/RELEASE_NOTES.md). Chưa xuất bản V19 hoặc V20. Các giới hạn về PDF và rà soát nội dung từ những phase trước vẫn còn.
+
+## V22 · P20–P25 · Ôn trọng tâm
+
+| Phase | Ưu tiên | Kết quả cục bộ |
+|---|---|---|
+| P20 | P0 | Bản đồ 11 chủ đề, kiểm tra quan hệ tiên quyết |
+| P21 | P0 | 60 ý và liên kết bài học |
+| P22 | P0 | 44 câu đúng sai có giải thích |
+| P23 | P0 | 12 dạng có hướng dẫn và bài mẫu |
+| P24 | P0 | Chấm số từng bước, tách đúng lần đầu với đã hỗ trợ |
+| P25 | P1 | 20 bộ mỗi dạng, hai chiều tính, 480 đề |
+
+[Nguồn và giới hạn](reports/v22/RESEARCH.md) · [Cách dùng và kiểm thử](reports/v22/RELEASE_NOTES.md). Bản cục bộ kế thừa V21. Chưa đẩy V22 lên main từ xa.

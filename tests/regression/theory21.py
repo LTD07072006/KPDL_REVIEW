@@ -1,8 +1,9 @@
 """Run after build_v21.py with Playwright Chromium installed."""
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-url = (Path(__file__).resolve().parents[2]/'dist-v21/index.html').as_uri()
+url = (Path(__file__).resolve().parents[2]/(sys.argv[1] if len(sys.argv)>1 else 'dist-v21')/'index.html').as_uri()
 walk = """() => {
  const one = s => document.querySelector(s)
  const check = (ok,id) => {if(!ok) throw Error(id)}

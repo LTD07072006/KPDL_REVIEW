@@ -10,7 +10,8 @@ from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root/'tools/build'))
 from build_v20 import base
-archive=root.parent/'INT3209-KPDL-1000-v20.zip'
+target = sys.argv[1] if len(sys.argv)>1 else 'dist-v20'
+archive=root.parent/f'INT3209-KPDL-1000-{target[5:]}.zip'
 
 
 def check_files(site):
@@ -19,7 +20,7 @@ def check_files(site):
         z.extractall(site)
     assert base.extract(site/'index.html')==base.extract(root/'dist-v18/index.html')
     for file in site.iterdir():
-        assert file.read_bytes()==(root/'dist-v20'/file.name).read_bytes()
+        assert file.read_bytes()==(root/target/file.name).read_bytes()
         text=file.read_text(encoding='utf8')
         assert not re.search(r'file:///|[a-zA-Z]:\\Users\\|github_pat_|BEGIN PRIVATE KEY',text)
         for path in re.findall(r"""(?:href|src)=['"]((?:\./)?[\w.-]+\.html)['"]""",text):
@@ -118,13 +119,13 @@ def rollback(browser):
       rateCard18(0,0,true)
     }""")
     state=page.evaluate("[s.items,study18]")
-    for version in ('dist-v20','dist-v18','dist-v20'):
+    for version in (target,'dist-v18',target):
         page.goto('about:blank')
-        page.goto(origin+'#dm03' if version=='dist-v20' else origin)
+        page.goto(origin+'#dm03' if version==target else origin)
         page.reload()
         actual=page.evaluate('[s.items,study18]')
         assert actual==state,(version,actual,state)
-        if version=='dist-v20':
+        if version==target:
             page.locator('#fixedMark').click()
             page.evaluate('oral19(0);oral19Rate(1,2)')
         else:
@@ -137,7 +138,7 @@ def rollback(browser):
             state=updated
     assert page.evaluate("oral19Scores[1]===2 && !fixed19.state.marked[0]")
     ctx.close()
-    print('V18 -> V20 -> V18 -> V20 same origin synthetic storage PASS')
+    print(f'V18 -> {target} -> V18 -> {target} same origin synthetic storage PASS')
 
 
 with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:

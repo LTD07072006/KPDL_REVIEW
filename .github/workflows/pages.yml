@@ -22,12 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build V21
-        run: python3 -B tools/build/build_v21.py
+      - name: Check focused practice
+        run: node tests/regression/focus22.cjs
+      - name: Build V22
+        run: python3 -B tools/build/build_v22.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-v21
+          path: dist-v22
       - id: deployment
         uses: actions/deploy-pages@v4
 

@@ -1,0 +1,33 @@
+.focus22{max-width:1040px;margin:auto;line-height:1.6;color:#1c3949;overflow-wrap:anywhere}
+.focus22 h1{font-size:clamp(1.55rem,4vw,2rem);margin:20px 0 12px}
+.focus22 h2{font-size:1.17rem;line-height:1.35;margin:12px 0}
+.focus22 .card{margin:16px 0;padding:clamp(15px,3vw,24px);min-width:0}
+.focus22 a{color:#05645d;font-weight:650;text-underline-offset:3px}
+.focus22 a:hover{text-decoration:underline}
+.focus22 label,.focus22 select,.focus22 input,.focus22 button{max-width:100%;min-width:0}
+.focus22 .row{gap:12px;flex-wrap:wrap}
+.focus22 p{margin:12px 0;white-space:pre-line}
+.focus22 select{display:block;margin:4px 0}
+.focus22 [hidden]{display:none!important}
+.focus22 small,.note22{color:#506777;font-size:.9rem}
+.focus22 .grid22{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:16px}
+.focus22 .grid22 .card{display:flex;flex-direction:column;margin:0}
+.grid22 h2 a{text-decoration:none}
+.grid22 .row{margin-top:auto;padding-top:14px}
+.focus22 .pill22,.bar22 a,.bar22 span{padding:9px 13px;border-radius:10px;display:inline-block;text-decoration:none;background:#e6f5ef}
+.bar22,.path22{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar22 span,.focus22 #next22{background:#06675f;color:white;font-weight:700}
+.path22{padding:18px;margin:18px 0;background:#113c48;border-radius:16px;color:#88c8be}
+.focus22 .path22 a{color:#fff;text-decoration:none;font-size:.92rem;padding:4px}
+.focus22 .path22 a:focus-visible{outline-color:#ffd975}
+.prior22{border-top:1px solid #d7e3e7;padding-top:10px;font-size:.93rem}
+.lead22,.warn22{border-left:4px solid #138878;background:#edf9f6;padding:14px 16px;border-radius:8px}
+.warn22{border-color:#bb7511;background:#fff6df;color:#603f11}
+.points22{padding-left:1.45rem}
+.points22 li,.past22{padding:12px 0;border-bottom:1px solid #dbe6e8}
+.points22 li::marker{font-weight:bold;color:#087269}
+.past22 summary{cursor:pointer;font-weight:600}
+.trap22 [aria-pressed=true]{background:#104f58;color:white;opacity:1}
+#form22{margin-top:20px}
+#feedback22{margin-top:10px;font-weight:500}
+#value22{width:190px;border:1px solid #728d97;border-radius:8px;padding:10px;font-size:16px}
