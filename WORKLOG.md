@@ -20,10 +20,10 @@ Ngày 28/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 | P13 | V18 | Thống kê lỗi và tạo buổi luyện cá nhân | Sau P09 · A hoặc C | Đạt 4 hồ sơ thử | [Báo cáo](reports/v18/stats.md) |
 | P14 | V18 | Lịch ôn cách quãng và sao lưu tiến độ | Sau P13 · C | Đạt 2 múi giờ và sao lưu | [Báo cáo](reports/v18/schedule.md) |
 | P15 | V18 | Flashcards và tờ công thức | Sau P12 · B hoặc D | 45 thẻ và 59 mục công thức | [Báo cáo](reports/v18/cards.md) |
-| P16 | V19 | Bộ đề cố định DM01–DM10 và chế độ thi | Sau P09 · A hoặc B | Chờ | — |
-| P17 | V19 | Luyện vấn đáp theo đề cương | Sau P12 hoặc P09 nếu dùng bài hiện có · B và E | Chờ | — |
-| P18 | V20 | Giao diện, khả năng tiếp cận và hiệu năng | Sau khi tích hợp các tính năng được chọn · D, E kiểm tra độc lập | Chờ | — |
-| P19 | V20 | Phản biện độc lập, đóng gói và chuẩn bị phát hành | Sau P18 và mọi phase được chọn · E rà soát, A tích hợp | Chờ | — |
+| P16 | V19 | Bộ đề cố định DM01–DM10 và chế độ thi | Sau P09 · A hoặc B | 10 đề, 9 đề mới | [Báo cáo](reports/v20/fixed.md) |
+| P17 | V19 | Luyện vấn đáp theo đề cương | Sau P12 hoặc P09 nếu dùng bài hiện có · B và E | 24 chuỗi và tự chấm | [Báo cáo](reports/v20/oral.md) |
+| P18 | V20 | Giao diện, khả năng tiếp cận và hiệu năng | Sau khi tích hợp các tính năng được chọn · D, E kiểm tra độc lập | Đạt 5 cấu hình thử | [Báo cáo](reports/v20/QA.md) |
+| P19 | V20 | Phản biện độc lập, đóng gói và chuẩn bị phát hành | Sau P18 và mọi phase được chọn · E rà soát, A tích hợp | Đã kiểm ZIP và quay lui, chưa công bố | [Báo cáo](reports/v20/RELEASE_NOTES.md) |
 
 ## Nhật ký P00
 
@@ -55,4 +55,7 @@ Từ 182a903e. Ba nhóm thực hiện đọc hình, mô phỏng và nghiên cứ
 ## V18 · P13–P15 · 28/12/2026
 
 Từ 35225c6. [Bản offline](reports/v18/RELEASE_NOTES.md) bổ sung nhật ký riêng, buổi 15 câu, lịch ôn, sao lưu và thẻ học. Chưa triển khai.
-V19/V20 P16-P19 hoan tat. P16 10 de co dinh, P17 24 chuoi van dap, P18 audit da kich thuoc, P19 ZIP va rollback da kiem tra. Chua deploy V20.
+
+## V19 và V20 · P16–P19 · 28/12/2026
+
+Từ 455a207, dựng hai mốc và nghiệm thu gói V20 tại c17ebe8. [Kiểm tra độc lập](reports/v20/review.md) phát hiện một lỗi mất điểm giữa hai tab, đã [sửa và thử lại](reports/v20/recheck.md). [Toàn bộ kiểm thử bản sạch](reports/v20/clean-run.txt) đạt. Bản bàn giao chỉ gồm chín trang HTML offline. [Cách sử dụng và quay lại V18](reports/v20/RELEASE_NOTES.md). Chưa xuất bản V19 hoặc V20. Các giới hạn về PDF và rà soát nội dung từ những phase trước vẫn còn.

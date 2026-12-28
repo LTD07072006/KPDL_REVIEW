@@ -3,9 +3,7 @@
 **ĐÃ SỬA** trong commit `c17ebe87674ca22ada236d2d4c0e2cea45c11cdc`. Báo cáo ban đầu bên dưới ghi S0 trên SHA cũ. Bản hiện tại tách điểm theo từng ID và kiểm thử hai tab trong `release20.py`.
 
 ## S0 đã khắc phục · Mất điểm đã lưu khi chấm hai chuỗi ở hai tab
-## Kiểm tra sau sửa
 
-`node tests/regression/oral19.cjs` và `python tests/regression/release20.py` đạt kiểm tra hai tab. Điểm ID 7 và ID 10 được lưu ở các khóa riêng, không còn ghi đè snapshot toàn bộ.
 Theo bảng mức độ trong `docs/INT3209-T3-Phases.md`, mất tiến độ là S0. Trong Chrome offline cùng hồ sơ tạm, mở **cả hai** tab A ở `#van-dap/7` và B ở `#van-dap/10` trước khi chấm. Chấm 1 tại A, rồi 1 tại B. Khóa `int3209.oral19.v1` đổi từ `{"7":1}` sang `{"10":1}`. Tải lại A hiện “Chưa tự chấm”. Kỳ vọng còn cả hai điểm. Hàm `oral19Rate` trong `content/oral/oral.js` ghi đè toàn bộ đối tượng đã đọc lúc mở tab. Cần giữ điểm các ID khác khi ghi và kiểm lại bằng hai tab trước khi phát hành.
 
 ## Phương pháp và kết quả
@@ -41,3 +39,8 @@ Mỗi hàng là câu đầu đề, ID nội bộ từ 0. Cả chín kết quả 
 ## Giới hạn
 
 Đã đọc đáp án mẫu vấn đáp cùng mã rồi kiểm lại phép tính. Chưa đối chiếu trực tiếp PDF, giải toàn bộ ngân hàng, tự chạy lại toàn bộ P09, thử rollback hay xác minh website công khai trong lượt này. Cần kiểm tra lại SHA mới sau khi sửa S0.
+
+## Kiểm tra sau sửa
+
+`node tests/regression/oral19.cjs` và `python tests/regression/release20.py` đạt kiểm tra hai tab. Điểm ID 7 và ID 10 được lưu ở các khóa riêng, không còn ghi đè snapshot toàn bộ.
+Xem [bằng chứng kiểm tra lại độc lập](recheck.md).
