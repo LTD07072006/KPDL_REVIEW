@@ -15,9 +15,9 @@ def vectors(Q):
         norm=math.sqrt(sum(x*x for x in v.values()))
         yield {k:x/norm for k,x in v.items()}
 
-def test_bank():
+def test_bank(version="v16"):
     old=extract()['Q']
-    data=extract(root/'dist-v16/index.html')
+    data=extract(root/('dist-'+version)/'index.html')
     Q=data['Q']
     validate(data,json.loads((root/'audits/v15/base/batches.json').read_bytes()))
     ids=[i for i in range(1000) if Q[i]!=old[i]]
@@ -57,8 +57,8 @@ def test_bank():
         scores=[(sum(x*w.get(k,0) for k,x in v[i].items()),j) for j,w in enumerate(v) if j!=i]
         score,j=max(scores)
         out.append(f'| {i} | {j} | {score:.4f} | {sum(s>=.9 for s,_ in scores)} |')
-    (root/'reports/v16/DISTRIBUTION.md').write_bytes(('\n'.join(out)+'\n').encode())
+    (root/'reports'/version/'DISTRIBUTION.md').write_bytes(('\n'.join(out)+'\n').encode())
     print('PASS bank, patches, 4995 comparisons')
 
 if __name__=='__main__':
-    test_bank()
+    test_bank(sys.argv[1] if len(sys.argv)>1 else "v16")

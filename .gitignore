@@ -6,3 +6,5 @@ _deploy_stage/
 __pycache__/
 /dist-v17/
 /dist-v18/
+/dist-v19/
+/dist-v20/

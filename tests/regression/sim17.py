@@ -1,6 +1,6 @@
 """Run from the repo root with python tests/regression/sim17.py."""
 from pathlib import Path
-import os
+import os, sys
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={"width":360,"height":800})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(Path("dist-v17/index.html").resolve().as_uri())
+    page.goto((Path(sys.argv[1] if len(sys.argv)>1 else 'dist-v17') / 'index.html').resolve().as_uri())
     print(page.evaluate("""()=>{
         sim17();
         const root=document.querySelector('#sim17'), get=s=>root.querySelector(s);

@@ -1,0 +1,15 @@
+﻿.oral19{max-width:860px;margin:auto;overflow-wrap:anywhere}
+.oral19 a,.oral19 summary{color:#075c58;font-weight:600}
+.oral19 summary,.oral19 label{cursor:pointer;padding:10px 0;display:block}
+.oral19 summary{display:list-item}
+.oral19 li{margin-bottom:12px}
+.oral19 ol,.oral19 ul{padding-left:22px}
+.oral19 fieldset{min-width:0;margin:18px 0 0;border:1px solid #99baba;border-radius:8px}
+.oral19 legend{max-width:100%;font-weight:600}
+.oral19 input[type=radio]{width:18px;height:18px;vertical-align:middle;accent-color:#075c58}
+.oral19 .oralGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+.oral19 .oralLinks{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.oral19 .oralLinks a{min-width:35px;text-align:center;border:1px solid #8aaaab;border-radius:8px;padding:9px 6px}
+.oral19 .oralLinks a[aria-current]{background:#075c58;color:white;text-decoration:none}
+.oral19 :focus-visible{outline:3px solid #ad5600;outline-offset:2px}
+@media(max-width:420px){.oral19 .card{padding:12px}.oral19 h1{font-size:24px}.oral19 h2{font-size:20px}}

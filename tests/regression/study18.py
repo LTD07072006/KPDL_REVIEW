@@ -1,12 +1,13 @@
-﻿from pathlib import Path
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 import pymupdf, re, json, sys, zipfile
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root/'tools/audit'))
 from extract import extract
-site=root/'dist-v18/index.html'
-assert extract(site)==extract(root/'dist-v17/index.html')
-with zipfile.ZipFile(root.parent/'INT3209-KPDL-1000-v18.zip') as z:
+release=sys.argv[1] if len(sys.argv)>1 else 'dist-v18'
+site=root/release/'index.html'
+assert extract(site)==extract(root/('dist-v18' if release=='dist-v20' else 'dist-v17')/'index.html')
+with zipfile.ZipFile(root.parent/('INT3209-KPDL-1000-'+release[5:]+'.zip')) as z:
     assert len(z.namelist())==9 and not z.testzip()
     for f in z.namelist():
         assert z.read(f)==(site.parent/f).read_bytes()

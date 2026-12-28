@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT
 INDEX = SITE / "index.html"
-REPORT = ROOT / "reports" / (SITE.name[5:] if SITE.name in ("dist-v17", "dist-v18") else "v16") / "EXAMS.md"
+REPORT = ROOT / "reports" / (SITE.name[5:] if SITE.name in ("dist-v17", "dist-v18", "dist-v19", "dist-v20") else "v16") / "EXAMS.md"
 
 # A fresh context for each mode, identical seeded generator and an empty history.
 CHECK = r"""

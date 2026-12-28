@@ -1,0 +1,11 @@
+.fixed19 .grid>* {min-width:0;overflow-wrap:anywhere}
+.fixed19 .fixed-tabs {margin:12px 0 20px;gap:6px}
+.fixed19 .fixed-tabs a {padding:7px 11px;border-radius:9px;background:#edf1f6;color:#264555;text-decoration:none;font-weight:650}
+.fixed19 .fixed-tabs [aria-current] {background:#086e68;color:white}
+.fixed19 .why {white-space:pre-line}
+.fixed19 .nums button {min-height:33px}
+.fixed19 .opt .grow {min-width:0}
+.fixed19 .num {max-width:100%}
+.fixed19 .scroll {max-width:100%;overflow:auto}
+.fixed19 .chart {width:100%;height:auto}
+.fixed19 #fixedError:empty {display:none}

@@ -1,0 +1,39 @@
+#nav{gap:3px;justify-content:flex-start;max-width:100%}
+#nav>button,#nav summary{font-size:14px;padding:10px 11px}
+#nav summary{cursor:pointer;color:#15565a;font-weight:650}
+.more20{position:relative}
+.more20>div{position:absolute;z-index:15;right:0;top:100%;background:white;border:1px solid #cbdcde;border-radius:12px;box-shadow:0 8px 24px #102f3e20;padding:6px;width:185px;display:grid}
+.more20 button{text-align:left}
+:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #145fb3;outline-offset:2px}
+.hero :focus-visible{outline-color:#ffce74}
+#app :is(h1,h2)[tabindex="-1"]:focus{outline:none}
+.return20,.lobby20 a{color:#08635e;font-weight:650;display:inline-block;padding:10px 0}
+.lobby20{max-width:860px;margin:auto}
+.lobby20 .card{margin:16px 0}
+.sets20{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 5px}
+.sets20 a{border:1px solid #a2ceca;background:#f1fbf9;text-align:center;border-radius:10px;text-decoration:none}
+.sets20 a:hover{background:#d6f3ec}
+.scroll,.s17table{max-width:100%;overflow-x:auto}
+.scroll caption,.s17table caption{text-align:left;color:#425968;font-weight:600;padding:6px 0}
+.nums button:is(.ok,.bad,.chosen){position:relative}
+.nums button.ok::before{content:"✓"}
+.nums button.bad::before{content:"×"}
+.nums button.chosen::before{content:"•"}
+.nums button:is(.ok,.bad,.chosen)::before{font-size:11px;position:absolute;left:1px;top:-2px}
+#app :is(button,td,th,p,h1,h2,h3,summary,a){overflow-wrap:anywhere}
+#app :is(.card,.grid>*,.row>*,.scroll){min-width:0}
+#app :is(.scroll,.s17table) :is(td,th){overflow-wrap:normal}
+.skip20{position:fixed;top:-100px;background:white;color:#064844;padding:12px;z-index:50}
+.skip20:focus{top:5px;left:5px}
+@media(max-width:920px){
+ #nav>button,#nav summary{padding:9px;font-size:13px}
+ .more20[open]{flex-basis:100%}
+ .more20>div{position:static;display:flex;flex-wrap:wrap;width:100%;box-shadow:none}
+}
+@media(max-width:520px){
+ .sets20{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app .row>button{white-space:normal}
+ .lobby20 h1{font-size:1.6rem}
+ #app .nums{grid-template-columns:repeat(auto-fit,minmax(39px,1fr))}
+}
+@media print{.skip20,.return20{display:none}}

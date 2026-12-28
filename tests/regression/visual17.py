@@ -1,6 +1,6 @@
 """Run with python tests/regression/visual17.py. Test the integrated build."""
 from pathlib import Path
-import os
+import os, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,7 +31,7 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width":width,"height":820})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto((ROOT / "dist-v17/index.html").as_uri())
+        page.goto((ROOT / (sys.argv[1] if len(sys.argv)>1 else 'dist-v17') / Path('index.html')).as_uri())
         bank = page.evaluate("JSON.stringify(Q)")
         page.evaluate("visual17()")
         root = page.locator(".v17read")
