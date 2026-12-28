@@ -1,0 +1,24 @@
+2.3|Nếu lấy hai đầu râu, bạn sẽ ra 13−2 = 11 phút. Hãy chỉ giữ phần hộp chứa 50% giữa mẫu, từ 5 đến 10 phút. Trung vị 7 chia hộp thành hai đoạn dài 2 và 3 phút.
+2.4|Ba cột đầu chứa 3 + 6 + 4 = 13 lượt. Hai cột trống ứng với 15 đến dưới 25 phút, sau đó mới có một lượt từ 25 đến dưới 30. Chiều cao 1 cho biết số lượt, không cho biết chính xác lượt đó dài bao lâu.
+2.6|Nối theo thứ tự giờ được 5, 4, 4, 2, 1 lỗi. Hai mốc giữa cùng có 4 lỗi nên xu hướng âm vẫn cho phép đoạn ngang. Có thể người nhiều kinh nghiệm vừa thực hành lâu hơn vừa ít lỗi hơn.
+10.1|Q đến A lệch 2 trên mỗi trục, đến B lệch 3 trên một trục. Đường chéo √8 ngắn hơn 3 nhưng đi theo ô lưới tốn 4 bước. Chính giới hạn hướng di chuyển làm đổi thứ tự.
+6.5|Khoảng cách từ Q tăng dần là 1, 2, 3, 4, 5. Hai láng giềng thứ tư và năm đều là A, nên từ thế thua 1–2, A chuyển thành thắng 3–2.
+6.5|B chiếm vị trí đầu tiên. Nếu cần đúng hai láng giềng, chỉ còn một suất cho A và C. Lấy tất cả điểm trên biên sẽ cho ba mẫu, khác với quy tắc giữ đúng k.
+3.3|Đọc dấu ngoặc trước khi nhìn vị trí vạch. Một giá trị ngay dưới 8 vẫn ở thùng thứ hai, đúng 8 chuyển sang thùng thứ ba. Cách đóng trái mở phải tránh đếm một người hai lần.
+3.7|Đi từ 20 tới 50 hết 30 đơn vị trong tổng chiều dài 40. Đặt điểm ở ba phần tư đoạn dưới. Có thể kiểm tra ngược bằng 20 + 0,75 × 40 = 50.
+3.1|Hãy tưởng tượng thay riêng một mẫu kiểm tra bằng giá trị cực lớn. Ở P, dữ liệu học đã chuẩn hóa giữ nguyên. Ở Q, cả trung bình và độ lệch chuẩn có thể đổi, kéo theo các dòng học cũng đổi.
+4.2|Số giỏ ABC bị chặn trên bởi min(6,3,4) = 3. Không thể cộng số giỏ ba cặp để suy ra số giỏ chung vì cùng một giỏ có thể được đếm nhiều lần.
+4.5|Nút C dưới B mang số 1 đã nằm trong số 3 của B ngay dưới gốc. Cộng thêm nút C sẽ đếm lặp. Chỉ cộng hai nút mang đúng tên B trên hai đường khác nhau.
+4.4|Khoanh các hàng 1, 2, 4, 5 có B, rồi giữ lại 1 và 5 có cả A. Chiều ngược dùng các hàng 1, 3, 5 nên cho 2/3 thay vì 2/4.
+6.2|Viết miền lá M thành hai điều kiện đồng thời x > 4 và y ≤ 2. Điểm (5,2) thỏa cả hai. Nếu tăng y lên 2,1 thì tới N, còn hạ x xuống 4 sẽ tới L.
+6.2|Thử lần lượt x bằng 2,9 rồi 3 rồi 3,1. Hai điểm hai bên luôn ở nguyên phía. Chỉ điểm giữa ban đầu thỏa x ≥ 3 rồi chuyển sang miền x ≤ 3.
+6.6|Khoảng cách vuông góc đến đường đứng x = 3 là độ lệch theo x. A và D cách 2, B và C cách 1. Tung độ không tham gia phép so này.
+6.8|Trong 24 dự báo dương có 6 báo nhầm. Tỉ lệ đúng là 1−6/24 = 75%. Nếu lấy 18/20 = 90%, bạn đã chuyển sang câu hỏi về số ca dương thật được tìm thấy.
+6.7|Vẽ đường đứng tại 0,2 rồi bỏ C vì 0,4 vượt giới hạn. Từ A sang B, FPR tăng 10 điểm phần trăm để đổi lấy 30 điểm phần trăm TPR. Nếu đề dùng dấu < thì B cũng bị loại.
+6.7|Chỉ xét các điểm thuộc khoảng từ 0,5 đến dưới 0,7. C ở đúng cận dưới nên được nhận và tăng TP. B có điểm 0,6 là âm thật nên tăng FP. A và D giữ nguyên dự báo.
+5.4|Độ lệch từ Q tới ba tâm lần lượt là (2,2), (2,0), (1,3) nếu bỏ dấu. So 8, 4, 10 là đủ vì lấy căn giữ thứ tự. Chưa cập nhật lại tâm ở bước gán.
+5.2|Bắt đầu với bốn lá. Gộp ở 2 còn ba nhóm, gộp đúng 5 còn hai. Nếu hạ đường cắt xuống 4,9 thì CD tách lại thành hai lá.
+5.6|C và D cách Q tới √2 nên nằm ngoài vòng. Đổi tâm sang B thì A, C, D, Q đều cách đúng 1. Tính cả B được 5, đủ để B nhận Q vào cụm dù Q không tự mở rộng được.
+7.8|Cửa sổ đầu phủ cột 1 và 2, cửa sổ sau phủ 3 và 4. Hình này có stride bằng độ rộng. Nếu cửa sổ sau phủ 2 và 3 thì độ rộng vẫn là 2 nhưng stride chỉ còn 1.
+8.7|Đánh chỉ số từ 0. Hai cặp mở đầu bằng “học” là (học, máy) và (học, sâu). Muốn lấy đúng cặp thứ hai phải xác định vị trí trước khi tra từ kế tiếp.
+9.2|Hãy thử bỏ cả số 0 và dấu thiếu. Khi đó chỉ còn phim Z và trung bình sai thành 4. Nếu điền thiếu bằng 0 thì trung bình thành 4/3. Chỉ hai ô đã chấm mới cho đúng mẫu số 2.

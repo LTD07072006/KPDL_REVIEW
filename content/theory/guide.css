@@ -1,0 +1,10 @@
+.deep21,.steps21{line-height:1.65;overflow-wrap:anywhere;border-radius:12px;padding:16px 19px}
+.deep21{background:#eff9f6;border-left:4px solid #08796e;color:#183d40;margin:20px 0}
+.deep21 h3,.steps21 strong{color:#075c55;margin:0}
+.deep21 p{margin:8px 0}
+.deep21 small{display:block;border-top:1px solid #bedad4;padding-top:9px;color:#365866;font-size:.88rem}
+.steps21{margin-top:12px;border:1px solid #ccdee5;background:white;color:#1c384c}
+.steps21 ol{margin:8px 0 0;padding-left:1.45em}
+.steps21 li+li{margin-top:8px}
+.steps21 li::marker{font-weight:700;color:#07695f}
+@media(max-width:600px){.steps21,.deep21{padding:12px}.steps21 ol{padding-left:1.2em}}

@@ -1,4 +1,4 @@
-﻿name: Deploy static site to GitHub Pages
+ï»¿name: Deploy static site to GitHub Pages
 
 on:
   push:
@@ -22,10 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build V21
+        run: python3 -B tools/build/build_v21.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-v18
+          path: dist-v21
       - id: deployment
         uses: actions/deploy-pages@v4
 
