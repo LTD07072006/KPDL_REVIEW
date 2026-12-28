@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
 const read = name => fs.readFileSync(path.resolve(__dirname,'../..',name),'utf8')
-const [Q,T] = JSON.parse(read('dist-v17/index.html').split('const [Q,T,S,files]=')[1].split(', $=x')[0])
+const [Q,T] = JSON.parse(read('dist-v18/index.html').split('const [Q,T,S,files]=')[1].split(', $=x')[0])
 let html, launched, due=[]
 const ctx = vm.createContext({
   Q,T,lessons:['Mở đầu'],thUnits:[{id:'1.1',g:1}],lessonTitle:i=>'Bài '+(i+1),

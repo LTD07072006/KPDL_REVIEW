@@ -79,7 +79,7 @@ def build():
             if base.extract(index)!=data:
                 raise ValueError('Bank changed')
             for page in base.PAGES:
-                payload=(index.parent/page).read_bytes()
+                payload=(index.parent/page).read_text(encoding='utf8').encode()
                 if version==20 and page!='index.html':
                     # file:/// URLs do not resolve a directory to its index.
                     payload=payload.replace(b'href="./"',b'href="./index.html"').replace(
