@@ -55,3 +55,4 @@ Từ 182a903e. Ba nhóm thực hiện đọc hình, mô phỏng và nghiên cứ
 ## V18 · P13–P15 · 28/12/2026
 
 Từ 35225c6. [Bản offline](reports/v18/RELEASE_NOTES.md) bổ sung nhật ký riêng, buổi 15 câu, lịch ôn, sao lưu và thẻ học. Chưa triển khai.
+V19/V20 P16-P19 hoan tat. P16 10 de co dinh, P17 24 chuoi van dap, P18 audit da kich thuoc, P19 ZIP va rollback da kiem tra. Chua deploy V20.

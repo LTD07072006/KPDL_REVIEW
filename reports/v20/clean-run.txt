@@ -1,0 +1,38 @@
+c17ebe87674ca22ada236d2d4c0e2cea45c11cdc
+PASS tools/build/build_v20.py
+Identical ZIP SHA-256 94e1883c298be9517cede0def83a2d219bfdb08425aba19c903b460bafceb64d
+PASS tests/regression/fixed19.cjs
+PASS tests/regression/oral19.cjs
+PASS tests/regression/stats18.cjs
+PASS tests/regression/schedule18.cjs
+PASS tests/regression/sim17.cjs
+PASS tests/regression/test_p09_runtime.py
+PASS tests/regression/audit20.py
+index SHA256 ace747328d6302cb167db7bb55a5cd1a05203ba42a8cd4462eb27fef0f87cfc6
+unchanged 1000 seed 3209 [(20, [0, 2, 3]), (627, [0]), (320, [0, 1, 3]), (687, [0]), (395, 8), (742, [0, 2, 3]), (765, [0, 2]), (290, [3]), (808, [0]), (540, [0]), (547, [0]), (233, [0]), (473, 3), (279, [0]), (291, [0]), (301, [0])]
+159.0.8154.109
+ms {'open': 928.5, 'switch': 43.9, 'filter': 100.5, 'gallery': 309.0} filter 274 câu table [369, 294, 75, True] svg 39
+flow 360px @1x PASS
+ms {'open': 421.4, 'switch': 51.6, 'filter': 79.9, 'gallery': 204.5} filter 274 câu table [369, 324, 45, True] svg 39
+flow 390px @1x PASS
+ms {'open': 407.9, 'switch': 43.6, 'filter': 71.2, 'gallery': 182.1} filter 274 câu table [660, 660, 0, True] svg 39
+flow 768px @1x PASS
+ms {'open': 484.4, 'switch': 49.2, 'filter': 80.5, 'gallery': 300.1} filter 274 câu table [692, 692, 0, True] svg 39
+flow 1440px @1x PASS
+ms {'open': 395.1, 'switch': 38.9, 'filter': 106.8, 'gallery': 208.2} filter 274 câu table [612, 612, 0, True] svg 39
+flow 720px @2x PASS
+subpath 390px @1x PASS
+blocked_storage 390px @1x PASS
+incomplete_storage 390px @1x PASS
+PASS 0
+PASS tests/regression/exams.py
+PASS tests/regression/ui.py
+PASS tests/regression/study18.py
+PASS tests/regression/sim17.py
+PASS tests/regression/visual17.py
+PASS tests/regression/release20.py
+ZIP 94e1883c298be9517cede0def83a2d219bfdb08425aba19c903b460bafceb64d
+10 fixed exams, 550 question views, reload and full score PASS
+24 oral chains, weak list, source links, return, score isolation PASS
+Two tabs: oral 7 and 10 survive, stale DM02 tab cannot replace draft PASS
+V18 -> V20 -> V18 -> V20 same origin synthetic storage PASS
