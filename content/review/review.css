@@ -1,0 +1,20 @@
+.review23{max-width:1040px;margin:auto;line-height:1.6}
+.review23,.why23,.brief23{overflow-wrap:anywhere;min-width:0}
+.review23 .card,.why23,.brief23{margin:16px 0;padding:clamp(12px,2vw,20px)}
+.why23,.brief23{border-radius:12px;background:#eef9f5;color:#173e40;border-left:4px solid #097568;line-height:1.55}
+.why23 h3,.review23 h2{font-size:1.12rem;margin:8px 0}
+.why23 p,.brief23 p{margin:9px 0;white-space:pre-line}
+.why23 ul{padding-left:19px}
+.why23 li{margin-bottom:8px}
+.why23 select,.review23 select{max-width:100%;width:100%;display:block;padding:9px}
+.why23 label,.review23 label{max-width:100%;min-width:0}
+.review23 a,.why23 a,.brief23 a{color:#075f5a;font-weight:650;text-underline-offset:3px}
+.review23 .row,.why23 .row{flex-wrap:wrap;gap:10px}
+.review23 summary{cursor:pointer;font-weight:650;white-space:normal}
+.review23 .chip{white-space:normal;margin:4px 0}
+.review23 .skills23{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px;margin-top:18px}
+.skills23 .card{margin:0;min-width:0}
+.review23 .item23 svg{max-width:100%;height:auto}
+.review23 .item23 details p{white-space:pre-line}
+.review23 .bar22 a{background:#e1f3ef}
+.review23 button,.why23 button{max-width:100%}

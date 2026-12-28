@@ -57,7 +57,7 @@ with sync_playwright() as pw:
                 assert "Trường hợp biên" in msg
                 page.keyboard.press("Tab")
             assert root.evaluate("e=>e.scrollWidth<=e.clientWidth+1 && e.getBoundingClientRect().right<=innerWidth+1"), i
-            if site.name in ("dist-v21", "dist-v22"):
+            if site.name in ("dist-v21", "dist-v22", "dist-v23"):
                 link = root.locator("[role=status] a:focus")
                 assert link.count() == 1, (i+1, "theory link focus")
                 assert link.get_attribute("href").startswith("#ly-thuyet/"), i+1

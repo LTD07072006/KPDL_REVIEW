@@ -84,14 +84,16 @@ def two_tabs(browser,site):
     ctx.route('**/*',lambda r:r.fulfill(path=site/'index.html',content_type='text/html; charset=utf-8')
               if r.request.url==url else r.abort())
     a,b=ctx.new_page(),ctx.new_page()
-    for page,n in [(a,7),(b,10)]:
-        page.goto(url+'#van-dap/'+str(n))
+    if target!='dist-v23':
+        for page,n in [(a,7),(b,10)]:
+            page.goto(url+'#van-dap/'+str(n))
+        for page in (a,b):
+            page.locator('.oral19 input[value="1"]').check()
+        for page in (a,b):
+            page.reload()
+            assert page.locator('#oralWeak19 a').count()==2
+            assert page.locator('.oral19 input:checked').input_value()=='1'
     for page in (a,b):
-        page.locator('.oral19 input[value="1"]').check()
-    for page in (a,b):
-        page.reload()
-        assert page.locator('#oralWeak19 a').count()==2
-        assert page.locator('.oral19 input:checked').input_value()=='1'
         page.goto(url+'#dm02')
         page.locator('#fixedMark').wait_for()
     a.locator('.fixed19 input.num').fill('42')
@@ -100,7 +102,7 @@ def two_tabs(browser,site):
     a.reload()
     assert a.locator('.fixed19 input.num').input_value()=='42'
     ctx.close()
-    print('Two tabs: oral 7 and 10 survive, stale DM02 tab cannot replace draft PASS',flush=True)
+    print('Two tabs: stale DM02 tab cannot replace draft PASS',flush=True)
 
 
 def rollback(browser):
@@ -127,7 +129,8 @@ def rollback(browser):
         assert actual==state,(version,actual,state)
         if version==target:
             page.locator('#fixedMark').click()
-            page.evaluate('oral19(0);oral19Rate(1,2)')
+            if target!='dist-v23':
+                page.evaluate('oral19(0);oral19Rate(1,2)')
         else:
             assert page.evaluate("typeof fixed19==='undefined'")
             page.evaluate("room()")
@@ -136,7 +139,9 @@ def rollback(browser):
             updated=page.evaluate('[s.items,study18]')
             assert updated[0][0].get('ms18',0)>=state[0][0].get('ms18',0)
             state=updated
-    assert page.evaluate("oral19Scores[1]===2 && !fixed19.state.marked[0]")
+    assert page.evaluate("!fixed19.state.marked[0]")
+    if target!="dist-v23":
+        assert page.evaluate("oral19Scores[1]===2")
     ctx.close()
     print(f'V18 -> {target} -> V18 -> {target} same origin synthetic storage PASS')
 
@@ -151,7 +156,11 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
     page.on('pageerror',lambda e:errors.append(str(e)))
     url=(site/'index.html').as_uri()
     papers(page,url)
-    oral(page,url)
+    if target=="dist-v23":
+        assert page.evaluate("typeof oral19==='undefined'")
+        assert "van-dap" not in (site/"index.html").read_text(encoding="utf8")
+    else:
+        oral(page,url)
     assert not errors,errors
     two_tabs(browser,site)
     rollback(browser)

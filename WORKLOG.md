@@ -72,3 +72,14 @@ Từ 455a207, dựng hai mốc và nghiệm thu gói V20 tại c17ebe8. [Kiểm 
 | P25 | P1 | 20 bộ mỗi dạng, hai chiều tính, 480 đề |
 
 [Nguồn và giới hạn](reports/v22/RESEARCH.md) · [Cách dùng và kiểm thử](reports/v22/RELEASE_NOTES.md). Bản cục bộ kế thừa V21. Chưa đẩy V22 lên main từ xa.
+
+## V23 · P26–P29
+
+| Phase | Ưu tiên | Kết quả |
+|---|---|---|
+| P26 | P1 · ưu tiên thực hiện | Sổ lỗi sai, 295 mẫu sai số, chọn thiếu/thừa, tự ghi nguyên nhân, luyện lại và phản hồi từng bước |
+| P27 | P1 | Kế hoạch 1/3/7 ngày theo kỹ năng và lỗi |
+| P28 | P1 | 57 nhóm kỹ năng, chỉ báo theo mẫu độc lập và số ngày |
+| P29 | P0 | Kiểm tra cấu trúc 1.000 câu, đối chiếu mẫu 48 câu, 44 bẫy, 12 bài tính. Còn 18 lượt dẫn nguồn chưa khớp PDF |
+
+Bỏ vấn đáp khỏi gói V23. [Hướng dẫn và giới hạn](reports/v23/RELEASE_NOTES.md) · [Nghiên cứu](reports/v23/RESEARCH.md) · [Kiểm định học thuật](reports/v23/ACADEMIC.md).

@@ -1,8 +1,9 @@
 """Exercise the actual offline routes, controls and scoring of V22."""
 from pathlib import Path
+import sys
 from playwright.sync_api import sync_playwright
 
-url = (Path(__file__).resolve().parents[2]/'dist-v22/index.html').as_uri()
+url = (Path(__file__).resolve().parents[2]/(sys.argv[1] if len(sys.argv)>1 else 'dist-v22')/'index.html').as_uri()
 walk = """() => {
  const pick=s=>document.querySelector(s)
  const check=(ok,reason)=>{if(!ok) throw Error(location.hash+' '+reason)}
