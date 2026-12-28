@@ -1,0 +1,679 @@
+{
+  "1": [
+    {
+      "title": "Chia tập theo khách hàng (GroupKFold)",
+      "lead": "Muốn dự đoán cho khách hoàn toàn mới, nên giữ lại đơn hàng hay khách hàng?",
+      "body": [
+        "Mỗi đơn là một dòng nhưng một khách có thể mua nhiều lần. Để đánh giá trên khách mới, gom dòng theo mã khách rồi phân cả nhóm vào cùng một phần.",
+        "Trong mỗi lượt GroupKFold, kiểm tra giao hai tập mã. Số nhóm khác nhau phải ít nhất bằng số phần."
+      ],
+      "table": [
+        [
+          "Cách chia",
+          "Mã học",
+          "Mã kiểm tra"
+        ],
+        [
+          "Theo dòng",
+          "A,A,B",
+          "B,C"
+        ],
+        [
+          "Theo khách",
+          "A,A,B,B",
+          "C"
+        ]
+      ],
+      "read": [
+        "Cả hai cách đều không lặp dòng.",
+        "Ở hàng đầu, B đã xuất hiện khi học. Đây là phản ví dụ cho suy luận rằng tách dòng là đủ."
+      ],
+      "change": "Nếu muốn dự báo đơn tiếp theo của khách quen, cho phép lặp mã và giữ các đơn tương lai để đánh giá.",
+      "ask": "Có ba khách A, B, C. Phương án nào đánh giá trên khách mới trong một lượt?",
+      "options": [
+        "Học A,B và thử B,C",
+        "Học A,B và thử C",
+        "Xáo trộn rồi chia đôi đơn của mỗi khách",
+        "Chia thành bốn phần có khách riêng"
+      ],
+      "key": [
+        1
+      ],
+      "why": [
+        "B xuất hiện ở hai tập.",
+        "Tập mã không giao nhau.",
+        "Mỗi khách đều lặp lại.",
+        "Chỉ có ba nhóm."
+      ],
+      "refs": [
+        [
+          1,
+          "20–23"
+        ]
+      ]
+    }
+  ],
+  "2": [
+    {
+      "title": "Nội suy phân vị (quantile)",
+      "lead": "Vì sao cùng một dãy có thể cho hai giá trị Q₁?",
+      "body": [
+        "Xếp tăng 2, 6, 10, 14. Đánh số từ 0 và lấy h = (n − 1)p. Với p = 0,25 ta được h = 0,75.",
+        "Quy ước linear đi 75% quãng từ 2 đến 6. Quy ước lower lấy giá trị ở chỉ số nguyên phía dưới."
+      ],
+      "table": [
+        [
+          "Phương pháp",
+          "Vị trí dùng",
+          "Q₁"
+        ],
+        [
+          "linear",
+          "0,75",
+          "5"
+        ],
+        [
+          "lower",
+          "0",
+          "2"
+        ]
+      ],
+      "read": [
+        "Số 5 nằm giữa hai quan sát.",
+        "Đây là phản ví dụ cho nhận định mọi phân vị đều thuộc mẫu."
+      ],
+      "change": "Thêm 18 thì h = 1. Hai quy ước đều cho 6.",
+      "ask": "Với dãy bốn số ban đầu, phân vị 0,75 theo linear bằng bao nhiêu?",
+      "options": [
+        "6",
+        "10",
+        "11",
+        "14"
+      ],
+      "key": [
+        2
+      ],
+      "why": [
+        "6 có chỉ số 1.",
+        "10 ở ngay dưới vị trí 2,25.",
+        "Từ 10 đi 1/4 khoảng đến 14 được 11.",
+        "14 là cực đại."
+      ],
+      "refs": [
+        [
+          2,
+          "64–68"
+        ]
+      ]
+    }
+  ],
+  "3": [
+    {
+      "title": "Cắt miền sau chuẩn hóa (min–max clipping)",
+      "lead": "Hai khách có chi tiêu khác nhau có thể nhận cùng điểm chuẩn hóa không?",
+      "body": [
+        "Học min = 10 và max = 30 trên tập huấn luyện. Khi đổi sang miền [0, 1], tính z = (x − 10)/20 với cả dữ liệu mới.",
+        "Nếu bật clip, thay mọi z lớn hơn 1 bằng 1 và mọi z âm bằng 0."
+      ],
+      "table": [
+        [
+          "x",
+          "z",
+          "Sau clip"
+        ],
+        [
+          "20",
+          "0,5",
+          "0,5"
+        ],
+        [
+          "30",
+          "1",
+          "1"
+        ],
+        [
+          "40",
+          "1,5",
+          "1"
+        ]
+      ],
+      "read": [
+        "Giá trị mới có thể vượt miền đã học.",
+        "Hai mức 30 và 40 cùng thành 1. Phép đổi ngược không thể luôn phục hồi dữ liệu gốc."
+      ],
+      "change": "Tắt clip thì 40 vẫn mang điểm 1,5 và có thể khôi phục bằng 10 + 20z.",
+      "ask": "Biết điểm sau clip bằng 0. Nếu x tùy ý, kết luận nào chắc chắn đúng?",
+      "options": [
+        "x = 0",
+        "x = 10",
+        "x ≥ 10",
+        "x ≤ 10"
+      ],
+      "key": [
+        3
+      ],
+      "why": [
+        "5 cũng cho 0.",
+        "Điểm âm trước khi cắt cũng thành 0.",
+        "5 là phản ví dụ.",
+        "(x − 10)/20 ≤ 0 tương đương x ≤ 10."
+      ],
+      "refs": [
+        [
+          3,
+          "52"
+        ]
+      ]
+    }
+  ],
+  "4": [
+    {
+      "title": "Ngưỡng đếm tối thiểu (minimum support)",
+      "lead": "Cần bao nhiêu giỏ để đạt hỗ trợ ít nhất 30%?",
+      "body": [
+        "Với N giỏ và c giỏ chứa tập mục, hỗ trợ bằng c/N. Chỉ đếm mỗi giỏ một lần cho tập mục đang xét.",
+        "Từ c/N ≥ s suy ra c ≥ Ns. Lấy số nguyên nhỏ nhất thỏa điều kiện, tức làm tròn lên."
+      ],
+      "table": [
+        [
+          "N",
+          "Ns",
+          "Số giỏ tối thiểu"
+        ],
+        [
+          "10",
+          "3",
+          "3"
+        ],
+        [
+          "11",
+          "3,3",
+          "4"
+        ]
+      ],
+      "read": [
+        "Khi tích nguyên, dấu ≥ cho phép lấy đúng tích.",
+        "Với 11 giỏ, làm tròn gần nhất cho 3 nhưng 3/11 chỉ khoảng 27,27%."
+      ],
+      "change": "Nếu yêu cầu trên 30% một cách nghiêm ngặt, 3 trong 10 không còn đạt.",
+      "ask": "Tập mục xuất hiện trong 6 trên 20 giỏ. Điều gì xảy ra khi thêm một giỏ không chứa tập mục, vẫn yêu cầu ít nhất 30%?",
+      "options": [
+        "Từ đạt thành trượt",
+        "Vẫn đạt vì số đếm giữ nguyên",
+        "Từ trượt thành đạt",
+        "Trượt cả hai lần"
+      ],
+      "key": [
+        0
+      ],
+      "why": [
+        "6/20 = 30% nhưng 6/21 thấp hơn 30%.",
+        "Mẫu số đã tăng.",
+        "Hỗ trợ giảm.",
+        "Ban đầu vừa đủ ngưỡng."
+      ],
+      "refs": [
+        [
+          5,
+          "10–18"
+        ]
+      ]
+    }
+  ],
+  "5": [
+    {
+      "title": "Điểm biên chung của DBSCAN (border point)",
+      "lead": "Đảo thứ tự dữ liệu có thể đổi thành viên cụm dù giữ nguyên khoảng cách không?",
+      "body": [
+        "Xét hai thành phần lõi A và B đã tách rời. Lấy MinPts = 4, tính cả chính điểm xét và dùng khoảng cách ≤ ε.",
+        "Điểm p chỉ có hai láng giềng khác là các điểm lõi a thuộc A và b thuộc B. Trong DBSCAN mở rộng tuần tự, cụm chạm p trước sẽ giữ p."
+      ],
+      "table": [
+        [
+          "Cụm mở rộng trước",
+          "Nε(p)",
+          "Gán p"
+        ],
+        [
+          "A",
+          "p,a,b",
+          "A"
+        ],
+        [
+          "B",
+          "p,a,b",
+          "B"
+        ]
+      ],
+      "read": [
+        "Ba điểm chưa đủ để p là lõi.",
+        "p có thể thuộc hai kết quả khác nhau nhưng không thể lan cụm để nối A với B."
+      ],
+      "change": "Giảm MinPts xuống 3 thì p thành lõi và tạo đường nối hai phần lõi.",
+      "ask": "Giữ MinPts = 4. Điều gì vẫn đúng ở cả hai thứ tự?",
+      "options": [
+        "p là nhiễu",
+        "p thuộc A",
+        "p là điểm biên",
+        "p nối hai cụm thành một"
+      ],
+      "key": [
+        2
+      ],
+      "why": [
+        "p ở gần lõi.",
+        "B có thể tới trước.",
+        "p gần lõi và có dưới bốn điểm trong lân cận.",
+        "Chỉ điểm lõi mới mở rộng cụm."
+      ],
+      "refs": [
+        [
+          6,
+          "50–59"
+        ]
+      ]
+    }
+  ],
+  "6": [
+    {
+      "title": "Bỏ phiếu theo khoảng cách (weighted k-NN)",
+      "lead": "Một láng giềng có thể thắng hai phiếu đối lập bằng cách nào?",
+      "body": [
+        "Chọn k = 3 và các khoảng cách d đều dương. Cách đều phiếu cho mỗi điểm một phiếu. Cách dùng trọng số nghịch đảo cho mỗi điểm 1/d phiếu.",
+        "Cộng phiếu riêng cho từng lớp rồi chọn tổng lớn nhất."
+      ],
+      "table": [
+        [
+          "Lớp",
+          "d",
+          "1/d"
+        ],
+        [
+          "A",
+          "1",
+          "1"
+        ],
+        [
+          "B",
+          "3",
+          "1/3"
+        ],
+        [
+          "B",
+          "4",
+          "1/4"
+        ]
+      ],
+      "read": [
+        "B thắng 2 trên 3 phiếu đều.",
+        "A thắng khi dùng trọng số vì 1 > 7/12. Đa số theo số điểm có thể thua."
+      ],
+      "change": "Đưa điểm A ra cách 2 đơn vị thì A chỉ còn 1/2 phiếu, thấp hơn 7/12.",
+      "ask": "Giữ hai điểm B. Khoảng cách nào của A làm hai lớp hòa khi dùng 1/d?",
+      "options": [
+        "7/12",
+        "12/7",
+        "2",
+        "7"
+      ],
+      "key": [
+        1
+      ],
+      "why": [
+        "Đây là tổng phiếu của B.",
+        "1/(12/7) = 7/12.",
+        "1/2 nhỏ hơn 7/12.",
+        "1/7 quá nhỏ."
+      ],
+      "refs": [
+        [
+          9,
+          "65–66"
+        ]
+      ]
+    },
+    {
+      "title": "Điểm số bằng nhau trên ROC (tied scores)",
+      "lead": "Một ngưỡng duy nhất có thể tách hai mẫu cùng điểm không?",
+      "body": [
+        "Gán dương khi điểm ≥ t. TPR là phần dương thật được phát hiện và FPR là phần âm thật bị báo nhầm.",
+        "Duyệt từ điểm cao xuống thấp. Mỗi lần chạm ngưỡng phải đưa vào tất cả mẫu cùng điểm."
+      ],
+      "table": [
+        [
+          "Điểm",
+          "Dương thật",
+          "Âm thật"
+        ],
+        [
+          "0,9",
+          "1",
+          "0"
+        ],
+        [
+          "0,6",
+          "1",
+          "1"
+        ],
+        [
+          "0,2",
+          "0",
+          "1"
+        ]
+      ],
+      "read": [
+        "Ở 0,9 ta có (FPR, TPR) = (0, 1/2).",
+        "Ở 0,6 ta nhảy đến (1/2, 1). Điểm (0, 1) không đạt được bằng cách tùy chọn thứ tự hai mẫu hòa."
+      ],
+      "change": "Nếu đổi điểm của mẫu âm 0,6 thành 0,5 thì ngưỡng 0,6 đạt (0, 1).",
+      "ask": "Với bảng gốc và t = 0,6, đổi quy tắc thành điểm > t. Tọa độ nào thu được?",
+      "options": [
+        "(0, 1)",
+        "(1/2, 1)",
+        "(1, 1)",
+        "(0, 1/2)"
+      ],
+      "key": [
+        3
+      ],
+      "why": [
+        "Mẫu dương 0,6 bị loại.",
+        "Đây là kết quả dùng ≥.",
+        "Chỉ một mẫu được chọn.",
+        "Chỉ mẫu dương 0,9 vượt ngưỡng."
+      ],
+      "refs": [
+        [
+          9,
+          "22"
+        ]
+      ]
+    }
+  ],
+  "7": [
+    {
+      "title": "Đếm cửa sổ CNN (stride và padding)",
+      "lead": "Ảnh 6 × 6 qua bộ lọc 3 × 3 bước 2 cho bao nhiêu vị trí?",
+      "body": [
+        "Đánh số từ 0. Với bộ lọc liền kề rộng k và đệm p mỗi bên, vị trí bắt đầu không vượt n + 2p − k trên chiều dài n.",
+        "Khi bộ lọc vừa ảnh đã đệm, bước s cho số vị trí bằng phần nguyên dưới của (n + 2p − k)/s, cộng 1."
+      ],
+      "table": [
+        [
+          "Đệm mỗi bên",
+          "Điểm bắt đầu",
+          "Kích thước ra"
+        ],
+        [
+          "0",
+          "0, 2",
+          "2 × 2"
+        ],
+        [
+          "1",
+          "0, 2, 4",
+          "3 × 3"
+        ]
+      ],
+      "read": [
+        "Không đệm thì bắt đầu ở 4 sẽ cần cả cột 6 ngoài ảnh.",
+        "Đệm một ô mỗi bên vẫn không giữ kích thước 6 × 6 khi bước là 2."
+      ],
+      "change": "Giữ đệm 1 nhưng giảm bước xuống 1 thì mỗi chiều có 6 vị trí.",
+      "ask": "Ảnh 7 × 7, lọc 3 × 3, bước 2, không đệm. Mỗi bản đồ đầu ra có bao nhiêu ô?",
+      "options": [
+        "3",
+        "4",
+        "9",
+        "25"
+      ],
+      "key": [
+        2
+      ],
+      "why": [
+        "Đây là số ô một chiều.",
+        "Kết quả này ứng với ảnh 6 × 6.",
+        "Mỗi chiều bắt đầu tại 0, 2, 4 nên có 3 × 3 ô.",
+        "25 tương ứng bước 1."
+      ],
+      "refs": [
+        [
+          8,
+          "53–57"
+        ]
+      ]
+    }
+  ],
+  "8": [
+    {
+      "title": "Cặp từ liên tiếp (bigram)",
+      "lead": "Làm sao phân biệt “Lan gọi An” với “An gọi Lan” bằng số đếm?",
+      "body": [
+        "Coi mỗi tiếng trong ví dụ là một từ. Trượt cửa sổ hai từ từng bước một, dừng ở cuối câu.",
+        "Mỗi cặp có thứ tự là một đặc trưng. Dùng cùng bộ cột khi so sánh hai câu."
+      ],
+      "table": [
+        [
+          "Câu",
+          "Lan gọi",
+          "gọi An",
+          "An gọi",
+          "gọi Lan"
+        ],
+        [
+          "Lan gọi An",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "An gọi Lan",
+          "0",
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "read": [
+        "Cả hai câu có một Lan, một An và một gọi.",
+        "Túi từ đơn cho cùng vectơ dù người gọi khác nhau."
+      ],
+      "change": "Đổi câu đầu thành “Lan gọi Lan” thì cặp “gọi An” mất đi và “gọi Lan” xuất hiện.",
+      "ask": "Trong “An gọi An gọi Lan”, cặp “An gọi” xuất hiện mấy lần?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "key": [
+        1
+      ],
+      "why": [
+        "Còn lần bắt đầu ở từ thứ ba.",
+        "Hai lần bắt đầu ở từ thứ nhất và thứ ba.",
+        "Chỉ có hai từ An.",
+        "Bốn là tổng số cửa sổ."
+      ],
+      "refs": [
+        [
+          10,
+          "36–42"
+        ]
+      ]
+    }
+  ],
+  "9": [
+    {
+      "title": "Xếp hạng theo mức liên quan (NDCG)",
+      "lead": "Hai danh sách chứa cùng hai phim có được điểm bằng nhau?",
+      "body": [
+        "Dùng mức liên quan r không âm và điểm dự đoán không hòa. DCG@2 cộng r ở hạng i chia cho log₂(i + 1), với i từ 1 đến 2.",
+        "Chia cho DCG lớn nhất trên cùng tập ứng viên khi giá trị lớn nhất dương. Hạng hai chỉ còn trọng số khoảng 0,631."
+      ],
+      "table": [
+        [
+          "Thứ tự mức liên quan",
+          "DCG@2",
+          "NDCG@2"
+        ],
+        [
+          "3 rồi 1",
+          "3,631",
+          "1"
+        ],
+        [
+          "1 rồi 3",
+          "2,893",
+          "0,797"
+        ]
+      ],
+      "read": [
+        "Đưa 3 lên đầu cho thứ tự lý tưởng.",
+        "Hai danh sách đều lấy đủ hai phim liên quan nhưng đảo hạng làm giảm điểm."
+      ],
+      "change": "Nếu hai phim đều có mức 1, hai thứ tự đều đạt tối đa.",
+      "ask": "Giữ hai mức 3 và 1, xếp mức 1 trước. NDCG@1 bằng bao nhiêu?",
+      "options": [
+        "1/3",
+        "1/2",
+        "1",
+        "3"
+      ],
+      "key": [
+        0
+      ],
+      "why": [
+        "Điểm đầu là 1 và lý tưởng là 3.",
+        "Mẫu số là điểm tốt nhất ở hạng đầu.",
+        "Hạng đầu chưa tối ưu.",
+        "Tỷ số này bị đảo."
+      ],
+      "refs": [
+        [
+          11,
+          "52–58"
+        ]
+      ]
+    }
+  ],
+  "10": [
+    {
+      "title": "Bất đẳng thức tam giác và khoảng cách cosine",
+      "lead": "Lấy 1 trừ độ tương tự có luôn tạo ra một metric?",
+      "body": [
+        "Với hai vectơ khác 0, lấy d = 1 − (u·v)/(‖u‖‖v‖). Một metric phải thỏa d(A,C) ≤ d(A,B) + d(B,C).",
+        "Xét A = (1,0), B = (1,1), C = (0,1). B tạo góc 45° với cả hai trục."
+      ],
+      "table": [
+        [
+          "Cặp",
+          "Cosine",
+          "d"
+        ],
+        [
+          "A,B",
+          "1/√2",
+          "≈ 0,293"
+        ],
+        [
+          "B,C",
+          "1/√2",
+          "≈ 0,293"
+        ],
+        [
+          "A,C",
+          "0",
+          "1"
+        ]
+      ],
+      "read": [
+        "Tổng qua B xấp xỉ 0,586, nhỏ hơn 1.",
+        "Chỉ một bộ ba như vậy đã bác bỏ tính metric."
+      ],
+      "change": "Chuẩn hóa B thành vectơ đơn vị vẫn giữ các góc nên vi phạm còn nguyên.",
+      "ask": "Thay B bằng (2,0). Khi đó d(A,B) bằng bao nhiêu?",
+      "options": [
+        "−1",
+        "1",
+        "2",
+        "0"
+      ],
+      "key": [
+        3
+      ],
+      "why": [
+        "Tích vô hướng còn phải chia tích độ dài.",
+        "Hai hướng không vuông góc.",
+        "Đây là tích vô hướng.",
+        "Hai hướng trùng nên cosine bằng 1."
+      ],
+      "refs": [
+        [
+          22,
+          "10–11"
+        ]
+      ]
+    }
+  ],
+  "11": [
+    {
+      "title": "Dấu của điểm ngoại lai (negative LOF)",
+      "lead": "Cột điểm âm nào báo trường hợp bất thường nhất?",
+      "body": [
+        "Trong scikit-learn, negative_outlier_factor_ trên tập học bằng đối của LOF. Muốn dùng ngưỡng trên LOF, đổi dấu trước khi so.",
+        "Giả sử quy tắc riêng của bài là LOF > 1,5. Trên cột âm điều này tương đương điểm < −1,5."
+      ],
+      "table": [
+        [
+          "Mẫu",
+          "Điểm âm",
+          "LOF"
+        ],
+        [
+          "A",
+          "−1,0",
+          "1,0"
+        ],
+        [
+          "B",
+          "−1,5",
+          "1,5"
+        ],
+        [
+          "C",
+          "−2,2",
+          "2,2"
+        ]
+      ],
+      "read": [
+        "C có điểm âm nhỏ nhất và LOF lớn nhất.",
+        "B nằm đúng biên, dùng ≥ sẽ báo thừa B."
+      ],
+      "change": "Khi đổi quy tắc thành LOF ≥ 1,5 thì B cũng bị đánh dấu.",
+      "ask": "Với quy tắc ban đầu, điểm âm nào bị đánh dấu?",
+      "options": [
+        "−0,9",
+        "−1,4",
+        "−1,6",
+        "−1,5"
+      ],
+      "key": [
+        2
+      ],
+      "why": [
+        "LOF chỉ là 0,9.",
+        "1,4 dưới ngưỡng.",
+        "1,6 vượt ngưỡng.",
+        "Đúng bằng ngưỡng."
+      ],
+      "refs": [
+        [
+          12,
+          "597–603"
+        ]
+      ]
+    }
+  ]
+}

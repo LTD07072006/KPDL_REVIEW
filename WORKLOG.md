@@ -1,6 +1,6 @@
 # INT3209 · Theo dõi 20 phase
 
-Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](docs/INT3209-KPDL-Context-V14.md)
+Ngày 28/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](docs/INT3209-KPDL-Context-V14.md)
 
 | Phase | Mốc | Công việc | Phụ thuộc và chủ trì | Trạng thái | Bằng chứng hoặc giao việc |
 |---|---|---|---|---|---|
@@ -14,9 +14,9 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 | P07 | V16 | Sửa khóa, dữ kiện, lời giải và nguồn | Sau P06 · B và C | Không có S0/S1 đã biết, chờ PDF | [Báo cáo](patches/v16/academic/HANDOFF.md) |
 | P08 | V16 | Thay câu trùng và cải thiện phương án nhiễu | Sau P06 · D | Đã xử lý 5 S2 | [Báo cáo](reports/v16/DISTRIBUTION.md) |
 | P09 | V16 | Kiểm thử độc lập và đóng gói V16 | Sau P07 và P08 · A tích hợp, E kiểm tra | Đạt bản thử offline | [Báo cáo](reports/v16/RELEASE_NOTES.md) |
-| P10 | V17 | Bổ sung câu hỏi đọc hình thật sự | Sau P09 · D thiết kế, B kiểm chứng | Chờ | — |
-| P11 | V17 | Mô phỏng thuật toán từng bước | Sau P09 · C xử lý phép tính, D hiển thị | Chờ | — |
-| P12 | V17 | Hoàn thiện bài giảng và lời giải tính toán | Sau P09 và bản đồ P04 · B | Chờ | — |
+| P10 | V17 | Bổ sung câu hỏi đọc hình thật sự | Sau P09 · D thiết kế, B kiểm chứng | 24 câu luyện riêng, chờ ID thay thế | [Báo cáo](reports/v17/visual.md) |
+| P11 | V17 | Mô phỏng thuật toán từng bước | Sau P09 · C xử lý phép tính, D hiển thị | 8 mô phỏng, 24 bộ dữ kiện | [Báo cáo](reports/v17/sim.md) |
+| P12 | V17 | Hoàn thiện bài giảng và lời giải tính toán | Sau P09 và bản đồ P04 · B | Thêm 12 mục và 9 ví dụ, chờ PDF | [Báo cáo](reports/v17/RESEARCH.md) |
 | P13 | V18 | Thống kê lỗi và tạo buổi luyện cá nhân | Sau P09 · A hoặc C | Chờ | — |
 | P14 | V18 | Lịch ôn cách quãng và sao lưu tiến độ | Sau P13 · C | Chờ | — |
 | P15 | V18 | Flashcards và tờ công thức | Sau P12 · B hoặc D | Chờ | — |
@@ -34,7 +34,7 @@ Ngày 27/12/2026 · [Roadmap](docs/INT3209-T3-Phases.md) · [Bối cảnh V14](d
 - Trước khi phát hành sau này, loại docs, tools và audits khỏi artifact. Workflow hiện đóng gói cả repo.
 - Bốn worktree nằm cạnh thư mục repo, tại `../_worktrees/` gồm `p01-theory`, `p02-numeric`, `p03-style`, `p04-coverage`. Các nhánh audit cùng xuất phát từ bản P00 đã có bộ công cụ `0dc7948`. Kiểm tra SHA hiện tại bằng `git worktree list` trước khi giao việc.
 
-## Ngày 27/12/2026 · P01–P04
+## Ngày 28/12/2026 · P01–P04
 
 Các nhánh xuất phát từ 3395e55226efc4fd6f54d898baebd9289a8637a9. Chỉ thu nhận kết quả kiểm định nội bộ. P05 chưa chạy. Không push hoặc deploy.
 
@@ -47,3 +47,7 @@ Các nhánh xuất phát từ 3395e55226efc4fd6f54d898baebd9289a8637a9. Chỉ th
 ## V16 · P05–P09
 
 Từ 7d2a7cc. P05 hợp nhất 1.000 ID. P06 tách bản vá khỏi HTML nguồn. P07 không có S0/S1 đã biết. P08 xử lý 5 S2, P09 thử 660 đề. Đọc [ghi chú V16](reports/v16/RELEASE_NOTES.md) trước khi dùng. Chưa xuất bản. Chưa có PDF lớp.
+
+## V17 · P10–P12 · 28/12/2026
+
+Từ 182a903e. Ba nhóm thực hiện đọc hình, mô phỏng và nghiên cứu bài học. Bản tích hợp chạy offline, giữ nguyên 1.000 ID của V16. [Ghi chú và kiểm thử](reports/v17/RELEASE_NOTES.md). Chưa triển khai. Chờ danh sách ID thay thế được duyệt và bản PDF gốc.

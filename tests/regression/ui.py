@@ -109,7 +109,10 @@ def practice(page):
 
 
 def run(browser, site, mobile):
-    width, height = (390, 844) if mobile else (1280, 900)
+    v17 = site.name == "dist-v17"
+    walk = WALK.replace("50 : 65", "59 : 77") if v17 else WALK
+    total = 77 if v17 else 65
+    width, height = (360 if v17 else 390, 844) if mobile else (1280, 900)
     context = browser.new_context(viewport=dict(width=width, height=height),
                                   is_mobile=mobile, has_touch=mobile, offline=True)
     page = context.new_page()
@@ -133,9 +136,9 @@ def run(browser, site, mobile):
     for kind, route in [("manual", "#huong-dan/1/1"), ("theory", "#ly-thuyet/1/1/test")]:
         page.goto("about:blank")
         page.goto(url + route)
-        print(width, kind, page.evaluate(WALK, kind), flush=True)
+        print(width, kind, page.evaluate(walk, kind), flush=True)
     page.reload()
-    expect(page.locator("#thProgress")).to_contain_text("65 / 65 đã làm · 65 đúng")
+    expect(page.locator("#thProgress")).to_contain_text(f"{total} / {total} đã làm · {total} đúng")
     practice(page)
     if errors:
         raise AssertionError(errors)

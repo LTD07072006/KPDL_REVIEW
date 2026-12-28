@@ -1,0 +1,227 @@
+{
+  "1": [
+    {
+      "title": "Tìm số đo bị che (inverse mean)",
+      "when": "Biết trung bình chính xác và thiếu một quan sát.",
+      "formula": [
+        "Tổng = n × x̄.",
+        "Giá trị thiếu bằng tổng trừ các giá trị đã biết."
+      ],
+      "given": "Bốn lượt chờ trung bình 8 phút. Ba lượt mất 4, 7 và 10 phút. Lượt còn lại mất bao lâu?",
+      "steps": [
+        "Tổng thời gian là 4 × 8 = 32 phút.",
+        "Ba lượt chiếm 4 + 7 + 10 = 21 phút.",
+        "Lấy 32 − 21 = 11. Thử lại (21 + 11)/4 = 8."
+      ],
+      "result": "Lượt còn lại mất 11 phút.",
+      "trap": "Nếu 8 là số đã làm tròn, nghiệm có thể không duy nhất.",
+      "refs": [
+        [
+          2,
+          "52–55"
+        ]
+      ],
+      "short": "Inverse mean"
+    }
+  ],
+  "2": [
+    {
+      "title": "Đối chiếu hai phân vị (linear và lower quantile)",
+      "when": "Đề quy định cách lấy giá trị giữa hai vị trí.",
+      "formula": [
+        "Đánh số từ 0, h = p(n − 1).",
+        "Với j là phần nguyên dưới của h, linear cộng vào xⱼ phần (h − j) của khoảng đến số tiếp theo khi h không nguyên."
+      ],
+      "given": "Tính phân vị 60% của 20, 4, 10, 8 theo linear và lower.",
+      "steps": [
+        "Xếp tăng 4, 8, 10, 20.",
+        "h = 0,6 × 3 = 1,8 nên hai số kề là 8 và 10.",
+        "Nội suy được 8 + 0,8 × (10 − 8) = 9,6. Lấy chỉ số dưới 1 được 8."
+      ],
+      "result": "Linear cho 9,6 và lower cho 8.",
+      "trap": "Chỉ số 1 ở đây chỉ phần tử thứ hai.",
+      "refs": [
+        [
+          2,
+          "64–68"
+        ]
+      ],
+      "short": "Quantile"
+    }
+  ],
+  "3": [
+    {
+      "title": "Khôi phục tổng cột từ tần số kỳ vọng (expected count)",
+      "when": "Bảng chéo hai chiều có một tổng biên bị che.",
+      "formula": [
+        "Nếu hai biến độc lập, E = R × C/N.",
+        "R là tổng hàng, C là tổng cột, N là tổng mẫu. Khi R > 0, C = EN/R."
+      ],
+      "given": "Trong 120 đơn, có 30 đơn ở hàng A. Ô A giao cột B có kỳ vọng 12 dưới giả thuyết độc lập. Cột B có bao nhiêu đơn?",
+      "steps": [
+        "Hàng A chiếm 30/120 = 1/4.",
+        "Theo giả thuyết, một phần tư tổng cột B bằng 12.",
+        "C = 12 × 4 = 48. Kiểm tra 30 × 48/120 = 12."
+      ],
+      "result": "Cột B có 48 đơn.",
+      "trap": "Không thay kỳ vọng bằng tần số quan sát khi hai số khác nhau.",
+      "refs": [
+        [
+          2,
+          "97–103"
+        ]
+      ],
+      "short": "Expected count"
+    }
+  ],
+  "4": [
+    {
+      "title": "Điền thiếu sau chia tập (mean imputation)",
+      "when": "Dùng trung bình học được để xử lý dữ liệu mới.",
+      "formula": [
+        "μ = tổng các số đã biết trong tập học chia cho số quan sát có giá trị trong tập học.",
+        "Giữ μ cố định khi điền tập kiểm tra."
+      ],
+      "given": "Tập học có 2, 4, trống, 9. Tập kiểm tra có 25 và một ô trống. Điền cả hai ô.",
+      "steps": [
+        "Bỏ ô trống khi tính, còn 3 giá trị học.",
+        "Tính μ = (2 + 4 + 9)/3 = 5.",
+        "Điền 5 vào cả hai ô, thu được tập kiểm tra 25, 5."
+      ],
+      "result": "Hai ô cùng nhận 5.",
+      "trap": "Gộp cả 25 sẽ cho 40/4 = 10 và làm rò rỉ thông tin kiểm tra.",
+      "refs": [
+        [
+          3,
+          "12–19"
+        ]
+      ],
+      "short": "Mean imputation"
+    }
+  ],
+  "5": [
+    {
+      "title": "Đảo chuẩn hóa min–max (inverse transform)",
+      "when": "Cần khôi phục giá trị trước phép đổi thang tuyến tính không cắt miền.",
+      "formula": [
+        "Với miền mới [a,b], t = (z − a)/(b − a).",
+        "x = min + t(max − min), với b > a và max > min."
+      ],
+      "given": "Miền gốc [20,80] đổi sang [−1,1]. Điểm mới 0,4 ứng với số nào?",
+      "steps": [
+        "Tỷ lệ đi từ biên dưới là (0,4 + 1)/2 = 0,7.",
+        "Độ rộng miền gốc là 80 − 20 = 60.",
+        "Từ 20 đi thêm 0,7 × 60 = 42 được 62."
+      ],
+      "result": "Giá trị gốc là 62.",
+      "trap": "Lấy trực tiếp 0,4 làm tỷ lệ chỉ phù hợp khi miền mới là [0,1].",
+      "refs": [
+        [
+          3,
+          "52"
+        ]
+      ],
+      "short": "Inverse transform"
+    }
+  ],
+  "6": [
+    {
+      "title": "Tìm phần giao từ độ tương tự Jaccard",
+      "when": "Biết kích thước hai tập và chỉ số Jaccard chính xác.",
+      "formula": [
+        "Đặt c = |A ∩ B|. Khi hợp khác rỗng, J = c/(|A| + |B| − c).",
+        "Suy ra c = J(|A| + |B|)/(1 + J)."
+      ],
+      "given": "Hai danh sách có 7 và 8 món khác nhau trong từng danh sách. J = 1/2. Có bao nhiêu món chung?",
+      "steps": [
+        "Tổng hai kích thước bằng 15.",
+        "Từ c/(15 − c) = 1/2 suy ra 2c = 15 − c.",
+        "Giải 3c = 15 được c = 5. Hợp có 10 món nên 5/10 = 1/2."
+      ],
+      "result": "Có 5 món chung.",
+      "trap": "Khoảng cách Jaccard bằng 1 − J. Hai đại lượng tình cờ bằng nhau ở đây.",
+      "refs": [
+        [
+          6,
+          "15–16"
+        ]
+      ],
+      "short": "Jaccard similarity"
+    }
+  ],
+  "7": [
+    {
+      "title": "Dựng lại ma trận từ precision và recall",
+      "when": "Biết số dương thật cùng hai tỷ lệ chính xác cho một lớp.",
+      "formula": [
+        "Recall = TP/(TP + FN).",
+        "Precision = TP/(TP + FP)."
+      ],
+      "given": "Có 100 mẫu gồm 30 mẫu thực sự dương. Recall = 80% và precision = 60%. Tìm bốn ô.",
+      "steps": [
+        "TP = 0,8 × 30 = 24 nên FN = 6.",
+        "Số dự đoán dương là 24/0,6 = 40 nên FP = 16.",
+        "Có 70 mẫu âm thật nên TN = 70 − 16 = 54."
+      ],
+      "result": "TP = 24, FN = 6, FP = 16, TN = 54.",
+      "trap": "Mẫu số của precision là 40 dự đoán dương, còn recall dùng 30 mẫu thực sự dương.",
+      "refs": [
+        [
+          9,
+          "15–18"
+        ]
+      ],
+      "short": "Precision recall"
+    }
+  ],
+  "8": [
+    {
+      "title": "Độ giảm Gini trên toàn cây (weighted impurity decrease)",
+      "when": "So độ giảm tại một nút với ngưỡng tính trên toàn tập học, các mẫu cùng trọng số.",
+      "formula": [
+        "Δ cục bộ = G cha − Σ(n con/n cha)G con.",
+        "Δ toàn cục = (n cha/N) × Δ cục bộ."
+      ],
+      "given": "Cây học từ 100 mẫu. Một nút 20 mẫu có Gini 0,5. Hai con đều có 10 mẫu với Gini cùng bằng 0,32. Có đạt ngưỡng toàn cục 0,04 không?",
+      "steps": [
+        "Gini sau chia là 0,5 × 0,32 + 0,5 × 0,32 = 0,32.",
+        "Tại nút, độ giảm là 0,5 − 0,32 = 0,18.",
+        "Nút chứa 20/100 mẫu nên độ giảm toàn cục là 0,2 × 0,18 = 0,036."
+      ],
+      "result": "Không đạt vì 0,036 < 0,04.",
+      "trap": "So trực tiếp 0,18 với ngưỡng sẽ bỏ qua tỷ trọng nút.",
+      "refs": [
+        [
+          9,
+          "35–38"
+        ]
+      ],
+      "short": "Weighted impurity"
+    }
+  ],
+  "9": [
+    {
+      "title": "Tỷ số hậu nghiệm Naive Bayes (posterior odds)",
+      "when": "So hai lớp A và B bằng tỷ số khi các xác suất ở mẫu số đều dương.",
+      "formula": [
+        "Odds(A/B | x) = [P(A)/P(B)] × ∏ᵢ [P(xᵢ|A)/P(xᵢ|B)] khi các thuộc tính độc lập có điều kiện theo lớp.",
+        "Nếu chỉ có hai lớp, tỷ số r cho P(A|x) = r/(1 + r)."
+      ],
+      "given": "P(A) = 1/4 và P(B) = 3/4. Với hai thuộc tính quan sát, xác suất theo A lần lượt là 0,8 và 0,6, theo B là 0,2 và 0,4. Tính hậu nghiệm A.",
+      "steps": [
+        "Tỷ số tiên nghiệm là 1/3.",
+        "Hai tỷ số khả năng là 0,8/0,2 = 4 và 0,6/0,4 = 1,5.",
+        "Tỷ số hậu nghiệm là (1/3) × 4 × 1,5 = 2 nên xác suất A là 2/(1 + 2)."
+      ],
+      "result": "P(A|x) = 2/3, chọn A theo xác suất lớn nhất.",
+      "trap": "2 là tỷ số giữa hai lớp, không thể dùng làm xác suất.",
+      "refs": [
+        [
+          9,
+          "55–58"
+        ]
+      ],
+      "short": "Posterior odds"
+    }
+  ]
+}

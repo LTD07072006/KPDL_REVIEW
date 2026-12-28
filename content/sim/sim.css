@@ -1,0 +1,15 @@
+#sim17 {overflow-wrap:anywhere}
+#sim17 .s17controls,#sim17 .s17nav {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#sim17 label {font-size:14px;font-weight:650;max-width:100%}
+#sim17 select {display:block;width:100%;margin-top:4px;padding:10px}
+#sim17 .s17work {background:white;border:1px solid #d5dfe2;border-radius:15px;margin-top:18px;padding:clamp(10px,3vw,28px)}
+#sim17 .s17nav {margin:14px 0}
+#sim17 button {min-width:44px;min-height:44px;padding:9px 12px}
+#sim17 [aria-pressed=true],#sim17 [data-act=next]:enabled {background:#086962;color:white}
+#sim17 .s17table {overflow-x:auto;margin:14px 0}
+#sim17 table {width:100%;min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#sim17 td,#sim17 th {padding:7px;text-align:center;border-bottom:1px solid #dae4e6}
+#sim17 th,#sim17 .s17result {background:#e0f3ef;color:#075954}
+#sim17 .s17result {padding:12px;margin-top:16px;border-radius:9px}
+#sim17 svg {width:100%;display:block;max-width:480px;margin:auto;font:12px system-ui;fill:#152b3b;text-anchor:middle}
+#sim17 h2 {font-size:1.2rem}
