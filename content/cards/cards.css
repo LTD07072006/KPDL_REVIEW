@@ -1,0 +1,17 @@
+﻿#cards18{overflow-wrap:anywhere}
+#cards18 article{margin:1rem 0}
+#cards18 .c18math{border-left:3px solid #138174;background:#eef8f6;padding:.5em 1em;margin:.9em 0}
+#cards18 .c18tools>*{min-width:0;max-width:100%}
+#cards18 [aria-pressed=true]{color:#784300;background:#fff1cd}
+#cards18 article button{white-space:normal}
+.calendar18 input{max-width:100%;min-width:0}
+@media print{
+ @page{size:A4;margin:14mm}
+ body:has(#cards18) :is(header,nav,footer,#foot,.c18tools,button,[role=status]){display:none!important}
+ body:has(#cards18),body:has(#cards18) main,#cards18{background:white!important;color:black;margin:0;padding:0;max-width:none;width:auto;display:block;font:10pt/1.35 Arial}
+ #cards18 article.card{box-shadow:none;break-inside:avoid;page-break-inside:avoid;padding:3mm;margin:2mm 0;border:1px solid #999}
+ #cards18 :is(h2,h3,p){margin:1.5mm 0;line-height:1.35}
+ #cards18 h2{font-size:14pt}
+ #cards18 h3{font-size:12pt}
+ #cards18 .c18math{padding:1mm 3mm;margin:1mm 0}
+}

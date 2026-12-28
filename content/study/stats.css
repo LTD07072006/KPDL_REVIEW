@@ -1,0 +1,13 @@
+.stats18 {overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.stats18 > .row {margin-bottom:16px}
+.stats18 h2 {margin:0}
+.stats18 .studyTabs {margin-bottom:18px}
+.stats18 summary {color:#08645d;padding:6px 0}
+.stats18 summary:focus-visible {outline:3px solid #e2ab4a}
+.stats18 ol {padding-left:26px}
+.stats18 li {margin-bottom:5px}
+@media(max-width:620px){
+  .stats18 .studyTabs button {font-size:14px;padding:8px}
+  .stats18 .primary {width:100%}
+  .stats18 .line .spread {align-items:flex-start;flex-direction:column;gap:5px}
+}

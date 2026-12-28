@@ -1,0 +1,7 @@
+﻿.calendar18 .card{margin-bottom:16px}
+.calendar18 ul{list-style:none;padding:0;margin:0;max-height:48vh;overflow:auto}
+.calendar18 li{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-top:1px solid #dce9e7}
+.calendar18 strong,.calendar18 summary{color:#08645d}
+.calendar18 summary{cursor:pointer;padding-top:12px;font-weight:600}
+.calendar18 input{margin-top:8px}
+.calendar18 small{color:#425968}

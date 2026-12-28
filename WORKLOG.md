@@ -51,3 +51,4 @@ Từ 7d2a7cc. P05 hợp nhất 1.000 ID. P06 tách bản vá khỏi HTML nguồn
 ## V17 · P10–P12 · 28/12/2026
 
 Từ 182a903e. Ba nhóm thực hiện đọc hình, mô phỏng và nghiên cứu bài học. Bản tích hợp chạy offline, giữ nguyên 1.000 ID của V16. [Ghi chú và kiểm thử](reports/v17/RELEASE_NOTES.md). Chưa triển khai. Chờ danh sách ID thay thế được duyệt và bản PDF gốc.
+V18 P13-P15 hoan tat. Ban offline V18 co thong ke, lich on, sao luu JSON, 45 the va to cong thuc A4. Chua deploy.

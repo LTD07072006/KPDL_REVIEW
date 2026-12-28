@@ -109,7 +109,7 @@ def practice(page):
 
 
 def run(browser, site, mobile):
-    v17 = site.name == "dist-v17"
+    v17 = site.name in ("dist-v17", "dist-v18")
     walk = WALK.replace("50 : 65", "59 : 77") if v17 else WALK
     total = 77 if v17 else 65
     width, height = (360 if v17 else 390, 844) if mobile else (1280, 900)
