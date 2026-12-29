@@ -3,6 +3,7 @@
 // [alternative result, matching calculation, next check, optional additional probes]
 const numeric23 = (()=>{
   const probes={
+    ...Object.fromEntries(Q.filter(q=>q.probe).map(q=>[q.id,q.probe])),
     360:[9.5,'(4 + 6 + 8 + 20)/4 là trung bình của bốn mức','Nhân từng mức với số sinh viên và chia tổng cho số sinh viên.'],
     361:[7.4,'74/10 vẫn dùng toàn bộ lớp','Trừ 20 phút ở tử số và giảm mẫu số đi một người.'],
     362:[8.5,'(8 + 9)/2 là trung vị toàn dãy','Chỉ tìm trung vị nửa dưới khi tính Q₁.'],
@@ -282,6 +283,21 @@ const numeric23 = (()=>{
     996:[4,'4 là tổng bình phương độ lệch hạng nhỏ nhất','Thay tổng đó vào công thức Spearman.'],
     997:[2/3,'4/6 chỉ tính tỷ lệ cặp thuận','Lấy số cặp thuận trừ số cặp nghịch ở tử số.'],
     998:[9,'9 là khoảng cách lớn nhất trong bốn cặp','Dùng trung bình cả bốn khoảng cách chéo.'],
+    1110:[44,'44 là tổng cả bốn quầy','Trừ số hồ sơ của ba quầy đã biết.'],
+    1111:[10.5,'10,5 là trung vị cũ','Với n chẵn, lấy trung bình hai giá trị giữa sau khi sắp xếp.'],
+    1112:[0.25,'4/16 đếm phần giao hai lần ở mẫu','Trừ 4 khi tính hợp.'],
+    1113:[4,'4 chỉ nâng Jaccard lên 0,5','(4 + x)/(12 + x) ≥ 0,6.'],
+    1114:[0.25,'0,25 là vị trí tương đối','Nhân độ rộng miền mới rồi cộng cận dưới.'],
+    1115:[80,'80 là cực đại tập học','Đề không cắt ngọn, hãy ngoại suy.'],
+    1116:[13,'13 nhỏ hơn 13,14','Làm tròn lên để đạt ngưỡng.'],
+    1117:[83,'83 là tổng số giỏ tối đa','15/(73 + x) ≥ 0,18.'],
+    1118:[0.5,'0,5 là confidence','Chia tiếp cho tỷ lệ nền của B.'],
+    1119:[32,'32 chỉ cho dấu bằng','Lift = 240x/(60 × 80).'],
+    1120:[75,'75 là kết quả theo phần trăm','Chia cho 100 để về thang 0 đến 1.'],
+    1121:[44,'44 là tổng số thư rác cần chặn','Trừ 36 thư đã chặn.'],
+    1122:[7.5,'7,5 là sai số bình phương trung bình','SSE lấy tổng, không chia cho 4.'],
+    1123:[30,'30 là tổng mới','Trừ tổng bốn tọa độ cũ.'],
+    1124:[0.6,'3/5 là Precision@5','Dùng tổng số phim liên quan trong kho làm mẫu.'],
     999:[6,'x = 6 tạo hai khoảng cách cùng bằng 5','Chọn số nguyên nhỏ hơn cận trên để tránh đồng hạng.']
   }
   // Assign descriptive groups explicitly. Changing explanations cannot change the category.

@@ -71,7 +71,7 @@ def bank_sample(rows):
     numeric = [361,370,379,397,388,406,415,424,433,442,451,460,469,479,487,495]
     singles = [601,626,651,676,701,726,751,776,801,826,851,876,901,928,951,976]
     multis = [618,643,668,693,718,941,990,967,993,843,868,965,940,943,968,992]
-    keys = 'BC AD BC AD AC BC AD BD AC BC AC AB BC BD BC ACD'.split()
+    keys = 'BC AD BCE ADE AC BC ADE BD AC BC ACE AB BC BDE BC ACD'.split()
     for t in range(16):
         subset = [q for q in rows if q['t'] == t]
         check(numeric[t] == 1+min(q['id'] for q in subset if not q['o']), 'numeric sample')
@@ -80,7 +80,7 @@ def bank_sample(rows):
         check(multis[t] == 1+max(q['id'] for q in subset if q['o'] and len(q['a']) > 1),
               'multi sample')
         for number, key in [(singles[t],'A'), (multis[t],keys[t])]:
-            answer = ''.join('ABCD'[i] for i in sorted(rows[number-1]['a']))
+            answer = ''.join('ABCDE'[i] for i in sorted(rows[number-1]['a']))
             check(key == answer, f'#{number} {key} != {answer}')
 
     def line(number, row=0):
@@ -153,13 +153,48 @@ def main():
     args = parser.parse_args()
     index = ROOT/args.site/'index.html'
     bank = extract(index)
-    validate(bank,json.loads((ROOT/'audits/v15/base/batches.json').read_bytes()))
     rows = bank['Q']
-    check(len({q['q'].strip() for q in rows}) == 1000, 'Duplicate stems')
+    # Preserve the original audit of every pre-existing field, including A–D.
+    original = json.loads(json.dumps(rows[:1000]))
+    for q in original:
+        if q['o'] and len(q['a']) > 1:
+            q['o'], q['why'] = q['o'][:4], q['why'][:4]
+            q['a'] = [i for i in q['a'] if i < 4]
+    validate(dict(bank,Q=original),json.loads((ROOT/'audits/v15/base/batches.json').read_bytes()))
+    check([q['id'] for q in rows] == list(range(1250)), 'IDs')
+    check(Counter(min(len(q['a']),2) if q['o'] else 0 for q in rows) ==
+          {0:350,1:700,2:200}, 'Question types')
+    expected = [44-28,(11+12)/2,4/12,8,-2+15/60*6,20+7/6*60,14,83-73,
+                (30/60)/(80/240),33,72/96,44-36,16+1+4+9,30-20,3/8,5-3,
+                11-(7+.8*4),11+4.8/.4,5/3,3*3+2,1-24/60,2,10,3+sqrt(61-36),
+                2/4,4,-12/8,12/2,125*.4,60/.4,35+32-51,80-29-35+14,
+                36/45,9/.1-45,2*.75*.25,24/3,70/100,100-60,
+                .21/.28,.07*1.5/.3,4/17,16-12,7/1.75,4*(5*1.75-5),1,7,2.5/4,.8,
+                6.5-(12+18)/5,(40-12)/2,3,max(3,4),9/12,3/.2,6/3/4,18-12,24+18,65/2.5,
+                14//3+1,5*3+5-2,.25*6+2,3/6,3*log2(8),160/8-10,12-3+1,13-9,
+                3*4-2,(12-6)/2,1.5/1.6,3]
+    for phase, start, end, counts in [(33,1000,1110,(84,26,0)),(34,1110,1180,(0,0,70)),
+                                      (35,1180,1220,(32,8,0)),(36,1220,1250,(24,6,0))]:
+        group = rows[start:end]
+        check(all(q['phase']==phase and q['skill'] for q in group), f'P{phase} range')
+        check(tuple(sum(len(q['o'])==n for q in group) for n in (4,5,0)) == counts, f'P{phase} split')
+    for q in rows[1180:1220]:
+        check('<svg' in q['image'] and q['b'], 'Missing figure or accessible table')
+    for i in range(1110,1180,2):
+        a,b=rows[i:i+2]
+        check(a['g']==b['g'] and a['t']==b['t'], 'Broken pair')
+    check(len({q['g'] for q in rows[1110:1180]})==35,'Expected 35 pairs')
+    for q,value in zip(rows[1110:1180],expected,strict=True):
+        check(isclose(q['a'],value), q['q'])
+    check(len({q['q'].strip() for q in rows}) == 1250, 'Duplicate stems')
     for q in rows:
         label = f"#{q['id']+1}"
         if q['o']:
-            check(len(set(q['o'])) == 4 and q['idea'].strip(), label+' options')
+            n = len(q['o'])
+            check((n == 4 if len(q['a']) == 1 else n >= 5) and
+                  n == len(set(q['o'])) == len(q['why']) and q['idea'].strip(), label+' options')
+            check(0 < len(q['a']) < n and sorted(set(q['a'])) == q['a'] and
+                  all(0 <= a < n for a in q['a']), label+' answer')
             texts = q['o']+q['why']
         else:
             check(q['steps'] and q['formula'].strip(), label+' steps')
@@ -168,11 +203,11 @@ def main():
         if q['b']:
             check(len({len(row) for row in q['b']}) == 1, label+' ragged table')
     references(bank, args.pdf)
-    bank_sample(rows)
-    check(snapshot(rows) == '87ca2f23108e5aca2e254f0981eaabfab3885fdce040ee2a1412dbd84774e3ad',
+    bank_sample(rows[:1000])
+    check(snapshot(original) == '87ca2f23108e5aca2e254f0981eaabfab3885fdce040ee2a1412dbd84774e3ad',
           'Bank changed since review. Re-audit changed rows.')
     focus_sample(index.read_text(encoding='utf8'))
-    print('PASS 1000 structural checks, 560 single, 160 multi, 280 numeric')
+    print('PASS 1250 structural checks, 700 single, 200 multi, 350 numeric')
 
 
 if __name__=='__main__':

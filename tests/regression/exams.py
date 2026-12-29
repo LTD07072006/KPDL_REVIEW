@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT
 INDEX = SITE / "index.html"
-REPORT = ROOT / "reports" / (SITE.name[5:] if SITE.name in ("dist-v17", "dist-v18", "dist-v19", "dist-v20", "dist-v21", "dist-v22", "dist-v23") else "v16") / "EXAMS.md"
+REPORT = ROOT / "reports" / ("v24" if SITE.name=="dist-v23" else SITE.name[5:] if SITE.name in ("dist-v17", "dist-v18", "dist-v19", "dist-v20", "dist-v21", "dist-v22", "dist-v23") else "v16") / "EXAMS.md"
 
 # A fresh context for each mode, identical seeded generator and an empty history.
 CHECK = r"""
@@ -25,19 +25,33 @@ hard => {
     const multiLong = []
     const covered = new Set()
     const overlaps = []
-    const pool = Q.filter(q=>!hard || q.id>=600)
+    const pool = Q.filter(q=>!hard || (q.id>=600 && q.id<1000))
+    if(Q.length>1000){
+        check(Q.length===1250,"V24 size")
+        const fresh=[...Q.slice(1110,1125),...Q.slice(1000,1040)]
+        check(fresh.filter(q=>q.o.length===4 && longest(q)).length===8,'new single length')
+        check(fresh.slice(0,15).every(q=>!q.o.length) &&
+              fresh.slice(15).filter(q=>q.a.length>1).length===8,'new format')
+    }
     for (let i=0;i<330;i++) {
         exam(hard)
+        if (Q.length===1250 && !i){
+            check(!document.querySelector("button[onclick='check()']"),'premature hint')
+            s.items[0].ans=String(Q[s.items[0].id].a)
+            window.check()
+            check(s.items[0].ok===undefined,'solution before submit')
+        }
         const ids=s.items.map(x=>x.id)
         const questions=ids.map(id=>Q[id])
         check(new Set(ids).size===55 && ids.length===55,'IDs')
-        check(!hard || ids.every(id=>id>=600),'advanced pool')
+        check(!hard || ids.every(id=>id>=600 && id<1000),'advanced pool')
         if (i) overlaps.push(ids.filter(id=>submitted[0].includes(id)).length)
         ids.forEach(id=>covered.add(id))
         const single=questions.filter(q=>q.o.length && q.a.length===1)
         const multi=questions.filter(q=>q.o.length && q.a.length>1)
         check(questions.slice(0,15).every(q=>!q.o.length) &&
               single.length===32 && multi.length===8 && maxScore()===70,'structure')
+        if (Q.length>1000) check(multi.every(q=>q.o.length>=5),'multi options')
         const groups=new Map()
         questions.slice(0,15).forEach(({g},pos)=>{
             check(g!=null && g!=='','missing numeric group')
@@ -159,7 +173,7 @@ def main():
         "Dài nhất tính khi phương án đúng dài nhất dài hơn mọi phương án sai.",
         "",
         "- Mỗi đề có 55 ID riêng, 15 câu số đầu gồm 7 cặp liền nhau cùng `g` và 1 câu lẻ, "
-        "32 câu chọn một, 8 câu chọn nhiều và 70 điểm. Đề nâng cao chỉ dùng ID từ 600. "
+        "32 câu chọn một, 8 câu chọn nhiều và 70 điểm. Đề nâng cao chỉ dùng ID 600–999. "
         "13 nhóm đầu có 3–4 câu mỗi nhóm, 3 nhóm cuối có 1–3 câu mỗi nhóm và 5–6 câu gộp. "
         "Đáp án đúng dài nhất ở 8/32 câu chọn một và 10–14/40 câu lý thuyết.",
         "- Nộp theo khóa với dấu phẩy và đảo thứ tự chọn nhiều đạt 70/70. "

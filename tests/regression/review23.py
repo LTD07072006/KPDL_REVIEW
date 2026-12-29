@@ -8,7 +8,7 @@ walk="""()=>{
  const assert=(ok,what)=>{if(!ok)throw Error(what)}
  const fits=()=>document.documentElement.scrollWidth<=innerWidth+1
  assert(typeof oral19==='undefined','oral module')
- assert(skills23().flatMap(v=>v.ids).length===1000,'coverage')
+ assert(Q.length===1250 && new Set(skills23().flatMap(v=>v.ids)).size===Q.length,'coverage')
  for(const q of Q){
    const {L,M}=target17(q)
    assert(thUnits.some(u=>u.id===L),'lesson '+q.id)
@@ -18,6 +18,45 @@ walk="""()=>{
      const markup=feedback23(q,[wrong],'q'+q.id)
      assert(markup.includes(esc(q.why[wrong])),'why '+q.id)
      assert(!feedback23(q,q.a,'q'+q.id),'correct '+q.id)
+   }
+ }
+ extraBank(3)
+ const levels=document.querySelector('select[aria-label="Độ khó dự kiến"]')
+ for(let i=1;i<=3;i++){
+   levels.selectedIndex=i
+   levels.onchange()
+   assert(pool.length>0&&pool.every(q=>q.level===i),'difficulty '+i)
+ }
+ levels.selectedIndex=0
+ levels.onchange()
+ assert(pool.length===250 && pool.every(q=>q.id>=1000),'new bank filter')
+ for(const [phase,count] of [[33,110],[34,70],[35,40],[36,30]]){
+   filter.phase=phase
+   listing()
+   assert(pool.length===count && pool.every(q=>q.phase===phase),'phase '+phase)
+ }
+ start(Q.slice(1180,1220),false)
+ for(let i=0;i<40;i++){
+   jump(i)
+   assert(document.querySelector('svg[aria-label*="Dữ liệu"]') && fits(),'figure '+i)
+   assert(document.querySelectorAll('button.opt').length===Q[1180+i].o.length,'options '+i)
+ }
+ s=null
+ save()
+ for(const u of thUnits.filter(u=>u.unit.key.length>1)){
+   theory(u.g,u.n,'test')
+   thRetry()
+   assert(thOrder.length>=5 && document.querySelectorAll('.thChoice').length===thOrder.length,'theory options')
+   u.unit.key.forEach(thToggle)
+   thCheck()
+   assert(thResult==='pass','theory key '+u.id)
+ }
+ for(const [n,paper] of fixed19.sets.entries()){
+   const qs=paper.items.map(item=>(n?Q:fixed19.original)[item.id])
+   const multi=qs.filter(q=>q.o.length && q.a.length>1)
+   assert(multi.length===8 && multi.every(q=>q.o.length>=5),'fixed multi')
+   for(const [i,item] of paper.items.entries()){
+     assert(item.order.length===qs[i].o.length && qs[i].o.every((_,k)=>item.order.includes(k)),'order')
    }
  }
  const multi=Q.find(q=>q.o.length&&q.a.length>1)

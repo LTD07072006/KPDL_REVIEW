@@ -1,0 +1,160 @@
+4|Mã số lớn hơn biểu thị nhóm máu cao hơn.|Mã nhóm máu chỉ dùng phân biệt, không tạo ra thứ bậc.|1
+8|Có thể biểu diễn lượt theo dõi bằng cạnh có hướng.|Cạnh từ người theo dõi đến tài khoản được theo dõi giữ được vai trò hai đầu.|1
+12|Trung điểm khoảng biến thiên tăng 2 đơn vị.|Cực đại tăng 10 còn cực tiểu giữ nguyên nên trung điểm tăng 5.|1
+16|Cộng 5 vào x làm hiệp phương sai tăng 5.|Độ lệch x so với trung bình giữ nguyên sau phép tịnh tiến.|0
+20|Có thể suy ra tổng các quan sát từ hai đầu râu.|Các điểm bên trong hộp có thể thay đổi mà hai đầu râu giữ nguyên.|0
+24|Khoảng cách Chebyshev bằng 3.|Độ lệch lớn nhất là max(3,4,0) = 4.|0
+28|Hệ số Jaccard bằng 0,5.|Hai vị trí cùng có hàng trên bốn vị trí có hàng ở ít nhất một giỏ.|1
+32|Bình phương của mọi metric vẫn là metric.|Trên trục số, ba điểm 0, 1, 2 cho 4 > 1 + 1 sau bình phương.|1
+36|Tích vô hướng của u và w bằng 0.|w = (3,1), nên u·w = 6 − 1 = 5.|0
+40|Khoảng cách luôn ít nhất bằng độ chênh lệch độ dài.|Một phép sửa chỉ thay đổi độ dài nhiều nhất một đơn vị.|0
+44|Mức lương 6 là mốt duy nhất của ba số đã biết.|Mỗi mức xuất hiện một lần, nên 6 không phải giá trị duy nhất có tần số cao nhất.|0
+48|Hai thùng đồng độ rộng có cùng trung bình.|Thùng cuối chỉ chứa 31 còn các giá trị thùng đầu đều nhỏ hơn 31.|1
+52|Doanh thu 50 nằm ở giữa miền huấn luyện.|Hai khoảng từ 50 tới 10 và 90 đều dài 40.|0
+56|Lấy mẫu 100 dòng tự động giảm số cột xuống 6.|Chọn dòng không thay đổi số thuộc tính được lưu.|0
+60|Đổi đơn vị có thể làm mất một mâu thuẫn bề ngoài.|Chiều cao 1,7 m và 170 cm là cùng một số đo.|1
+64|Sau bước nối có đúng ba bộ ba phân biệt.|Ba cặp bắt đầu bằng A sinh ABC, ABD và ACD trước khi tỉa.|1
+68|Số giao dịch chứa ABC không vượt số giao dịch chứa BC.|Giao của ba tập mã là tập con của giao hai tập B và C.|0
+72|Mỗi nút c phải có bộ đếm lớn hơn nút cha.|Các lượt qua con đều qua cha, nên số đếm con không thể lớn hơn cha có đếm.|0
+76|ECLAT có thể đếm hỗ trợ bằng hợp các tập mã giao dịch.|Hợp đếm giao dịch có ít nhất một mục, còn tập mục cần xuất hiện đồng thời.|0
+80|Hạ ngưỡng xuống hai giỏ sẽ giữ được D.|D có trong giỏ 1 và 6 nên đạt ngưỡng mới.|0
+84|Hai luật ngược chiều có cùng lift.|Lift chia xác suất đồng xuất hiện cho tích hai xác suất biên.|1
+88|Lift bằng 1 khi confidence bằng xác suất nền dương của vế phải.|Chia hai giá trị dương bằng nhau được 1.|0
+92|Luật AC → B có độ tin cậy 50%.|Có 12 giỏ ABC trong 24 giỏ AC.|0
+96|Thêm giỏ có cả X và Y luôn làm confidence tăng nghiêm ngặt.|Nếu mọi giỏ có X đều có Y, độ tin cậy vẫn là 1.|0
+100|Có tám luật phân hoạch đủ ba mục với hai vế khác rỗng.|Bỏ hai cách chọn vế trái rỗng hoặc toàn bộ, còn 2³ − 2 = 6.|0
+104|Nhân đôi mọi mẫu giữ nguyên entropy của nút.|Tỷ lệ từng lớp không đổi khi cả tử và mẫu đều gấp đôi.|0
+108|Entropy nút cha theo log₂ bằng 1 bit.|Hai lớp cùng có xác suất 1/2.|1
+112|Đảo vị trí vẽ hai nhánh cùng với nhãn điều kiện làm đổi dự đoán.|Cùng điều kiện vẫn dẫn đến cùng cây con bất kể bên trái hay phải.|1
+116|Đổi tên nhãn lớp có thể đổi IG của một thuộc tính.|Entropy chỉ phụ thuộc các tỷ lệ, không phụ thuộc tên lớp.|0
+120|Nhân cả Gain và SplitInfo với 2 làm tỷ số tăng gấp đôi.|Hệ số chung triệt tiêu khi mẫu khác 0.|0
+124|Có thể thay P(X∣C) bằng P(C∣X) với mọi tập thư.|Hai xác suất dùng hai tập điều kiện khác nhau.|0
+128|Cộng một cho cả ba màu làm tổng số đếm tăng ba.|Mỗi khả năng được thêm đúng một lần đếm giả.|1
+132|Tỷ số hậu nghiệm giữa A và C bằng 6.|Cùng chia cho tổng điểm nên tỷ số bằng 0,12/0,02.|0
+136|Có nhiều trang chưa nhãn bảo đảm tăng độ chính xác.|Nếu cấu trúc dữ liệu không phù hợp với ranh giới lớp, dự đoán có thể kém đi.|0
+140|Học có giám sát có thể dùng nhãn đỗ và trượt.|Đây là hai giá trị của biến đích phân loại.|0
+144|Với k = 3, đổi nhãn điểm thứ tư làm đổi kết quả.|Điểm thứ tư chưa được bỏ phiếu.|0
+148|Thứ tự theo Euclid giữ nguyên khi dùng bình phương khoảng cách.|Bình phương tăng nghiêm ngặt trên miền không âm.|0
+152|B đứng trước C khi x = 5.|Hai khoảng cách bằng 1 và 4 nhỏ hơn 6.|1
+156|Khi k bằng số mẫu, mọi mẫu đều được chọn.|Không còn điểm nào bên ngoài tập k láng giềng.|0
+160|Tại k = 4, lớp B đạt ba phiếu.|Chỉ q và r mang nhãn B.|0
+164|Tăng số báo động giả giúp tăng recall nếu TP và FN giữ nguyên.|Recall không chứa FP trong công thức.|0
+168|Tổng đường chéo là số dự đoán đúng.|Mỗi ô trên đường chéo ứng với hai nhãn trùng nhau.|0
+172|Ở ngưỡng 0,6, precision bằng 2/3.|Trong ba mẫu a, b, c có hai mẫu dương thật.|1
+176|Các lớp ít mẫu có trọng số thấp hơn khi tính macro-recall không trọng số.|Mỗi lớp đóng góp cùng một phần vào trung bình.|0
+180|Mỗi mẫu dương bị bỏ sót chiếm 10% số dương thật.|Có đúng 10 mẫu dương nên mỗi mẫu chiếm 1/10.|0
+184|Tâm của cụm chứa cả 0 và 2 nhưng không có điểm khác bằng 1.|Tâm trung bình của hai điểm là (0 + 2)/2.|0
+188|EM buộc các cụm có cùng xác suất trộn.|Các trọng số trộn có thể khác nhau, tổng của chúng bằng 1.|0
+192|Đổi tên các cụm đồng thời đổi tên tâm tương ứng giữ nguyên SSE.|Các cặp điểm và tâm tương ứng không đổi.|0
+196|Nếu a = b > 0 thì silhouette bằng 1.|Hiệu b − a bằng 0, nên hệ số bằng 0.|0
+200|SSE bằng 42 cho biết chính xác số điểm trong từng cụm.|Một tổng sai số không xác định kích thước từng nhóm.|0
+204|Đảo trái phải tại một nút luôn làm thay đổi mức gộp.|Đổi vị trí vẽ nhánh không làm đổi chiều cao nút.|0
+208|Trung bình bốn khoảng cách chéo bằng 6.|Tổng 24 chia bốn bằng 6.|0
+212|Các cặp có đầu mút thuộc A chiếm một nửa số cặp chéo tới C.|A có một trong bốn điểm nên chỉ đóng góp một phần tư.|0
+216|Sau hai lần gộp, mỗi cụm còn lại đều có ít nhất hai điểm.|Bốn cụm còn lại có tổng sáu điểm nên vẫn còn cụm đơn.|0
+220|Hai tâm trung bình của A và B cách nhau 5.|Tâm A là 2, tâm B là 7.|0
+224|Hai điểm 5 và 6 nằm trong lân cận của nhau.|Khoảng cách bằng đúng bán kính 1.|0
+228|Đường đi giữa p và q phải qua một điểm biên.|Hai lõi đã là láng giềng trực tiếp của nhau.|0
+232|Tại ε = 2 và MinPts = 6, p là lõi.|Sáu điểm trong lân cận vừa đủ ngưỡng.|0
+236|Nếu x không phải lõi thì x không thể có láng giềng lõi.|Một điểm biên có thể nằm cạnh một điểm lõi.|0
+240|Đổi thứ tự duyệt làm thay đổi số lõi của U.|Lân cận và MinPts cố định nên tư cách lõi không đổi.|0
+244|Trung điểm của hai tứ phân vị đã cho là 14.|Lấy (10 + 18)/2, đại lượng này không nhất thiết là trung vị.|0
+248|Khoảng cách tới láng giềng thứ ba nhỏ hơn khoảng cách tới láng giềng thứ nhất.|Dãy khoảng cách được xếp không giảm.|0
+252|Nhân mọi mật độ dương với 2 không làm đổi LOF.|Hệ số chung mất đi khi chia hai mật độ.|0
+256|Điểm bị gắn cờ ngoại lai luôn là lỗi nhập liệu.|Một quan sát hiếm vẫn có thể là sự kiện thật.|0
+260|Tăng k có thể làm giảm số gian lận thật đã được chọn trong top k.|Danh sách dài hơn vẫn giữ toàn bộ phần đầu.|0
+264|Sau khi tách, tổng số giỏ giữ nguyên.|Thay một giỏ bằng hai làm tăng số giỏ thêm một.|0
+268|Với z âm hữu hạn, sigmoid vẫn dương.|Mẫu 1 + exp(−z) dương hữu hạn nên nghịch đảo dương.|0
+272|Nhân đôi từng bản ghi làm trung bình của tập ban đầu tăng gấp đôi.|Tổng và số phần tử cùng nhân hai.|0
+276|Hai vùng ảnh khác vị trí buộc phải dùng hai bộ trọng số riêng trong tích chập chuẩn.|Một bộ lọc được dùng chung khi trượt trên ảnh.|0
+280|Riêng các cạnh từ lớp ẩn tới lớp ra có 8 trọng số.|Ba nút ẩn nối hai đầu ra tạo sáu cạnh.|0
+284|Tỷ lệ giỏ có B trong nhóm A cao hơn tỷ lệ B chung.|Lift dưới 1 cho thấy tỷ lệ có điều kiện thấp hơn mức nền.|0
+288|Số chiều của vectơ tăng mỗi khi từ mèo lặp lại.|Từ điển cố định nên chỉ có giá trị tọa độ thay đổi.|0
+292|Khoảng biến thiên tăng theo k.|Hai cực trị vẫn là 2 và 10, cho độ rộng 8.|0
+296|Ngày 5/5 là một thực thể kiểu địa điểm.|Đây là biểu thức thời gian.|0
+300|Hai cụm cùng chứa một từ nên chắc chắn đồng nghĩa.|Cùng hình thức chữ viết vẫn có thể khác nghĩa theo ngữ cảnh.|0
+304|Lịch sử đánh giá của một người có thể dùng để xây dựng hồ sơ sở thích.|Có thể kết hợp đánh giá với đặc trưng phim đã xem.|0
+308|Mọi phim chưa có đánh giá đều phải bị loại khỏi gợi ý.|Vẫn có thể so đặc trưng phim mới với hồ sơ người dùng.|0
+312|SplitInfo của phép thử ba nhánh có thể bằng 2 bit.|Với ba nhánh, cực đại là log₂3 nhỏ hơn 2.|0
+316|Pearson được tính trên các phim cả hai cùng chấm khi không điền thiếu.|Mỗi cặp quan sát cần hai điểm số đã biết.|1
+320|Khoảng biến thiên tăng sau khi điền.|Trung bình nằm giữa cực tiểu và cực đại cũ.|0
+502|Có ít nhất một nửa số người chọn mức vừa trở xuống.|Sáu trong chín người chọn mức thấp hoặc vừa.|1
+506|Khoảng cách Euclid bằng 6.|Mỗi chênh lệch là 2 nên khoảng cách là √12.|0
+510|Xác suất chọn A ở lượt thứ hai phụ thuộc dòng được chọn đầu tiên.|Bootstrap rút độc lập có hoàn lại nên xác suất vẫn là 1/4.|0
+514|Từ năm cặp phổ biến có thể tạo một bộ bốn phổ biến.|Bộ bốn cần đủ sáu cặp con phổ biến.|0
+518|Có 5 đơn không thỏa điều kiện nào.|Hợp có 100 + 180 − 85 = 195 đơn trên 200.|1
+522|Gini của nút trước chia bằng 1.|Hai tỷ lệ 1/2 cho Gini bằng 1 − 2 × 1/4 = 0,5.|0
+526|Tỷ số hậu nghiệm A so với B là 4/3.|Các điểm 0,08 và 0,06 cùng chia một mẫu số.|1
+530|Tổng trọng số của ba láng giềng bằng 19/12.|Cộng 1, 1/3 và 1/4 được 19/12.|1
+534|Đoán âm cho mọi mẫu cho accuracy bằng 20%.|Có 80 mẫu âm trên 100 nên tỷ lệ đúng là 80%.|0
+539|Đưa 40 lên 80 làm trung bình tăng 8.|Tổng tăng 40 trong khi số phần tử vẫn là 5.|1
+544|Tâm trung bình của bốn điểm nằm tại 4.|Tổng tọa độ là 16 nên trung bình là 4.|1
+549|Khoảng cách lớn nhất giữa hai điểm là 5.|Hai điểm ngoài cùng là 0 và 6, cách nhau 6.|0
+554|Thay 30 bằng 300 làm hàng rào trên tăng.|Hai vị trí giữa nửa trên vẫn là 6 và 7, nửa dưới không đổi.|0
+559|Hai vectơ có tích vô hướng bằng bình phương chuẩn chung.|Đẳng thức này đòi hỏi cùng hướng, cùng chuẩn nên trùng nhau.|0
+564|Mỗi lần gộp làm số cụm giảm hai.|Bỏ hai cụm rồi thêm một cụm, giảm ròng một.|0
+569|Số mẫu thực sự âm giảm một.|Mẫu được sửa chuyển từ lớp âm thật sang dương thật.|1
+615|Chênh lệch giữa hai mã cho biết khoảng cách hạng thành viên.|Mã định danh không mã hóa vị trí trong thang thứ bậc.|0
+616|Hai mẫu có cùng trung điểm của Q₁ và Q₃.|Hai đầu vào giống nhau cho cùng trung bình cộng.|0
+617|Thay Y bằng 2Y làm đảo thứ tự hạng.|Nhân số dương giữ nguyên thứ tự.|0
+618|Tổng các giá trị kỳ vọng mới bằng ba lần tổng cũ.|Tổng kỳ vọng luôn bằng cỡ mẫu và cỡ mẫu đã gấp ba.|0
+640|2d|Nhân mọi khoảng cách với 2 bảo toàn cả bốn tiên đề metric.|1
+641|Khoảng cách Euclid của hai vectơ bằng √h.|Mỗi vị trí khác nhau góp 1 vào tổng bình phương.|0
+642|Nếu trường bổ sung có độ lệch 1/4 và được quan sát ở cả hai bản ghi, khoảng cách mới bằng 0,35.|Lấy (0,8 + 0,25)/3 = 0,35.|1
+643|Nếu m bằng n thì khoảng cách luôn chẵn.|Hai chuỗi một ký tự khác nhau có khoảng cách 1.|0
+665|Giá trị lớn nhất của từng thùng giảm.|Ba số phân biệt nên trung vị nhỏ hơn cực đại cũ.|1
+666|Trừ cùng một hằng số khỏi mọi giá trị giữ nguyên thứ tự của chúng.|Hiệu giữa hai giá trị không thay đổi khi cùng tịnh tiến.|0
+667|PCA luôn chọn được tập con các cột gốc.|Trục chính thường là tổ hợp tuyến tính của nhiều cột.|0
+668|Mỗi hồ sơ có xác suất được chọn là 0,1.|Hai tỷ lệ chọn 9/90 và 1/10 bằng nhau.|1
+690|Kích thước giỏ trung bình tăng gấp đôi.|Tổng số lượt mục và số giỏ cùng tăng gấp đôi.|0
+691|Đếm được đúng bốn giỏ có đồng thời A và C.|Chỉ bốn giỏ ABC có C và đều có A.|0
+692|Đổi thứ tự chèn mục làm thay đổi số giỏ chứa một mục đã giữ.|Đổi biểu diễn không làm đổi dữ liệu giao dịch.|0
+693|Có thể mở rộng X đến một tập phổ biến cực đại, kể cả chính X.|Chỉ thêm mục khi còn phổ biến và số loại mục hữu hạn.|1
+715|Xác suất không có cả X lẫn Y bằng 0,35.|Xác suất hợp bằng 0,3 + 0,5 − 0,15 = 0,65.|1
+716|Khoản chênh giữa P(Y) và P(X) bằng xác suất có Y mà không có X.|Tập giỏ có X là tập con của tập giỏ có Y.|0
+717|Mọi giỏ có X đều phải có Y.|Ngưỡng 0,6 vẫn cho phép một phần giỏ có X thiếu Y.|0
+718|CD → AB|Có thể thêm nhiều giỏ chỉ có CD mà không làm giảm độ tin cậy của AB → CD.|0
+740|Xác suất hai lần rút độc lập có hoàn lại cho cùng lớp là 1/3.|Cộng ba bình phương của 1/3 được 1/3.|1
+741|Đổi tên hai nhánh giữ nguyên SplitInfo.|Hoán vị các tỷ lệ nhánh không đổi tổng entropy.|0
+742|Số mẫu đi qua nút|Mỗi mẫu có thêm một bản sao nên số mẫu gấp đôi.|0
+743|Gini của lá thứ hai bằng 1/3.|Tỷ lệ 2/3 và 1/3 cho Gini bằng 4/9.|0
+765|Độc lập trong từng lớp buộc hai đặc trưng có cùng phân phối.|Điều kiện chỉ yêu cầu phân phối chung phân tích được thành tích.|0
+766|Tỷ số điểm V so với U bằng 3.|Lấy 0,045 chia 0,015 được 3.|0
+767|Cộng một cho mỗi giá trị làm tổng số đếm tăng V.|Có V ô được cộng một lần mỗi ô.|1
+768|Mẫu dương có f(x) = −1 nằm đúng phía dự đoán của lớp mình.|Điểm âm dẫn tới dự đoán lớp âm, khác nhãn dương.|0
+790|Với k = 4, lớp A có ba phiếu.|Chỉ hai tọa độ 0 và 4 mang nhãn A.|0
+791|Nhân đồng thời mọi tọa độ với −2|Mọi khoảng cách cùng nhân 2 nên thứ tự giữ nguyên.|0
+792|Mỗi lượt leave-one-out loại toàn bộ các mẫu có cùng nhãn với truy vấn.|Một lượt chỉ giữ lại một quan sát làm mẫu kiểm tra.|0
+793|Nếu chỉ dùng láng giềng đầu tiên thì dự báo A.|Với k bằng 1, điểm mang nhãn A là điểm duy nhất được chọn.|1
+806|Tổng số mẫu được dự đoán đúng không thay đổi.|TP và TN chỉ đổi vị trí.|1
+810|Cộng một hằng số chung vào mọi điểm giữ nguyên AUC.|Mọi so sánh lớn hơn, bằng nhau hoặc nhỏ hơn đều giữ nguyên.|0
+815|Có thể dùng điểm kiểm thử cuối để chọn lại k mà vẫn giữ đánh giá độc lập.|Khi dùng để chọn k, tập này đã tham gia điều chỉnh mô hình.|0
+818|Đổi thứ tự đồng thời các lớp trên cả hai trục làm đổi accuracy.|Tổng đúng trên đường chéo và tổng số mẫu không thay đổi.|0
+832|Trung điểm đoạn nối hai tâm cách đều hai tâm.|Mỗi khoảng bằng nửa khoảng cách giữa hai tâm.|0
+833|Nếu k = 1 thì tổng sai số bình phương nhỏ nhất bằng 0.|Năm điểm phân biệt không thể cùng trùng một tâm.|0
+838|Khoảng cách L₁ giữa hai điểm đầu tiên bằng 3.|Hai độ lệch tuyệt đối là 2 và 1.|1
+843|Nếu 0 < a < b thì hệ số thuộc khoảng (0,1).|Khi ấy hệ số bằng 1 − a/b.|0
+856|Có thể có hai nút khác nhau cùng chứa tất cả các điểm.|Chỉ lần gộp cuối mới thu được toàn bộ tập dữ liệu.|0
+863|Đảo thứ tự A và B giữ nguyên trung bình khi khoảng cách điểm đối xứng.|Đảo cặp không đổi giá trị và số lượng số hạng.|0
+864|Hai cụm cùng tâm bắt buộc có cùng average-link tới C.|Với C gồm 0, các cặp ±1 và ±2 có cùng tâm nhưng cho trung bình 1 và 2.|0
+868|Tịnh tiến mọi điểm cùng một vectơ giữ nguyên Δ.|Các tâm tịnh tiến theo nên sai lệch so với tâm giữ nguyên.|1
+882|Điểm còn là lõi ở ngưỡng mới chắc chắn đã là lõi ở ngưỡng cũ.|Có ít nhất năm điểm thì cũng có ít nhất ba.|1
+883|Điểm ở 10 có điểm 7 trong lân cận.|Khoảng cách 3 lớn hơn bán kính 2.|0
+892|Hai điểm lõi trong lân cận của nhau đều có thể trực tiếp mở rộng tới nhau.|Mỗi điểm đều đạt điều kiện làm nguồn mở rộng.|0
+893|Đổi thứ tự duyệt có thể làm thay đổi khoảng cách giữa hai điểm cố định.|Khoảng cách được tính từ dữ liệu và độ đo đã cho.|0
+915|Tổng các độ xa tiếp cận tới lân cận ít nhất bằng 5.|Ba khoảng cách gốc là 1, 2, 2 và phép lấy max chỉ giữ hoặc tăng chúng.|1
+916|Nếu tăng cả ba tỷ số thêm 0,1 thì điểm mới vẫn chưa vượt ngưỡng.|Trung bình tăng từ 1,1 lên 1,2.|0
+917|Với từng điểm, d₄ có thể bằng d₂ nếu có hòa khoảng cách.|Tâm hình vuông cách đều cả bốn đỉnh.|0
+918|Điểm s bằng −1 sẽ được giữ nguyên.|Thay vào công thức được −3 + 2 = −1.|1
+940|Trung bình của bộ dữ liệu ban đầu bằng M/(n − 1).|Tổng M phải chia cho cả n quan sát.|0
+941|Số giá trị phân biệt của thuộc tính trên tập học giữ nguyên.|Hàm bình phương là một-một trên miền dương.|0
+942|Tăng mọi giá trị đầu vào thêm 2 làm mọi đầu ra tăng 2.|Cực đại của mỗi vùng cũng tăng đúng 2.|1
+943|Nếu W và U đều bằng 0 thì hₜ bằng tanh(b).|Hai tích ma trận triệt tiêu, chỉ còn hệ số chệch.|1
+965|Mỗi điểm U nhận thêm ít nhất một láng giềng từ V khi gộp.|Mọi khoảng cách chéo đều vượt ε.|0
+966|Tần suất văn bản của t bằng số văn bản của kho.|Mỗi văn bản được đếm đúng một lần vì đều chứa t.|0
+967|Nếu cả hai mẫu mới xa hơn P thì P tụt một hạng.|Số mẫu gần hơn vẫn là hai nên P vẫn đứng thứ ba.|0
+968|Cụm “dự định” khẳng định việc tuyển dụng đã hoàn tất.|Cụm từ này chỉ thể hiện ý định.|0
+990|Nếu xác suất cũ là 1/2 thì xác suất mới là 2/3.|Odds từ 1 tăng thành 2, tương ứng xác suất 2/(1+2).|1
+991|Nếu không có phim phù hợp trong danh sách thì recall bằng 0.|Tử bằng 0 và số phim phù hợp trong kho dương.|0
+992|Trộn ngẫu nhiên thứ tự tương tác luôn bảo toàn sản phẩm đích tiếp theo.|Hoán vị có thể thay đổi phần tử đứng ngay sau lịch sử.|0
+993|Mỗi mô hình phải có ít nhất một TP.|F1 dương đòi hỏi tử 2TP dương.|0

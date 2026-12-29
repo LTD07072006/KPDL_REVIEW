@@ -42,7 +42,7 @@ WALK = r"""kind => {
         } else {
             require(visible('#thTask strong').textContent === unit.ask, 'prompt');
             const options = () => [...document.querySelectorAll('.thChoice button')];
-            require(options().length === 4 && el('#thTask .primary').disabled, 'blank');
+            require(options().length === unit.options.length && el('#thTask .primary').disabled, 'blank');
             const answer = indices => {
                 for (const i of indices) {
                     const button = options().find(b => b.querySelector('span').textContent === unit.options[i]);
@@ -51,9 +51,9 @@ WALK = r"""kind => {
                 }
                 el('#thTask .primary').click();
                 require(options().every(b => b.disabled) &&
-                    document.querySelectorAll('.thChoice p').length === 4, 'lock/explanations');
+                    document.querySelectorAll('.thChoice p').length === unit.options.length, 'lock/explanations');
             };
-            answer([[0,1,2,3].find(i => !unit.key.includes(i))]);
+            answer([unit.options.map((_,i)=>i).find(i => !unit.key.includes(i))]);
             visible('.thVerdict.badTh');
             visible('#thTask .row:last-child button').click();
             require(!el('.thVerdict') && !el('.thChoice [aria-pressed=true]'), 'reset');
@@ -67,22 +67,22 @@ WALK = r"""kind => {
 }"""
 
 
-def practice(page):
+def practice(page, total):
     button = lambda name: page.get_by_role("button", name=name, exact=True)
     button("Ngân hàng").click()
     count = page.locator("#list b").first
-    expect(count).to_have_text("1000 câu")
+    expect(count).to_have_text(f"{total} câu")
     for control in ["#knowledge", "#lessonChoice", "#fileChoice", 'select[aria-label="Dạng câu"]']:
         select = page.locator(control)
         select.select_option(index=1)
-        if not 0 < int(count.inner_text().split()[0]) < 1000:
+        if not 0 < int(count.inner_text().split()[0]) < total:
             raise AssertionError(control)
         select.select_option(index=0)
-        expect(count).to_have_text("1000 câu")
+        expect(count).to_have_text(f"{total} câu")
     page.locator("#status").select_option("wrong")
     expect(count).to_have_text("0 câu")
     page.locator("#status").select_option("new")
-    expect(count).to_have_text("1000 câu")
+    expect(count).to_have_text(f"{total} câu")
     page.get_by_placeholder("Từ khóa", exact=False).fill("#1")
     expect(count).to_have_text("1 câu")
     page.locator("#list .topic").click()
@@ -139,7 +139,7 @@ def run(browser, site, mobile):
         print(width, kind, page.evaluate(walk, kind), flush=True)
     page.reload()
     expect(page.locator("#thProgress")).to_contain_text(f"{total} / {total} đã làm · {total} đúng")
-    practice(page)
+    practice(page, 1250 if site.name=="dist-v23" else 1000)
     if errors:
         raise AssertionError(errors)
     context.close()
@@ -154,7 +154,7 @@ if __name__ == "__main__":
         executable = os.getenv("PLAYWRIGHT_CHROMIUM")
         if not executable and os.name == "nt" and not Path(pw.chromium.executable_path).exists():
             executable = next(Path(os.environ["LOCALAPPDATA"]).glob("ms-playwright/chromium-*/chrome-win64/chrome.exe"), None)
-        browser = pw.chromium.launch(executable_path=executable)
+        browser = pw.chromium.launch(executable_path=executable, channel='chrome' if not executable and os.name=='nt' else None)
         print(browser.version)
         for mobile in (False, True):
             run(browser, site, mobile)

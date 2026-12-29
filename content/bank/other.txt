@@ -1,0 +1,34 @@
+1.2|Pha triển khai có thể bao gồm kế hoạch theo dõi mô hình.|Cần kiểm tra hiệu quả sau khi đưa kết quả vào sử dụng.|1
+2.1|Mọi cột lưu dưới dạng số đều có mốc 0 tuyệt đối.|Mã nhóm bằng số vẫn chỉ là nhãn.|0
+2.4|Từ histogram có thể đọc chính xác thứ tự thu thập các mẫu.|Biểu đồ chỉ giữ tần số hoặc mật độ theo khoảng.|0
+3.2|Cần xác định mỗi dòng biểu diễn gì trước khi cộng tiền.|Tổng hóa đơn lặp trên từng dòng sẽ bị đếm nhiều lần.|1
+3.6|Toàn bộ tổng thể có 200 người.|Nhân 10 lớp với 20 người trong mỗi lớp.|1
+4.1|Chỉ cần một giỏ chứa một tập mục để đạt ngưỡng.|Một trong năm giỏ chỉ đạt 20%.|0
+4.5|Nút có số đếm 1 phải bị xóa ngay cả khi cùng mục xuất hiện trên đường khác.|Tần suất một mục có thể được cộng từ nhiều nút.|0
+5.2|Sau mỗi lần gộp hai cụm, số cụm giảm một.|Hai cụm cũ được thay bằng một cụm mới.|1
+5.6|MinPts quy định số cụm phải tìm được.|Đây là điều kiện về số điểm trong lân cận để xác định lõi.|0
+6.2|Mỗi điểm hợp lệ phải đi qua mọi nút trong cây.|Chỉ các nút trên đường đi đến lá được xét.|0
+6.6|Nhân hàm quyết định với 2 giữ nguyên vị trí đường f = 0.|Nhân với hằng số khác 0 không làm thay đổi tập nghiệm bằng 0.|1
+7.1|Hai ảnh có biểu diễn giống hệt nhau có thể được phân biệt chỉ bằng cách tăng số lớp phía sau trong mô hình tất định.|Cùng đầu vào của phần còn lại cho cùng đầu ra.|0
+7.4|Nhân bộ lọc với 2 làm các tổng tích trước kích hoạt tăng gấp đôi nếu không có bias.|Mỗi tích được nhân với cùng hệ số 2.|1
+8.2|Mọi cặp thực thể xuất hiện cùng câu đều có quan hệ trực tiếp.|Đồng xuất hiện không đủ xác định quan hệ ngữ nghĩa.|0
+9.3|Một vectơ sách toàn số 0 sẽ cho điểm bằng 0 với mọi người dùng.|Mọi tích thành phần đều bằng 0.|1
+10.1|Điểm (2,1) thuộc cả ba miền đóng.|Ba khoảng cách lần lượt là 3, √5 và 2.|1
+11.2|Nhân riêng mật độ của P với 2 và giữ trung bình láng giềng cố định làm LOF tăng đôi.|Mật độ của P nằm ở mẫu nên LOF giảm một nửa.|0
+D18|Từ độ dài hộp có thể xác định chính xác số mẫu.|Độ dài hộp biểu diễn IQR và không xác định cỡ mẫu.|0
+D23|Thay bằng trung bình thùng giữ nguyên tổng khi không làm tròn.|Số phần tử nhân trung bình bằng tổng cũ.|0
+D26|Một giao dịch có thể làm tăng bộ đếm của hai nút c khác nhau.|Mỗi giỏ chỉ có c một lần và đi theo một đường.|0
+D29|AB → C có độ tin cậy thấp hơn A → BC.|Hai tử số bằng nhau và số giỏ AB không lớn hơn số giỏ A.|0
+D38|F₁ đạt đúng 1.|Recall dưới 1 do còn dương bị bỏ sót.|1
+D49|Tại z = 2, đạo hàm bằng 2.|Trên nửa trục dương, ReLU có hệ số góc bằng 1.|0
+D52|Hai văn bản có cùng tổng số từ luôn cho cùng vectơ.|Số lần xuất hiện của từng từ có thể khác nhau.|1
+D55|Vị trí liên quan đầu tiên giống nhau trong hai phương án.|Cả hai đều bắt đầu bằng R.|1
+T1|Gini của nút có thể vượt 0,5.|Với hai lớp, 2p(1−p) đạt tối đa 0,5.|0
+T2|Thay mã khách bằng một hoán vị các mã vẫn giữ quan hệ bằng nhau.|Phép đổi mã một-một không làm lẫn hai khách.|0
+T4|Giảm ngưỡng hỗ trợ có thể khiến AB mất tính phổ biến.|Số đếm giữ nguyên và ngưỡng thấp hơn.|0
+T5|Lift của luật nhỏ hơn 1.|Độ tin cậy thấp hơn xác suất nền của videos.|1
+T7|q có thể là điểm biên.|q không đủ số láng giềng làm lõi nhưng ở cạnh lõi p.|1
+T8|Phép chia riêng từng mã bảo đảm dự đoán đúng cho khách mới.|Các lá đơn lẻ không bảo đảm khái quát hóa.|1
+T9|Tỷ lệ dương thật trong tập là 1%.|10 chia 10.000 bằng 0,1%.|0
+T10|Tăng kích thước batch luôn tăng số lần cập nhật trong một epoch.|Cùng số mẫu, batch lớn thường cho ít lượt cập nhật hơn.|1
+T11|Số chiều của vectơ tăng một.|Từ vựng cố định nên số tọa độ không đổi.|0

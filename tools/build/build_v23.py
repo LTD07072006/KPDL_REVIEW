@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 import build_v22 as prior
-import worked
+import worked, bank
 
 base = prior.base
 
@@ -64,9 +64,13 @@ def build():
     if any(p.is_symlink() or p.name not in base.PAGES for p in out.iterdir()):
         raise ValueError('Unexpected output file')
     for name in base.PAGES:
-        (out/name).write_bytes(src.encode() if name=='index.html' else (site/name).read_bytes())
-    if base.extract(out/'index.html') != base.extract(site/'index.html'):
-        raise ValueError('Bank changed')
+        if name in ('index.html', 'dm01.html', 'ly-thuyet.html'):
+            page = src if name == 'index.html' else (site/name).read_text(encoding='utf8')
+            (out/name).write_bytes(bank.integrate(page, name).encode())
+        else:
+            (out/name).write_bytes((site/name).read_bytes())
+    if len(base.extract(out/'index.html')['Q']) != 1250:
+        raise ValueError('Unexpected bank size')
     return out
 
 
