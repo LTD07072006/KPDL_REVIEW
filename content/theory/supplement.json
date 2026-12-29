@@ -1,0 +1,176 @@
+{
+  "10.1": [
+    [
+      "Vì sao đổi chuẩn có thể đổi cả láng giềng gần nhất?",
+      "Đặt tâm O ở (0,0). A lệch 3 đơn vị theo một trục, B lệch 2 đơn vị theo mỗi trục. L₁ cộng mọi đoạn đi ngang và dọc nên xếp A gần hơn B, với 3 < 4. L₂ đo đường thẳng nên xếp B gần hơn, vì 2² + 2² = 8 < 9. L∞ nhìn riêng độ lệch lớn nhất, cũng chọn B vì 2 < 3.",
+      "Khi chọn độ đo, hãy nghĩ đến chi phí thực. Nếu hai máy chạy song song với cùng tốc độ và cần đợi cả hai hoàn thành, thời gian do máy chậm hơn quyết định. Đó là cách hiểu L∞. Nếu một người làm tuần tự cả hai việc, thời gian cộng lại giống L₁."
+    ],
+    [
+      "Đọc phần tô và đường viền riêng biệt",
+      "Trong góc phần tư thứ nhất, biên L₁ có phương trình x + y = 3. Biên L₂ thỏa x² + y² = 9. Với L∞, một tọa độ bằng 3 và tọa độ kia không quá 3. Phản chiếu qua các trục để có hình thoi, hình tròn và hình vuông. Cách dựng này giải thích vì sao bốn đỉnh trên trục trùng nhau dù ba diện tích khác nhau.",
+      "Điểm C(3,3) nằm trên biên L∞. Khi điều kiện là khoảng cách nhỏ hơn 3, loại C. Khi điều kiện là không quá 3, giữ C. Nếu đã bình phương để so Euclid, cũng phải bình phương bán kính, tức so 18 với 9."
+    ],
+    [
+      "?",
+      "Với bán kính cố định, có điểm nào thuộc quả cầu đóng L₁ nhưng nằm ngoài L₂ cùng tâm không?",
+      "Không. Bình phương tổng độ lệch tuyệt đối bằng tổng bình phương cộng các tích chéo không âm. Vì vậy L₂ ≤ L₁. Chiều ngược lại sai, chẳng hạn B(2,2) khi bán kính bằng 3."
+    ],
+    [
+      "Nguồn",
+      "06-distance-and-similarity.pdf · tr. 5, 7–9. L∞ và lập luận bao hàm là phần suy ra từ họ khoảng cách Minkowski."
+    ]
+  ],
+  "10.2": [
+    [
+      "Thử biến đổi văn bản trước khi chọn độ đo",
+      "Cho X = (1,2,0), Y = (2,4,0), Z = (2,1,0). Y lặp lại toàn bộ X hai lần, còn Z đổi từ được nhấn mạnh. Nếu chỉ lưu tập từ có mặt thì cả ba đều là {a,b}. Khi đó giao và hợp đều có hai phần tử nên Jaccard tương tự bằng 1, khoảng cách Jaccard bằng 0.",
+      "Cosine vẫn giữ tỷ lệ tần suất. Với X và Y, tích vô hướng bằng 10 và tích hai độ dài cũng bằng 10. Với X và Z, tích vô hướng bằng 4, tích độ dài bằng 5, nên độ tương tự là 0,8 và khoảng cách là 0,2. Viết rõ đề cần similarity hay distance trước khi chọn đáp án."
+    ],
+    [
+      "Hai số 0 cùng vị trí có ý nghĩa gì?",
+      "Trên vectơ đếm gốc, X và Y khác nhau tại hai vị trí, nên Hamming bằng 2. Trên vectơ chỉ sự hiện diện, cả hai thành (1,1,0), Hamming bằng 0. Phải giữ nguyên cách mã hóa trong suốt phép tính.",
+      "Thêm 1.000 từ mà không tài liệu nào có sẽ làm tỷ lệ vị trí trùng nhau của X và Z tiến gần 1. Cosine không đổi vì các tích và bình phương mới đều bằng 0. Jaccard cũng không đổi vì hợp hai tập từ giữ nguyên. Điều này quan trọng với kho văn bản có từ vựng rất lớn."
+    ],
+    [
+      "?",
+      "Một tài liệu rỗng và một tài liệu có từ. Có thể trả về độ tương tự 0 cho cả Jaccard và cosine chỉ bằng công thức không?",
+      "Jaccard có giao rỗng và hợp khác rỗng nên bằng 0. Cosine có mẫu số bằng 0 nên chưa xác định. Nếu một chương trình trả 0, đó là quy ước bổ sung phải nêu rõ."
+    ],
+    [
+      "Nguồn",
+      "06-distance-and-similarity.pdf · tr. 10–11 và 26. Các phép so sánh dùng vectơ của bảng trong bài."
+    ]
+  ],
+  "10.3": [
+    [
+      "Mỗi cột cần một cách hiểu riêng",
+      "Tuổi 25 và 45 chênh 20 năm trong miền 20–60 nên đóng góp 20/40 = 0,5. Với ba hạng, có hai khoảng giữa các hạng liên tiếp, nên bước từ hạng 1 đến 2 đóng góp 1/2. Chia cho 3 sẽ làm cả khoảng cách từ thấp nhất đến cao nhất chỉ bằng 2/3.",
+      "Địa bàn 01 và 08 là hai nhãn khác nhau. Đổi tên thành A và B vẫn phải cho độ khác biệt bằng 1. Nếu lấy 8 − 1, ta đang gán ý nghĩa địa lý cho khoảng cách giữa hai mã mà bảng chưa hề cung cấp."
+    ],
+    [
+      "Thiếu thông tin khác với giống nhau",
+      "Chưa biết nghề của P nên cột nghề không đóng góp vào cả tử và mẫu. Ba cột còn lại cho (0,5 + 0,5 + 1)/3 = 2/3. Nếu P cũng là giáo viên, giá trị 0 lúc này có chứng cứ và phải được tính vào trung bình, cho 2/4 = 0,5. Nếu P làm nghề khác, kết quả lên 3/4.",
+      "Khi tăng trọng số địa bàn thành 2 và nghề vẫn thiếu, kết quả là (0,5 + 0,5 + 2)/(1 + 1 + 2) = 0,75. Mẫu số là tổng trọng số hợp lệ. Nếu mọi cột đều thiếu ở ít nhất một phía, hãy báo thiếu căn cứ so sánh."
+    ],
+    [
+      "?",
+      "Đổi tuổi từ năm sang tháng hoặc thêm một người 100 tuổi vào dữ liệu tham chiếu có tác động giống nhau không?",
+      "Đổi đơn vị nhân cả tử và mẫu với 12 nên tỷ lệ giữ nguyên. Nếu tính lại miền thành 20–100, độ lệch 20 năm chỉ còn 20/80 = 0,25. Phải biết miền tham chiếu có cố định hay được tính lại."
+    ],
+    [
+      "Nguồn",
+      "06-distance-and-similarity.pdf · tr. 18, 20–21, 23–24, công thức (16). Trường hợp đổi miền và tăng trọng số là ví dụ vận dụng."
+    ]
+  ],
+  "10.4": [
+    [
+      "KL đo điều gì khi đổi thứ tự hai phân phối?",
+      "Giả sử P = (1/2, 1/2) là tần suất quan sát và Q = (3/4, 1/4) là mô hình dự đoán. Dùng log₂, D(P∥Q) = 0,5 log₂(2/3) + 0,5 log₂(2) ≈ 0,208 bit. Hạng đầu âm vẫn hợp lệ. Điều kiện không âm áp dụng cho tổng.",
+      "Đảo vai trò cho D(Q∥P) = 0,75 log₂(1,5) + 0,25 log₂(0,5) ≈ 0,189 bit. Cả tỷ số trong log và trọng số bên ngoài đều thay đổi. Khi đọc công thức đối xứng ở trang 14, chú ý phép cộng qua phân phối trung gian và phép lấy trung bình hai chiều là hai công thức khác nhau."
+    ],
+    [
+      "Bẫy xác suất bằng 0 ở trang 13",
+      "Slide ghi bỏ qua vị trí có pᵢ hoặc qᵢ bằng 0. Với KL chuẩn, chỉ hạng có pᵢ = 0 được đặt bằng 0. Nếu pᵢ > 0 và qᵢ = 0, mô hình coi một sự kiện thực sự xảy ra là bất khả thi, nên độ phạt là vô hạn.",
+      "Thử P = (1/2, 1/2), Q = (1, 0). Nếu bỏ hạng thứ hai, phần còn lại là −0,5 bit. Đây là dấu hiệu phép tính tắt đã làm mất tính không âm. Nếu đề yêu cầu đúng quy tắc bỏ hạng, ghi rõ kết quả theo quy ước đó. Khi hỏi KL chuẩn, kết quả là +∞."
+    ],
+    [
+      "Khi thứ tự mới là thông tin quyết định",
+      "Hai chuỗi “ab” và “ba” có cùng tần suất, nên KL trên phân phối ký tự bằng 0. Trong bảng Levenshtein, hàng đầu và cột đầu là chi phí chèn hoặc xóa toàn bộ tiền tố. Ô cuối nhận giá trị nhỏ nhất trong ba đường đi. Từ “ab” sang “ba” cần hai phép thay hoặc một xóa và một chèn.",
+      "Một phép sửa không đủ vì chèn hay xóa làm đổi chiều dài, còn thay một ký tự vẫn để sai vị trí kia. Hoán đổi hai ký tự kề nhau chỉ được tính là một bước nếu đề bổ sung phép đó."
+    ],
+    [
+      "?",
+      "Đổi log₂ thành log tự nhiên có làm KL đối xứng không?",
+      "Không. Mỗi kết quả hữu hạn được nhân với cùng hệ số ln 2. Thứ tự hai kết quả không đổi. Việc đổi cơ số chỉ đổi đơn vị đo."
+    ],
+    [
+      "Nguồn",
+      "06-distance-and-similarity.pdf · tr. 13–16, 28–29. Đối chiếu trường hợp xác suất bằng 0 với định nghĩa rel_entr của SciPy."
+    ]
+  ],
+  "10.5": [
+    [
+      "Hai cách bác bỏ tính metric",
+      "Muốn kết luận một độ đo là metric, phải chứng minh mọi tiên đề trên toàn miền đã nêu. Muốn bác bỏ, chỉ cần một phản ví dụ vi phạm một tiên đề. Với d = 1 − cos θ, thử hai vectơ (1,0) và (2,0). Chúng khác điểm nhưng cùng hướng, cho d = 0. Đây là lỗi về điều kiện đồng nhất.",
+      "Nếu miền chỉ gồm các vectơ đơn vị, ví dụ đó không còn dùng được. Hai vectơ đơn vị cùng hướng buộc phải trùng nhau. Nhưng còn phải kiểm tra bất đẳng thức tam giác."
+    ],
+    [
+      "Dựng đường vòng ngắn hơn đường trực tiếp",
+      "Lấy A = (1,0), C = (0,1) và B = (1/√2, 1/√2). Cả ba đều có độ dài 1. Hai trục vuông góc nên d(A,C) = 1. Hai góc nhỏ đều bằng 45°, cho tổng khoảng cách qua B là 2 − √2 ≈ 0,586. Vì 1 > 0,586, bất đẳng thức tam giác bị vi phạm ngay trên đường tròn đơn vị.",
+      "Trên miền này, khai triển bình phương cho ‖u − v‖² = 2 − 2u·v = 2d(u,v). Vậy 1 − cosine tỉ lệ với bình phương độ dài dây cung. Bình phương có thể giữ thứ tự láng giềng nhưng làm thay đổi quan hệ giữa một đoạn dài và tổng hai đoạn ngắn."
+    ],
+    [
+      "?",
+      "Nếu dùng √(2d) trên các vectơ đơn vị, phản ví dụ trên còn vi phạm không?",
+      "Không. Lúc này ta thu được khoảng cách Euclid giữa hai đầu mút. Cạnh trực tiếp dài √2, hai cạnh kia cộng lại khoảng 1,531. Nếu áp dụng sau khi chuẩn hóa vectơ gốc, các vectơ khác độ dài cùng hướng vẫn bị gộp."
+    ],
+    [
+      "Nguồn",
+      "06-distance-and-similarity.pdf · tr. 5, 8, 11. Phản ví dụ ba vectơ đơn vị và phép khai triển là phần chứng minh bổ sung."
+    ]
+  ],
+  "11.1": [
+    [
+      "Chọn nhóm so sánh trước khi nhìn con số",
+      "Bảng cho 40 lượt lúc 02 giờ và 40 lượt lúc 10 giờ. Cùng giá trị nhưng lần đầu vượt khoảng thường gặp 1–5, lần sau nằm trong khoảng 30–60. Giờ là thuộc tính bối cảnh, số lượt là thuộc tính hành vi. Nếu xóa cột giờ, ta mất căn cứ để phân biệt hai trường hợp.",
+      "Điểm 85 lúc 14 giờ lớn nhất trong ba quan sát nhưng vẫn nằm trong khoảng 45–90. Cực đại của một mẫu nhỏ chưa đủ chứng minh ngoại lai toàn cục. Cần biết phân bố tham chiếu và quy tắc gắn cờ. Cũng không thể gọi 40 lúc 02 giờ là lỗi hệ thống chỉ vì nó hiếm."
+    ],
+    [
+      "Khi cả chuỗi mới bất thường",
+      "Giả sử cảm biến bình thường dao động 18–25°C. Từng lần đo 21°C đều hợp lý. Nếu máy trả về đúng 21,000°C trong 1.000 lần liên tiếp trong khi các máy cùng phòng vẫn dao động, chuỗi đứng yên đáng kiểm tra. Tín hiệu nằm ở quan hệ giữa các lần đo, không ở giá trị cực đoan của từng lần.",
+      "Trước khi xóa, kiểm tra cảm biến có làm tròn hay giữ lại giá trị cuối khi mất kết nối không. Nếu hệ thống vừa đổi cách ghi, có thể cần sửa pipeline thu thập. Nếu là hiện tượng thật, loại bỏ ngay sẽ xóa chính sự kiện cần phát hiện."
+    ],
+    [
+      "?",
+      "Đêm mở bán có 40 lượt, còn các đêm mở bán trước thường có 35–50 lượt. Có mâu thuẫn với cờ bất thường ban đầu không?",
+      "Không. So với mọi đêm thông thường, 40 là cao. So với các đêm mở bán tương đương, 40 nằm trong khoảng hay gặp. Phải ghi nhóm tham chiếu đi kèm kết luận."
+    ],
+    [
+      "Nguồn",
+      "Book1-DataMining-ConceptsAndTechniques(3rdEd).pdf · tr. PDF 581–585, chương 12, mục 12.1. Ví dụ lượt truy cập và cảm biến dùng dữ liệu tự luyện."
+    ]
+  ],
+  "11.2": [
+    [
+      "Tính từ lân cận tới LOF, không bỏ qua bước lấy max",
+      "Xét bốn điểm trên trục số 0, 1, 2, 6 với k = 2. Loại chính điểm đang xét. Các khoảng cách tới láng giềng thứ hai lần lượt là 2, 1, 2, 5. Điểm 6 có hai láng giềng là 2 và 1. Khoảng cách tiếp cận tới 2 là max(4, 2) = 4, tới 1 là max(5, 1) = 5. Mật độ LRD(6) = 2/(4 + 5) = 2/9.",
+      "Ở điểm 2, hai láng giềng 1 và 0 cho khoảng cách tiếp cận 1 và 2 nên LRD(2) = 2/3. Ở điểm 1, khoảng cách thực tới 0 và 2 đều bằng 1 nhưng khoảng cách thứ hai của mỗi láng giềng bằng 2. Cả hai khoảng cách tiếp cận đều được nâng lên 2, nên LRD(1) = 1/2.",
+      "Chia mật độ trung bình của hai láng giềng cho mật độ của 6. LOF(6) = [(2/3 + 1/2)/2] ÷ (2/9) = 21/8 = 2,625. Điểm này nằm ở nơi thưa hơn vùng lân cận. Không diễn giải 2,625 như xác suất hay số lần chắc chắn gây lỗi."
+    ],
+    [
+      "Vì sao công thức dùng bán kính của điểm đích?",
+      "Với hai điểm rất sát nhau, khoảng cách thô có thể nhỏ hơn nhiều so với thang khoảng cách thông thường quanh điểm đích. Phép max đặt một mức sàn theo lân cận của đích. Vì thế đi từ 1 tới 2 cho max(1,2) = 2, còn từ 2 tới 1 cho max(1,1) = 1. Khoảng cách gốc đối xứng vẫn có thể dẫn tới hai độ xa tiếp cận khác nhau.",
+      "Trong bảng phía dưới, Q xa láng giềng thứ k hơn P nhưng mật độ Q bằng mật độ trung bình quanh nó. P có LOF bằng 3, Q bằng 1. Một ngưỡng khoảng cách chung và một ngưỡng LOF có thể chọn hai điểm khác nhau."
+    ],
+    [
+      "?",
+      "Nếu có ba láng giềng cùng nằm trong bán kính tới láng giềng thứ hai, chia trung bình cho 2 hay 3?",
+      "Theo quy ước giữ mọi điểm hòa ở biên, chia cho kích thước thực của lân cận là 3. Nếu đề quy định chỉ chọn đúng k điểm, cần dùng quy tắc phá hòa của đề và tính lại với hai điểm được giữ."
+    ],
+    [
+      "Nguồn",
+      "Book1-DataMining-ConceptsAndTechniques(3rdEd).pdf · tr. PDF 602–604, đặc biệt công thức 12.13 về mật độ. Bốn tọa độ là ví dụ tính tay bổ sung."
+    ]
+  ],
+  "11.3": [
+    [
+      "Đọc tên cột trước khi xếp hạng",
+      "Giáo trình tính LOF bằng tỷ số mật độ. Ở đây ta xét thêm cột negative_outlier_factor_ của scikit-learn trên mẫu huấn luyện. Cột đó lưu s = −LOF. Điểm có LOF lớn nhất sẽ nằm đầu danh sách nếu s được sắp tăng dần. Với ba số −1,0, −1,5 và −2,2, điểm cần xem đầu tiên là −2,2.",
+      "Đừng lấy trị tuyệt đối cho mọi cột mang tên score. Phép đổi dấu ở đây xuất phát từ định nghĩa của đúng cột này. Một số đầu ra đã được trừ ngưỡng, nên số 0 trên thang mới có thể biểu thị biên quyết định."
+    ],
+    [
+      "Ba thao tác dễ nhầm khi đổi ngưỡng",
+      "Viết quy tắc bằng LOF trước. Thay LOF bằng −s. Nhân hai vế với −1 và đảo chiều bất đẳng thức. Với LOF > 1,5 ta có −s > 1,5, tức s < −1,5. Thử điểm đúng biên −1,5 và hai điểm sát biên −1,49, −1,51. Chỉ −1,51 bị gắn cờ.",
+      "Nếu bảng hiển thị một chữ số thập phân, cả hai điểm sát biên đều có thể hiện thành −1,5. Khi còn số gốc, so sánh trước khi làm tròn. Khi chỉ có bảng đã làm tròn, đừng khẳng định hai điểm chắc chắn cùng nhãn nếu quy tắc dùng giá trị gốc."
+    ],
+    [
+      "?",
+      "Đổi ngưỡng LOF từ > 1,5 thành > 2,0 có làm tăng số điểm bị đánh dấu vì −2,0 nhỏ hơn −1,5 không?",
+      "Không. Điều kiện s < −2,0 chặt hơn s < −1,5. Mọi điểm qua ngưỡng mới đã qua ngưỡng cũ, nhưng điểm s = −1,8 bị loại khỏi danh sách mới."
+    ],
+    [
+      "Nguồn",
+      "Book1-DataMining-ConceptsAndTechniques(3rdEd).pdf · tr. PDF 602–604 cho LOF gốc. Dấu âm là quy ước phần mềm theo tài liệu LocalOutlierFactor của scikit-learn. Ngưỡng 1,5 là giả định của bài."
+    ]
+  ]
+}

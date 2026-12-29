@@ -1,0 +1,448 @@
+{
+  "7.1": [
+    [
+      "Khi hai ảnh khác nhãn bị biến thành cùng một điểm",
+      "Trong bảng dưới, ảnh cây bên cửa kính và cây cạnh hàng rào đều được mã hóa thành (30%, 12). Hãy che cột nhãn. Một bộ phân lớp chỉ nhận hai con số này buộc phải trả cùng dự đoán cho cả hai ảnh nếu quy tắc quyết định cố định. Dù thêm nhiều tầng sau bước mã hóa, thông tin phân biệt hai ảnh đã mất.",
+      "Giả sử chỉ chấm trên ba ảnh của bảng, mỗi ảnh có trọng số như nhau. Mô hình đoán đúng ảnh hành lang và một trong hai ảnh cây sẽ đạt 2/3. Đó cũng là mức tối đa với biểu diễn hiện tại. Thêm một đặc trưng phân biệt hai ảnh cây gỡ được giới hạn này trên ba mẫu, nhưng chưa chứng minh hiệu quả trên ảnh mới."
+    ],
+    [
+      "Nhãn của ảnh hướng dẫn việc học đặc trưng ra sao?",
+      "Lần truyền xuôi tạo dự đoán từ các phản ứng cục bộ. Hàm mất mát so dự đoán với nhãn trong nhà hoặc ngoài trời. Khi truyền ngược, đạo hàm cho biết thay đổi từng trọng số ảnh hưởng đến mất mát thế nào. Qua nhiều ảnh, các bộ lọc hữu ích cho nhiệm vụ có thể hình thành dù người gán nhãn chưa đánh dấu từng cạnh.",
+      "Nếu mọi ảnh ngoài trời đều in ngày chụp ở góc, mạng có thể dựa vào chữ số. Hãy thử che góc ảnh và kiểm tra trên một nguồn ảnh khác. Độ chính xác cao trên tập cũ chưa cho biết mạng đã dùng tín hiệu nào."
+    ],
+    [
+      "?",
+      "Nếu đổi bộ phân lớp tuyến tính thành cây quyết định, có tách được hai ảnh cây từ đúng hai cột cũ không?",
+      "Không. Mọi phép so sánh trên hai cột ấy đều đưa cả hai ảnh xuống cùng nhánh. Cần thông tin đầu vào phân biệt được chúng."
+    ],
+    [
+      "Nguồn",
+      "7. Deep learning.pdf · tr. 19–25, 50–51, 57. Giới hạn 2/3 và phép che góc là suy luận từ ví dụ tự luyện."
+    ]
+  ],
+  "7.2": [
+    [
+      "Tách ba bước tính điểm, kích hoạt và gán nhãn",
+      "Với z = 2x₁ + x₂ − 2, đầu vào thứ nhất tăng một đơn vị làm z tăng 2, trong khi đầu vào thứ hai tăng một đơn vị chỉ làm z tăng 1. Bởi vậy đi theo hướng (1, −2) giữ nguyên z. Mọi điểm trên đường qua B theo hướng đó có cùng đầu ra sigmoid bằng 0,5.",
+      "Ở B = (1, 0), quy tắc ≥ 0,5 nhận B vào lớp dương, còn quy tắc > 0,5 đưa B sang lớp âm. Hai quy tắc có cùng đường biên hình học. Muốn trả lời câu hỏi về một điểm trên biên phải đọc cả dấu bằng."
+    ],
+    [
+      "Đọc phần phẳng trên hình ReLU",
+      "Với A, B, C trong bảng, các điểm trước kích hoạt lần lượt là −1, 0, 1. ReLU trả 0, 0, 1. Nhìn thấy đầu ra bằng 0 chỉ suy ra z ≤ 0. Nếu dùng ReLU(z) ≥ 0 làm điều kiện dương thì cả ba điểm đều dương, kể cả A.",
+      "Trên khoảng z < 0, một thay đổi rất nhỏ giữ z âm sẽ không làm đầu ra thay đổi. Trên khoảng dương, độ dốc bằng 1. Tại đúng 0, độ dốc trái và phải khác nhau, nên nếu đề yêu cầu tính gradient ở đó, hãy tìm quy ước được cho."
+    ],
+    [
+      "?",
+      "Nâng ngưỡng sigmoid lên 0,8 thì C có còn thuộc lớp dương? Đường phân cách đổi hướng không?",
+      "C cho khoảng 0,731 nên bị loại. Giải sigmoid(z) = 0,8 được z = ln 4. Đường mới là 2x₁ + x₂ = 2 + ln 4, song song với đường cũ."
+    ],
+    [
+      "Nguồn",
+      "7. Deep learning.pdf · tr. 31–32, 44–48. Ví dụ đổi ngưỡng và phép suy ngược từ ReLU là phần vận dụng."
+    ]
+  ],
+  "7.3": [
+    [
+      "Theo dấu một trọng số từ lúc dự đoán đến lúc cập nhật",
+      "Xét mô hình một tham số dự đoán ŷ = wx. Cho x = 2, y = 6, w = 1 và hàm mất mát L = (ŷ − y)²/2. Truyền xuôi cho ŷ = 2 và L = 8. Đây là mức sai hiện tại. Nó chưa chỉ ra nên tăng hay giảm w.",
+      "Truyền ngược cho dL/dw = (ŷ − y)x = −8. Với bước học 0,1, cập nhật gradient descent cho w mới bằng 1 − 0,1 × (−8) = 1,8. Tính lại trên cùng mẫu được ŷ = 3,6 và L = 2,88. Trừ một gradient âm làm trọng số tăng. Nếu lấy thẳng số mất mát 8 để trừ, ta đi sai hướng."
+    ],
+    [
+      "Một lượt qua dữ liệu có bao nhiêu lần đổi trọng số?",
+      "Theo quy ước cập nhật sau mỗi lô và giữ lô cuối, 103 mẫu chia thành năm lô 20 và một lô 3. Ba epoch có 18 lần cập nhật. Mỗi mẫu được dùng ba lần, tổng cộng 309 lượt mẫu. Đừng đồng nhất lượt mẫu với số lần cập nhật.",
+      "Nếu bỏ lô cuối, mỗi epoch chỉ dùng 100 mẫu. Nếu giữ lô cuối nhưng muốn báo mất mát trung bình trên 103 mẫu, phải nhân trung bình từng lô với số mẫu của lô rồi mới cộng và chia cho 103."
+    ],
+    [
+      "?",
+      "Năm lô đầu có mất mát trung bình bằng 1, lô cuối bằng 4. Trung bình trên toàn bộ mẫu là bao nhiêu?",
+      "Tổng là 100 × 1 + 3 × 4 = 112. Chia 103 được khoảng 1,087. Đáp án 1,5 đã cho lô ba mẫu trọng số ngang lô hai mươi mẫu."
+    ],
+    [
+      "Nguồn",
+      "7. Deep learning.pdf · tr. 34–43, 50–51. Hàm mất mát và phép cập nhật một tham số là ví dụ tự luyện."
+    ]
+  ],
+  "7.4": [
+    [
+      "Đọc từng cửa sổ trước khi nhìn bản đồ đặc trưng",
+      "Trong hình, bộ lọc có hàng đầu (1, 0) và hàng sau (0, −1). Giữ nguyên hướng như đề quy định. Với mỗi cửa sổ 2 × 2, ghi riêng giá trị góc trên trái và góc dưới phải. Hai ô còn lại nhân với 0 nên không góp vào tổng tại vị trí ấy.",
+      "Trượt từ trái sang phải rồi xuống hàng. Cửa sổ đầu cho 1 − 1 = 0. Cửa sổ thứ hai cho 2 − 4 = −2. Hai cửa sổ dưới cho 3 − 2 = 1 và 1 − 5 = −4. Chỉ khi áp dụng ReLU ta mới nhận hai hàng (0, 0) và (1, 0). Nếu lật bộ lọc 180° trước khi nhân, dấu các chênh lệch sẽ đảo."
+    ],
+    [
+      "Vì sao phép đo này bỏ qua độ sáng nền?",
+      "Cộng cùng một số c vào mọi điểm ảnh làm mỗi hiệu thành (a + c) − (b + c) = a − b. Tính chất này đến từ tổng trọng số bằng 0. Với bộ lọc gồm bốn số 1, kết quả tăng 4c. Vì vậy không thể suy rộng cho mọi bộ lọc.",
+      "Bộ lọc được dùng lại ở cả bốn vị trí. Nếu bốn hệ số đều được phép học, hai giá trị đang bằng 0 vẫn là tham số. Chỉ khi đề cố định chúng bằng 0 mới loại chúng khỏi số tham số học được."
+    ],
+    [
+      "?",
+      "Tăng ô chính giữa ảnh từ 1 lên 2 thì cả bốn kết quả trước ReLU cùng đổi không?",
+      "Ô giữa thuộc cả bốn vùng nhưng chỉ nhận hệ số khác 0 ở hai vùng. Ô ra trên trái giảm từ 0 xuống −1, ô dưới phải tăng từ −4 lên −3. Hai ô khác giữ nguyên."
+    ],
+    [
+      "Nguồn",
+      "7. Deep learning.pdf · tr. 53–57. Ma trận và quy ước không lật bộ lọc theo hình tự luyện của mục này."
+    ]
+  ],
+  "7.5": [
+    [
+      "Vì sao không khôi phục được vùng gốc từ một ô đầu ra?",
+      "Vùng trên trái trong hình có bốn số 3, 5, 1, 3. Max pooling trả 5 và average pooling trả 12/4 = 3. Nếu đổi chỗ 5 với 1, hai kết quả đều giữ nguyên dù vị trí phản ứng mạnh nhất đã đổi. Chỉ lưu giá trị cực đại sẽ không cho biết nó nằm ở góc nào.",
+      "Thậm chí vùng 5, 5, 1, 1 cũng cho cùng cặp kết quả 5 và 3. Lần này có hai vị trí đạt cực đại. Biết cả cực đại lẫn trung bình vẫn chưa đủ để đếm số vị trí sáng nhất. Hãy phân biệt giá trị lớn nhất với chỉ số nơi đạt giá trị ấy."
+    ],
+    [
+      "Kiểm tra phạm vi của nhận định về dịch chuyển",
+      "Với cửa sổ 2 × 2, bước 2 và không đệm, hai vùng trên cho cực đại 5 và 4. Hoán đổi số 5 ở hàng đầu cột 2 với số 3 ngay bên phải. Vùng trái nay có cực đại 3, vùng phải có cực đại 5. Dịch qua ranh giới làm thay đổi kết quả ngay cả khi tập giá trị toàn ảnh giữ nguyên.",
+      "Kích thước giảm từ 4 × 4 xuống 2 × 2 do cách chọn vị trí cửa sổ. Nếu đổi bước thành 1, các vùng chồng lấn và cho 3 × 3 kết quả trên mỗi kênh. Phép lấy max tự nó không quy định phải giảm một nửa mỗi chiều."
+    ],
+    [
+      "?",
+      "Nếu thay số 1 ở góc dưới trái vùng đầu bằng 7, max và average thay đổi bao nhiêu?",
+      "Max từ 5 lên 7, tăng 2. Tổng tăng 6 nên trung bình từ 3 lên 4,5. Tăng một điểm 6 đơn vị không có nghĩa cực đại cũng tăng 6."
+    ],
+    [
+      "Nguồn",
+      "7. Deep learning.pdf · tr. 58–59. Phép hoán đổi và vùng phản ví dụ được dựng từ ma trận bài học."
+    ]
+  ],
+  "7.6": [
+    [
+      "Đi theo hai đường của LSTM",
+      "Trên sơ đồ trải theo thời gian, hãy đánh dấu riêng đường truyền bộ nhớ c và đường đầu ra h. Ở một tọa độ, cổng quên f nhân với bộ nhớ cũ, cổng vào i nhân với ứng viên u. Cộng hai phần rồi mới tính h bằng cách nhân tanh(c) với cổng ra o. Các cổng được tính riêng nên f + i không bắt buộc bằng 1.",
+      "Thay số ở bước đầu. Từ c₀ = 2, ta có c₁ = 1 × 2 + 0 × (−0,8) = 2. Vì o₁ = 0 nên h₁ = 0. Ở bước sau, c₂ = 0,5 × 2 + 1 × 0,5 = 1,5 và h₂ = tanh(1,5) ≈ 0,905. Nếu lấy h₁ thay cho c₁, ta sẽ đánh mất phần nhớ được giữ lại."
+    ],
+    [
+      "Một cổng mở ở hiện tại có bảo đảm nhớ lâu?",
+      "Giả sử không ghi thêm, giữ f = 0,5 liên tiếp bốn bước. Phần còn lại từ c₀ chỉ bằng (0,5)⁴c₀ = c₀/16. Với f gần 1, đường này giữ thông tin lâu hơn. LSTM cho phép điều chỉnh mức lưu giữ theo dữ liệu, nhưng thông tin cũ vẫn có thể bị quên.",
+      "Các giá trị 0 và 1 trong bảng là cách lý tưởng hóa để tách vai trò của từng cổng. Khi xem một mô hình thật, một đầu ra nhỏ còn có thể do chính bộ nhớ gần 0."
+    ],
+    [
+      "?",
+      "Nếu f = 0 và i = 1, đóng cổng ra có ngăn ghi thông tin mới không?",
+      "Không. Giá trị mới c bằng u vì phần cũ bị xóa và phần mới được ghi trọn. Chỉ h ở bước đó bằng 0."
+    ],
+    [
+      "Nguồn",
+      "7. Deep learning.pdf · tr. 69–78. Tính từng tọa độ theo sơ đồ cổng ở tr. 74–77 với bảng của bài học."
+    ]
+  ],
+  "7.7": [
+    [
+      "Theo một truy vấn từ điểm số đến vectơ đầu ra",
+      "Hãy chọn một hàng cố định của ma trận chú ý. Truy vấn ở hàng đó được so với các khóa để có điểm tương thích. Trong ví dụ dùng softmax theo hàng, các trọng số đã chuẩn hóa cộng thành 1. Sau bước này hãy đọc các vectơ giá trị. Chính các vectơ đó được trộn để tạo đầu ra.",
+      "Vị trí thứ nhất góp 0,2 vào hoành độ và 0 vào tung độ. Vị trí thứ hai góp 0 và 0,5 × 2 = 1. Vị trí thứ ba góp 0,3 vào mỗi tọa độ. Cộng theo từng tọa độ thu được hoành độ 0,5 và tung độ 1,3. Vị trí thứ hai có trọng số cao nhất nhưng không đóng góp gì vào hoành độ."
+    ],
+    [
+      "Che một vị trí làm đổi cả các vị trí còn lại",
+      "Khi che vị trí thứ ba trước softmax, chỉ hai vị trí đầu tham gia mẫu số. Tỷ lệ cũ 0,2 so với 0,5 được giữ, nhưng tổng phải trở lại 1. Hai trọng số thành 2/7 và 5/7. Đầu ra mới có tọa độ 2/7 và 10/7.",
+      "Nếu chỉ thay vectơ giá trị thứ ba bằng vectơ 0 sau khi chuẩn hóa, hai hệ số cũ vẫn là 0,2 và 0,5. Kết quả có tọa độ 0,2 và 1. Hai thao tác cùng loại bỏ đóng góp trực tiếp của vị trí ba nhưng khác ở mẫu số."
+    ],
+    [
+      "?",
+      "Nếu cả ba vectơ giá trị giống nhau, đổi trọng số có làm đổi tổng có trọng số không?",
+      "Không, miễn còn ít nhất một vị trí hợp lệ và tổng trọng số bằng 1. Đặt vectơ chung ra ngoài tổng sẽ thu được chính vectơ ấy."
+    ],
+    [
+      "Nguồn",
+      "7. Deep learning.pdf · tr. 79–81 về attention. Ví dụ softmax, phép che và các vectơ là phần vận dụng của bài học."
+    ]
+  ],
+  "7.8": [
+    [
+      "Đếm số lần đặt được bộ lọc",
+      "Với ảnh dài 6, cửa sổ rộng 3 và bước 2, đánh số các ô từ 0 đến 5. Cửa sổ đầu lấy 0, 1, 2. Cửa sổ kế lấy 2, 3, 4. Cửa sổ bắt đầu ở 4 sẽ cần 4, 5, 6 nên vượt biên. Ô 5 vẫn có trong ảnh dù chưa được cửa sổ nào đọc.",
+      "Công thức lấy phần nguyên dưới vì chỉ nhận cửa sổ nằm trọn trong miền đã đệm. Hiệu 6 − 3 = 3 là khoảng cách lớn nhất có thể dịch điểm đầu. Chia 2 rồi lấy phần nguyên dưới được một lần dịch. Cộng thêm vị trí ban đầu cho tổng hai cửa sổ. Quên số 1 chính là nhầm số lần dịch với số vị trí."
+    ],
+    [
+      "Tách số ô đầu ra khỏi số tham số",
+      "Đệm một ô mỗi phía đưa chiều dài thành 8. Trên dãy đã đệm, các vị trí 0, 2, 4 đều hợp lệ. Với ảnh vuông 6 × 6, cùng quy tắc theo hai trục cho 3 × 3 ô thay vì 2 × 2 ô. Các ô đệm cho phép xét thêm vị trí sát biên.",
+      "Ví dụ ảnh một kênh và một bộ lọc 3 × 3, bỏ qua hệ số tự do. Cả hai cấu hình vẫn có chín trọng số dùng chung. Số vị trí áp dụng bộ lọc tăng nên lượng tính toán tăng, dù số tham số giữ nguyên."
+    ],
+    [
+      "?",
+      "Ảnh 6 × 8, cửa sổ 3 × 3, bước 2, không đệm thì mỗi bản đồ có bao nhiêu ô?",
+      "Chiều cao có hai vị trí, chiều rộng có ba. Tích là 6 ô. Chỉ được bình phương số vị trí khi hai chiều thật sự cho cùng kết quả."
+    ],
+    [
+      "Nguồn",
+      "7. Deep learning.pdf · tr. 55–57 về cửa sổ tích chập. Công thức đếm là suy ra với bộ lọc liền kề và đệm đối xứng."
+    ]
+  ],
+  "8.1": [
+    [
+      "Một dấu cách có thể nằm trong một từ",
+      "Đọc câu “Học sinh học sinh học” từ trái sang phải. Năm tiếng được ngăn bằng khoảng trắng nhưng câu đang nói về người học, hoạt động học và môn sinh học. Với cách hiểu ấy, hãy đặt ba đoạn Học_sinh, học, sinh_học. Dấu gạch dưới chỉ cho thấy hai tiếng được gộp trong cùng từ.",
+      "Nếu gán nhãn ngay cho từng tiếng “sinh”, bạn đã thay đổi đơn vị của bài toán. Ở vị trí 2, tiếng này kết thúc từ chỉ người. Ở vị trí 4, nó mở đầu tên môn học. Nhãn danh từ thuộc về mỗi từ ghép hoàn chỉnh. Tiếng “học” giữa câu đứng riêng mới giữ vai trò động từ."
+    ],
+    [
+      "Lỗi cắt ranh giới lan sang đặc trưng thế nào?",
+      "Nếu tách theo năm tiếng, ta có bốn vị trí cặp liền nhau. Cặp “học sinh” xuất hiện hai lần sau khi chuyển chữ thường. Tuy nhiên chỉ lần đầu tạo thành danh từ chỉ người. Lần thứ hai đi qua ranh giới giữa động từ và tên môn. Một bộ đếm cặp tiếng sẽ đếm cả hai.",
+      "Tách câu, tách từ và gán nhãn từ loại tạo ra các đầu ra khác nhau. Khi đề hỏi số token, hãy xác định các bước đã áp dụng. Việc giữ dấu câu có thể làm tăng chiều dài chuỗi mà vẫn giữ nguyên số từ mang nội dung."
+    ],
+    [
+      "?",
+      "Nếu giữ dấu chấm cuối câu thành một token sau khi tách thành ba từ, có bao nhiêu cặp liền nhau?",
+      "Bốn token tạo ba vị trí cặp, trong đó cặp cuối gồm sinh_học và dấu chấm. Nếu bỏ dấu câu trước khi tạo cặp thì chỉ còn hai vị trí."
+    ],
+    [
+      "Nguồn",
+      "8. NLP.pdf · tr. 19–25. Ví dụ đếm cặp áp dụng cách tách đã công bố trong bài."
+    ]
+  ],
+  "8.2": [
+    [
+      "Từ tên riêng đến người thực hiện hành động",
+      "Xét câu “Ngày 5 tháng 6 tại Huế, Công ty Sao bổ nhiệm Lan làm giám đốc”. Bước nhận dạng cần xác định cả ranh giới lẫn loại của cụm tên. Nếu chỉ lấy “Sao”, mô hình có thể nhận đúng loại tổ chức nhưng vẫn sai ranh giới theo quy ước lấy trọn “Công ty Sao”.",
+      "Đọc tiếp động từ “bổ nhiệm”. Tổ chức là bên thực hiện, Lan là người nhận chức, giám đốc là chức vụ. Ngày và địa điểm gắn với lần bổ nhiệm ấy. Nếu một bản tin nhắc tới hai lần bổ nhiệm, cần gắn đúng thời gian cho từng lần. Gộp mọi tên và ngày thành một tập sẽ làm mất quan hệ giữa chúng."
+    ],
+    [
+      "Đảo thứ tự câu và đảo quan hệ là hai việc khác nhau",
+      "Viết lại “Lan được Công ty Sao bổ nhiệm làm giám đốc”. Lan được nhắc trước nhưng vẫn là người nhận chức. Quy tắc lấy tên đầu tiên làm bên thực hiện sẽ sai ngay với câu bị động. Tương tự, cạnh trên hình chỉ có nghĩa khi biết vị trí nào biểu thị thủ đô và vị trí nào biểu thị quốc gia.",
+      "Thử thay “bổ nhiệm” bằng “dự định bổ nhiệm”. Tên, hành động được nói tới và các vai gần như giữ nguyên. Điều thay đổi là mức độ xác nhận sự kiện. Nếu lập danh sách bổ nhiệm đã diễn ra, phải kiểm tra cả phủ định lẫn dự định."
+    ],
+    [
+      "?",
+      "Hai câu “Lan gặp Minh” và “Minh gặp Lan” có nhất thiết cho hai quan hệ khác nhau?",
+      "Nếu lược đồ định nghĩa “gặp nhau” là quan hệ đối xứng, hai cách nói cho cùng một cặp. Với “Lan quản lý Minh”, hoán vị hai đối số sẽ đổi nghĩa. Hướng phụ thuộc loại quan hệ."
+    ],
+    [
+      "Nguồn",
+      "8. NLP.pdf · tr. 26–28, 30–35. Câu bị động và dự định là biến thể tự luyện."
+    ]
+  ],
+  "8.3": [
+    [
+      "Chốt đơn vị đếm trước khi nhân TF với IDF",
+      "Trong bảng, chọn bộ cột cố định theo thứ tự lan, gọi, minh. D1 và D2 có cùng ba số đếm (1, 1, 1). Đổi chủ thể và người nhận cuộc gọi không làm đổi túi từ. Nếu chuyển sang trọng số TF–IDF với cùng bộ IDF, hai vectơ vẫn giống nhau. Thay trọng số không khôi phục được thứ tự đã bỏ.",
+      "D3 có hai lần “gọi” nên TF thô của từ ấy bằng 2. D3 chỉ làm DF tăng một đơn vị vì ta đang đếm văn bản chứa từ. Trên ba văn bản, tổng số lần “gọi” là 4 nhưng DF bằng 3. Thay 4 vào ln(3/df) sẽ tạo một IDF âm vô lý theo công thức này."
+    ],
+    [
+      "Kiểm tra trường hợp mọi tọa độ cùng bằng 0",
+      "Dùng TF thô và IDF = ln(N/df). Cả “lan” và “gọi” đều có IDF bằng 0, còn “minh” có IDF bằng ln(3/2) ≈ 0,405. D1 chỉ còn trọng số khác 0 ở “minh”. D3 thiếu chính từ ấy nên thành vectơ 0 dù câu gốc có nội dung.",
+      "Cosine giữa D1 và D3 lúc này có mẫu số 0. Cần quy ước xử lý hoặc đổi cách biểu diễn. Nếu đề cộng thêm 1 sau log, hãy tính lại từ đầu vì các từ xuất hiện khắp tập sẽ có trọng số khác 0."
+    ],
+    [
+      "?",
+      "Thêm D4 chỉ gồm “Lan” rồi tính lại IDF. Trọng số “gọi” trong D3 đổi thế nào?",
+      "TF vẫn là 2 và DF vẫn là 3. Tổng văn bản tăng lên 4 nên trọng số mới là 2 ln(4/3) ≈ 0,575. D3 không đổi chữ nào nhưng tập tham chiếu đã thay đổi."
+    ],
+    [
+      "Nguồn",
+      "8. NLP.pdf · tr. 36–42. Log tự nhiên, TF thô và tình huống vectơ 0 thuộc ví dụ tự luyện."
+    ]
+  ],
+  "8.4": [
+    [
+      "Từ trong từ điển và từ trong một câu",
+      "Khi tra một bảng nhúng tĩnh, cùng một mã từ trả về cùng một vectơ. Với từ “đường”, các ví dụ về giao thông và pha trà có thể cùng ảnh hưởng đến vectơ đã học. Chỉ tra riêng mã ấy sẽ chưa chọn được nghĩa thích hợp cho một câu cụ thể.",
+      "Ở mô hình theo ngữ cảnh, biểu diễn cuối của vị trí đang xét còn phụ thuộc các vị trí xung quanh. Thử so “đường đông xe” với “đường tan trong nước”. Nếu từ được chia thành các mảnh, cần xác định mảnh nào thuộc lần xuất hiện đang xét và dùng cùng cách gộp trước khi so sánh. Tách thành nhiều mảnh tự nó chưa tạo biểu diễn theo ngữ cảnh."
+    ],
+    [
+      "Đừng đánh đồng gần về góc và gần về độ dài",
+      "Trong bảng minh họa, A = (1, 0), B = (2, 0), C = (0, 1). Hai vectơ quả cam và quả quýt cùng hướng nên cosine bằng 1, dù cách nhau một đơn vị Euclid. Hai lần dùng chữ “cam” có tích vô hướng bằng 0 và khoảng cách √2. Các tọa độ giả định minh họa khả năng tách nghĩa.",
+      "Khi nhân B với 3, độ dài của B tăng từ 2 lên 6. Khoảng cách đến A tăng thành 5, còn cosine vẫn là 1. Nếu hỏi điểm gần A nhất, hãy ghi rõ tiêu chí trước khi xếp hạng."
+    ],
+    [
+      "?",
+      "Sau khi nhân B với 3, B hay C gần A hơn theo Euclid? Theo cosine?",
+      "Euclid chọn C vì √2 < 5. Cosine chọn B vì 1 > 0. Không có mâu thuẫn giữa hai thứ tự vì cosine đã loại ảnh hưởng của độ dài."
+    ],
+    [
+      "Nguồn",
+      "8. NLP.pdf · tr. 43–47 · 06-distance-and-similarity.pdf · tr. 5–11. Tọa độ trong bảng là số minh họa."
+    ]
+  ],
+  "8.5": [
+    [
+      "Hai loại khoảng cách trong cùng một câu",
+      "Đánh số chuỗi “Lan hôm_qua ở lớp đọc sách” từ 1 đến 6. Trong chuỗi, Lan và đọc cách nhau 5 − 1 = 4 bước. Giữa chúng có ba token. Đoạn nhỏ nhất chứa cả hai có năm token. Ba con số này trả lời ba câu hỏi khác nhau.",
+      "Trong hình, nối trực tiếp chủ thể Lan với hành động đọc bằng một cạnh vô hướng. Đường ngắn nhất trên đồ thị mới chỉ còn một cạnh. Vị trí của từng từ trong câu vẫn giữ nguyên. Khoảng cách giảm do thay đổi quan hệ mà mô hình được phép sử dụng."
+    ],
+    [
+      "Một lớp có thể tiếp nhận thông tin từ đâu?",
+      "Với CNN một chiều rộng 3, bước 1 và không giãn, lớp đầu chỉ đọc ba vị trí liên tiếp. Hai lớp chồng nhau có thể bao phủ năm vị trí vì mỗi lớp thêm hai vị trí. Với RNN xuôi, trạng thái tại vị trí 5 có thể mang thông tin từ vị trí 1 sau bốn bước chuyển.",
+      "Với GNN tổng hợp từ láng giềng trực tiếp, cạnh Lan–đọc cho phép một lần truyền. Đường ngắn chỉ cho biết thông tin có thể đến nơi. Trọng số học được, cách gộp và cả lỗi phân tích cú pháp đều có thể làm thông tin đó ít hữu ích."
+    ],
+    [
+      "?",
+      "Nếu chỉ giữ cạnh có hướng từ đọc đến Lan và mỗi nút nhận thông tin theo cạnh đi vào, đọc có nhận trực tiếp từ Lan không?",
+      "Không. Cạnh đưa thông tin từ đọc đến Lan. Muốn truyền chiều ngược lại cần thêm cạnh ngược hoặc đổi quy tắc nhận thông tin."
+    ],
+    [
+      "Nguồn",
+      "2. Hieu du lieu (2).pdf · tr. 45–46 · 8. NLP.pdf · tr. 27 · 7. Deep learning.pdf · tr. 55–57, 68–70. Mô hình GNN và quy tắc truyền là phần mở rộng."
+    ]
+  ],
+  "8.6": [
+    [
+      "Đọc cùng một cột trước khi so hai hệ thống",
+      "Trang 48 cho điểm F1 theo nhiều độ dài cụm. Ở ROUGE-1, COSINE đạt 71,72% và DICE đạt 71,25%, chênh 0,47 điểm phần trăm. Sang ROUGE-2, DICE đạt 50,00% và COSINE đạt 49,74%, thứ tự đổi với chênh lệch 0,26 điểm phần trăm.",
+      "Lý do có thể đổi hạng nằm ở điều kiện khớp. Một hệ thống dùng đúng nhiều từ nhưng thay thứ tự có thể giữ phần lớn unigram và mất nhiều bigram. Bảng cho biết hệ nào đạt điểm cao hơn trên tiêu chí đã chọn. Muốn biết lỗi cụ thể của hệ nào, cần đọc cả bản sinh và bản tham chiếu."
+    ],
+    [
+      "Tự dựng một trường hợp khớp từ mà sai nghĩa",
+      "Coi mỗi tiếng là một token. Bản chuẩn “Lan gọi Minh” và bản sinh “Minh gọi Lan” có ba unigram trùng trên ba vị trí ở mỗi bên. Precision, recall và F1 theo unigram đều bằng 1 dù hướng hành động đảo ngược.",
+      "Bản chuẩn có hai bigram “Lan gọi”, “gọi Minh”. Bản sinh có “Minh gọi”, “gọi Lan”. Không cặp nào trùng nên điểm F1 theo bigram bằng 0 theo quy ước không khớp. Ví dụ cho thấy cần kiểm tra cả sự kiện khi đánh giá tính trung thực."
+    ],
+    [
+      "?",
+      "Bản sinh chỉ còn “Lan gọi”. Dùng unigram với cùng bản chuẩn, precision, recall và F1 bằng bao nhiêu?",
+      "Hai từ sinh đều xuất hiện trong ba từ chuẩn. Precision = 2/2, recall = 2/3 và F1 = 2 × 2/(2 + 3) = 0,8. Bỏ mất người nhận vẫn có thể đạt precision tuyệt đối."
+    ],
+    [
+      "Nguồn",
+      "8. NLP.pdf · tr. 48, bảng ROUGE F1. Phép đếm thủ công dùng một bản chuẩn và giữ thứ tự trong từng cụm."
+    ]
+  ],
+  "8.7": [
+    [
+      "Một cặp từ có hướng chiếm một cột riêng",
+      "Đọc từng cửa sổ hai từ từ trái sang phải. “Lan gọi An” cho Lan→gọi và gọi→An. “An gọi Lan” cho An→gọi và gọi→Lan. Nếu mỗi câu tự đặt hai cột riêng rồi ghi (1, 1), hai dòng trông giống nhau vì nhãn cột đã bị bỏ. Hãy dựng chung bốn cột trước khi so.",
+      "Hai câu có cùng túi unigram nhưng không có bigram chung. Mô hình dùng cặp liền nhau vì thế có thể phân biệt chúng. Đổi từ đếm thô sang nhị phân chỉ xóa khác biệt về số lần lặp của từng cặp, vẫn giữ hướng nếu từ vựng có phân biệt hai chiều."
+    ],
+    [
+      "Khi nào ngay cả túi bigram cũng mất thứ tự?",
+      "Xét “a b a c a” và “a c a b a”. Cả hai cùng có các cặp ab, ba, ac, ca, mỗi cặp một lần. Hai chuỗi khác nhau nhưng vectơ đếm bigram trùng nhau. Đếm cặp giữ quan hệ kề cục bộ, chưa lưu thứ tự xuất hiện của các cặp trên toàn văn bản.",
+      "Với “a b a b”, bốn token cho ba vị trí cặp. Chỉ có hai cột khác 0 vì ab xuất hiện hai lần. Khi đề hỏi số đặc trưng phân biệt, cần gộp các lần lặp. Khi hỏi tổng số lần xuất hiện, phải giữ cả ba."
+    ],
+    [
+      "?",
+      "Hai câu “Lan gọi.” và “An nghe.” có bao nhiêu bigram nếu bỏ dấu câu nhưng giữ biên câu?",
+      "Mỗi câu có hai token nên góp một cặp, tổng cộng hai. Ghép hết thành một chuỗi sẽ sinh thêm “gọi An”, một cặp vượt biên do cách tiền xử lý tạo ra."
+    ],
+    [
+      "Nguồn",
+      "3. Tien xu ly du lieu (1).pdf · tr. 46 về n-gram · 8. NLP.pdf · tr. 36–40 về túi từ. Các chuỗi đối chứng là ví dụ tự luyện."
+    ]
+  ],
+  "9.1": [
+    [
+      "Lần ngược từ cuốn sách được chọn đến dữ liệu đã dùng",
+      "Giả sử ba hệ thống đều đề xuất một cuốn nhập môn Python. Hệ thứ nhất đọc chủ đề, cấp độ và từ khóa của sách rồi so với các cuốn Lan thích. Đây là gợi ý theo nội dung. Hệ thứ hai thấy những người từng thích cùng sách với Lan cũng đánh giá cao cuốn này. Tín hiệu quyết định đến từ hành vi cộng đồng.",
+      "Hệ thứ ba kiểm tra quy tắc do chuyên gia đặt ra cho người chưa biết lập trình, có hai giờ học mỗi tuần và ngân sách dưới 200.000 đồng. Đây là gợi ý dựa trên tri thức nếu quy tắc ánh xạ nhu cầu sang sản phẩm quyết định lựa chọn. Dữ liệu mô tả sách có thể xuất hiện trong cả ba hệ, nên cần tìm căn cứ thực sự tạo thứ hạng."
+    ],
+    [
+      "Xóa một nguồn thông tin để kiểm tra cách phân loại",
+      "Nếu cuốn sách vừa xuất bản và chưa có tương tác, hệ cộng tác thuần túy thiếu bằng chứng trực tiếp về nó. Hệ nội dung vẫn có thể so mô tả với hồ sơ Lan. Nếu chính Lan là người mới, hệ nội dung lại cần sở thích ban đầu. Hai trường hợp cùng được gọi là khởi đầu lạnh nhưng thiếu thông tin ở hai phía khác nhau.",
+      "Hệ lai có thể lấy điểm nội dung khi ít đánh giá rồi tăng vai trò cộng tác khi đã đủ tương tác. Khi cộng hai loại điểm, cần kiểm tra thang đo. Một điểm trên thang 100 có thể lấn át điểm trên thang 1 dù hệ số bằng nhau."
+    ],
+    [
+      "?",
+      "So sánh hai cuốn sách dựa trên nhóm người đã mua cả hai thì thuộc loại nào?",
+      "Đây là lọc cộng tác theo sản phẩm. Đối tượng được so là sách, nhưng bằng chứng về độ giống đến từ lịch sử mua của nhiều người."
+    ],
+    [
+      "Nguồn",
+      "9. Recommendation system.pdf · tr. 22–33, 37–40. Ba hệ thống sách và phép xóa nguồn tin là tình huống tự luyện."
+    ]
+  ],
+  "9.2": [
+    [
+      "Che ô cần dự báo trước khi chọn láng giềng",
+      "Cần dự đoán điểm A sẽ cho Z. Đọc theo hàng, chỉ X và Y có điểm chung khi so A với B hay C. Dùng cosine thô, tích vô hướng A với B bằng 5 × 4 + 1 × 1 = 21. Tích độ dài bằng √26 × √17. Tương đồng xấp xỉ 0,999. Với C, ta được (5 × 1 + 1 × 5)/26 ≈ 0,385.",
+      "Nếu chỉ chọn một láng giềng gần nhất có điểm Z và dùng trực tiếp điểm đó, ta lấy 5 của B. Trên đồ thị, hãy lần từ A qua món đã biết đến người cùng đánh giá, rồi kiểm tra người ấy có cạnh đến Z. Người rất giống A nhưng chưa đánh giá Z không cung cấp điểm trực tiếp cho phép tính này."
+    ],
+    [
+      "Đổi hướng so sánh, đổi luôn dữ liệu cần lấy",
+      "Theo cột, hãy so Z với X trên hai người B và C. Hai vectơ lần lượt là (5, 2) và (4, 1). Khi so Z với Y, thay vectơ thứ hai thành (1, 5). Sau khi chọn món gần Z, cần lấy điểm chính A đã cho món đó.",
+      "Nếu chỉ còn một tọa độ chung và cả hai điểm đều dương, cosine bằng 1 vì tích hai số bằng tích hai độ dài. Kết quả này có thể chỉ phản ánh phần giao quá nhỏ. Phải báo số tọa độ chung trước khi kết luận về sở thích."
+    ],
+    [
+      "?",
+      "Vì sao điền 0 vào ô A–Z trước khi so A với B lại làm đổi cosine?",
+      "Tích vô hướng vẫn là 21, nhưng độ dài của B giờ tính thêm 5² ở Z và bằng √42. Cosine giảm còn 21/√(26 × 42) ≈ 0,635. Ô thiếu đã bị diễn giải thành một điểm thật."
+    ],
+    [
+      "Nguồn",
+      "9. Recommendation system.pdf · tr. 37–41 · 06-distance-and-similarity.pdf · tr. 11. Phép tính dùng cosine thô trên phần giao của bảng tự luyện."
+    ]
+  ],
+  "9.3": [
+    [
+      "Từng ô dự đoán được tạo từ đâu?",
+      "Trong phân rã ma trận, mỗi người có một vectơ và mỗi sản phẩm có một vectơ cùng số chiều. Với mô hình cơ bản, nhân từng cặp tọa độ tương ứng rồi cộng để dự đoán một ô. Nếu có m người, n món và d chiều ẩn, hai bảng vectơ chứa (m + n)d hệ số, bỏ qua độ lệch.",
+      "Một điểm quan sát ở ô A–X góp vào việc học cả vectơ A lẫn vectơ X. Khi vectơ A thay đổi, điểm dự đoán cho các món khác của A cũng có thể đổi. Đây là cách các ô chia sẻ thông tin. Với bài học từ điểm tường minh, điền 0 cho mọi ô thiếu rồi coi tất cả là nhãn quan sát sẽ đổi mục tiêu học."
+    ],
+    [
+      "Vì sao món cùng hướng nhất có thể xếp sau?",
+      "Dùng A = (1, 0), tích vô hướng với X, Y, Z lần lượt là 1, 2, 0. Y thắng vì tọa độ đầu bằng 2. Nếu xét cosine, X được 1, Y chỉ được 2/√8 ≈ 0,707. Cosine đã chia cho độ dài, còn tích vô hướng giữ ảnh hưởng ấy.",
+      "Không nên tự đặt tên trục thứ nhất là “thích trinh thám”. Nếu đồng thời đổi chỗ hai tọa độ trong mọi vectơ người và món, các tích vô hướng vẫn giữ nguyên. Chỉ từ các điểm dự đoán ta chưa biết mỗi trục phải có tên gì."
+    ],
+    [
+      "?",
+      "Đổi riêng người A thành (0, 1) và giữ nguyên các món. Món nào đứng đầu theo tích vô hướng?",
+      "Các điểm mới là 0, 2, 3 nên Z đứng đầu. Đây là thay đổi sở thích một người, khác với đổi đồng thời hệ tọa độ cho cả hai phía."
+    ],
+    [
+      "Nguồn",
+      "9. Recommendation system.pdf · tr. 39–41. Số hệ số và phép hoán đổi trục là suy luận trên mô hình tích vô hướng cơ bản."
+    ]
+  ],
+  "9.4": [
+    [
+      "Một lượt xem chứng minh được điều gì?",
+      "Đánh giá 5 sao là phản hồi người dùng chủ động cung cấp. Lượt nhấp là dấu vết của hành vi có thể do quan tâm, tò mò hoặc vị trí hiển thị. Đặc biệt, thiếu lượt nhấp có thể vì người dùng chưa bao giờ thấy món đó. Không thể tự coi mọi ô thiếu là đánh giá thấp.",
+      "Ở cách học xếp hạng theo cặp trên trang 43, người học có thể hình dung mục tiêu là đặt món đã tương tác cao hơn một món chưa quan sát được lấy mẫu cho cùng người. Đây là giả định huấn luyện. Nó không xác nhận người dùng đã cân nhắc cả hai món và từ chối một món."
+    ],
+    [
+      "Giữ trật tự giữa các giỏ, thận trọng bên trong từng giỏ",
+      "Theo bảng, t₁ có Trà và Sữa, t₂ có Trà và Bánh. Trong hai giỏ huấn luyện, Trà xuất hiện hai lần và đi cùng Bánh một lần. Nếu mỗi giỏ là một giao dịch, confidence của Trà → Bánh là 1/2. Điều này chưa nói Bánh được bỏ vào sau Trà trong cùng giỏ.",
+      "Nếu đổi câu hỏi thành dự đoán giỏ kế tiếp sau t₁, chỉ giỏ t₂ là đích của lần dự đoán đó. Dữ liệu ở t₃ dùng chọn cấu hình, t₄ để chấm cuối. Khi tính độ phổ biến hay tạo đặc trưng tại một mốc, chỉ dùng thông tin sẵn có trước sự kiện cần đoán."
+    ],
+    [
+      "?",
+      "Tính độ phổ biến trên cả bốn giỏ trước khi tách, rồi chỉ huấn luyện trên hai giỏ đầu, có an toàn không?",
+      "Không. Dù không đưa trực tiếp giỏ cuối vào tập học, tần suất đã phản ánh món sẽ xuất hiện trong tương lai. Cần tính lại thống kê theo đúng mốc dự báo."
+    ],
+    [
+      "Nguồn",
+      "9. Recommendation system.pdf · tr. 37, 42–49, 52–53. Bốn giỏ và phép tính confidence là ví dụ tự luyện."
+    ]
+  ],
+  "9.5": [
+    [
+      "Mỗi chỉ số trả lời một câu hỏi riêng",
+      "Người dùng có bốn món liên quan, trong đó X và Y được tìm thấy ở cả hai danh sách. Precision@3 hỏi trong ba ô đã hiển thị có bao nhiêu ô đúng, nên bằng 2/3. Recall@3 hỏi trong bốn món cần tìm đã lấy được phần nào, nên bằng 2/4. Đảo vị trí X và Z trong ba ô giữ nguyên cả hai số.",
+      "Muốn đo khoảng chờ đến kết quả đúng đầu tiên, đọc từ trên xuống và dừng ở lần đúng đầu. S1 gặp X ngay hạng 1 nên RR = 1. S2 gặp X ở hạng 2 nên RR = 1/2. Việc có thêm Y ở hạng 3 không đổi RR của hai danh sách."
+    ],
+    [
+      "Đổi ngưỡng cắt có thể làm đổi kết luận",
+      "Nếu chỉ hiển thị hạng đầu, S1 có Precision@1 bằng 1 và Recall@1 bằng 1/4. S2 có cả hai bằng 0. Khi mở đến hạng 2, cả hai cùng tìm được đúng một món. Khi mở đến hạng 3, cùng tìm được hai món. Một kết luận về chất lượng cần kèm độ dài danh sách đã dùng.",
+      "MRR tính trung bình trên các truy vấn hoặc người dùng. S1 và S2 trong bảng là hai cách xếp cho cùng một người. Muốn so hai hệ thống, hãy tính riêng RR của từng hệ trên cùng tập người rồi lấy trung bình theo từng hệ."
+    ],
+    [
+      "?",
+      "Một hệ có ba người với lần đúng đầu ở hạng 1, hạng 2 và không có trong top 3. MRR@3 là bao nhiêu?",
+      "Quy ước không có kết quả đúng trong top 3 cho RR bằng 0. Trung bình là (1 + 1/2 + 0)/3 = 0,5. Bỏ người cuối sẽ nâng sai kết quả lên 0,75."
+    ],
+    [
+      "Nguồn",
+      "9. Recommendation system.pdf · tr. 55–58. Ví dụ trung bình ba người nêu rõ cách tính khi không tìm thấy món đúng."
+    ]
+  ],
+  "9.6": [
+    [
+      "Vì sao phải chia cho điểm lý tưởng?",
+      "DCG cho nhiều điểm hơn khi món liên quan cao nằm gần đầu. Với mức liên quan r dùng trực tiếp làm giá trị nhận được, hạng 1 có trọng số 1/log₂2 = 1, hạng 2 có trọng số 1/log₂3 ≈ 0,631. Cùng một món mức 3 đóng góp 3 ở đầu nhưng chỉ khoảng 1,893 ở hạng hai.",
+      "Với thứ tự 1 rồi 3, điểm là 1 + 3/log₂3 ≈ 2,893. Thứ tự tốt nhất trên hai món là 3 rồi 1, cho 3 + 1/log₂3 ≈ 3,631. Tỷ số khoảng 0,797 cho biết danh sách đạt gần 79,7% điểm lý tưởng theo quy ước này. Nó không phải tỷ lệ món đúng."
+    ],
+    [
+      "Một sai lầm khi dựng mẫu số",
+      "Giả sử toàn bộ ứng viên có mức 3, 2, 1, còn hệ thống trả hai món mức 2 và 1 theo thứ tự đó. Chỉ sắp lại hai món đã nhận sẽ cho mẫu số trùng tử và kết quả 1, dù hệ thống bỏ sót món tốt nhất. Phải chọn hai mức cao nhất trong toàn bộ ứng viên hợp lệ để lập IDCG@2.",
+      "Theo quy ước trên, nDCG@2 bằng (2 + 1/log₂3)/(3 + 2/log₂3) ≈ 0,617. Nếu đề dùng giá trị 2ʳ − 1, thay cho r ở cả tử và mẫu. Nếu mọi mức đều bằng 0, IDCG bằng 0 và cần đọc quy ước xử lý."
+    ],
+    [
+      "Tính lại hai cột trên hình ở trang 57",
+      "Theo thứ tự từ trên xuống, cột trái có mức liên quan 1, 2, 2, 0, 1. Theo công thức log₂ trên hình, DCG@5 = 1 + 2/log₂3 + 2/log₂4 + 0 + 1/log₂6 ≈ 3,6487. Cột lý tưởng xếp 2, 2, 1, 1, 0 nên IDCG@5 ≈ 4,1925. Chia hai tổng trước khi làm tròn cho nDCG@5 ≈ 0,8703.",
+      "Vì mỗi log₂(i + 1) đều ít nhất bằng 1, cả hai tổng này không thể vượt tổng mức liên quan là 6. Vậy vì sao hình in 12,1 và 13,9? Thử thay log₂ bằng log₁₀, ta được 12,1208 và 13,9273. Đổi cơ số nhân cả tử và mẫu với cùng một hằng số, nên tỷ số vẫn gần 0,87. Nếu đề hỏi riêng DCG, hãy dùng đúng cơ số ghi trong đề."
+    ],
+    [
+      "?",
+      "Hai món đều có mức 2 và là hai món tốt nhất. Đảo thứ tự làm giảm bao nhiêu điểm?",
+      "Không giảm. Mỗi vị trí vẫn nhận cùng một mức như trước. Hai cách xếp đều tối ưu và có nDCG@2 bằng 1."
+    ],
+    [
+      "Nguồn",
+      "9. Recommendation system.pdf · tr. 57 về nDCG. Các tính toán dùng quy ước gain tuyến tính của bài học và không làm tròn ở bước giữa."
+    ]
+  ]
+}

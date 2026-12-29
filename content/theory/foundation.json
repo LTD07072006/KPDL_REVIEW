@@ -1,0 +1,464 @@
+{
+  "2.1": [
+    [
+      "Thử thay mã trước khi chọn phép tính",
+      "Hãy xét xem một phát biểu có còn đúng sau mọi cách đổi mã hợp lệ hay không. Mã khoa 10 và 20 chỉ giúp nhận ra hai khoa khác nhau. Đổi chỗ hai mã vẫn biểu diễn đúng hai nhóm, nhưng kết luận “khoa thứ hai lớn hơn” lập tức đảo chiều. Vì vậy có thể đếm tần số từng khoa hoặc tìm nhóm đông nhất. Trung bình mã khoa lại phụ thuộc người đặt mã.",
+      "Với ba mức đau nhẹ, vừa, nặng, mã 1, 2, 3 và 1, 2, 10 đều giữ thứ tự. Mức vừa vẫn nằm giữa hai mức kia theo thứ hạng. Khoảng cách từ vừa tới nặng đã tăng từ 1 lên 8 theo mã. Nếu đưa thẳng các số này vào KNN, ta ngầm chọn một mức chênh lệch chưa được đo."
+    ],
+    [
+      "Đổi đơn vị khác với đổi gốc",
+      "Từ 10°C lên 20°C và từ 20°C lên 30°C đều tăng 10°C. Đổi sang Fahrenheit, cả hai cùng tăng 18°F. Hai chênh lệch bằng nhau vẫn bằng nhau vì khi lấy hiệu, phần cộng do đổi gốc triệt tiêu. Tỉ số của hai giá trị gốc lại thay đổi.",
+      "Khối lượng 2 kg gấp đôi 1 kg ngay cả khi đổi thành 2.000 g và 1.000 g. Mốc không biểu thị không có khối lượng và phép đổi đơn vị chỉ nhân với một hệ số dương. Tính rời rạc hay liên tục là câu hỏi riêng về tập giá trị."
+    ],
+    [
+      "?",
+      "Số con và mã sinh viên đều là số nguyên. Cột nào cho phép nói “gấp đôi”?",
+      "Số con có mốc 0 thực và mỗi đơn vị là một người con. Mã sinh viên chỉ dùng nhận diện, dù phần mềm có thể thực hiện phép chia hai mã."
+    ],
+    [
+      "Nguồn",
+      "2. Hieu du lieu (2).pdf · tr. 16–22. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "2.2": [
+    [
+      "Phân biệt quan hệ giữa cột và quan hệ giữa dòng",
+      "Mỗi hàng trong bảng là một lần đo tại một trạm và một thời điểm. Nhiệt độ và độ ẩm là hai thuộc tính của cùng lần đo. Nếu nhiệt độ cao thường đi kèm độ ẩm thấp, ta đang xem xét liên hệ giữa hai biến. Một vấn đề khác là liệu biết nhiệt độ ở trạm A lúc 8 giờ có giúp dự đoán nhiệt độ tại chính trạm đó lúc 9 giờ hay không.",
+      "Ở A, nhiệt độ tăng từ 24 lên 25. Ở B, nó tăng từ 26 lên 27. Hai trạm đều tăng 1 độ. Đọc theo thứ tự dòng rồi lấy 26 trừ 25 lại nối giờ thứ hai ở A với giờ thứ nhất ở B. Kết quả cũng bằng 1 nhưng không mô tả biến động theo giờ tại bất kỳ trạm nào."
+    ],
+    [
+      "Khi nào xáo trộn làm mất thông tin?",
+      "Nếu giữ nguyên mã trạm và giờ, ta có thể xáo trộn hàng rồi sắp lại theo từng trạm. Nếu xóa thời điểm và chỉ giữ thứ tự ghi, thao tác xáo trộn có thể làm mất khả năng khôi phục chuỗi. Tương tự, với mạng có hướng, đổi vai trò nơi gửi và nơi nhận làm thay đổi ý nghĩa cạnh.",
+      "Hai dòng khác mã trạm vẫn có thể chịu cùng một đợt mưa. Ngược lại, chỉ thấy hai dòng cạnh nhau trong tệp chưa đủ kết luận chúng phụ thuộc. Cần hỏi dữ liệu được thu ra sao và có yếu tố chung nào."
+    ],
+    [
+      "?",
+      "Để kiểm tra khả năng dự báo ở trạm chưa từng gặp, có nên chia ngẫu nhiên từng dòng?",
+      "Nên giữ toàn bộ dòng của trạm kiểm tra ở ngoài tập học. Chia từng dòng có thể cho mô hình thấy đặc điểm riêng của chính trạm cần đánh giá. Đây là vận dụng từ cấu trúc quan sát theo trạm."
+    ],
+    [
+      "Nguồn",
+      "2. Hieu du lieu (2).pdf · tr. 34–46. Chia tập theo trạm là ví dụ vận dụng."
+    ]
+  ],
+  "2.3": [
+    [
+      "Từ hộp đến râu, đọc theo đúng thang số",
+      "Hộp biểu diễn đoạn từ Q₁ đến Q₃, còn đường bên trong đánh dấu trung vị. Nhìn hai nhóm A và B trên cùng trục, trung vị đều là 5. Nửa giữa của A trải từ 2 tới 8, của B từ 4 tới 6. Tỉ số hai IQR là 6/2 = 3. Phép so này nói về độ trải của phần giữa, chưa cho biết nhóm nào đông hơn.",
+      "Theo quy ước Tukey của hình, hàng rào trên của A là 8 + 1,5 × 6 = 17. Quan sát 18 ở ngoài rào, còn 9 là giá trị lớn nhất trong rào. Do đó 9 là đầu râu, 17 là ngưỡng tính toán và 18 là cực đại quan sát. Một điểm đúng bằng 17 vẫn được giữ trong rào."
+    ],
+    [
+      "Những kết luận cần thêm dữ liệu gốc",
+      "Nếu thay 18 bằng 30 trong mẫu gồm n phần tử và giữ nguyên mọi điểm khác, trung bình tăng 12/n. Khi các phân vị không đổi, IQR vẫn bằng 6. Đây là lý do nên xem cả thước đo dựa trên thứ tự lẫn thước đo nhạy với độ lớn.",
+      "Một phía có râu dài có thể gợi ý phân phối lệch. Muốn biết có hai đỉnh hay một khoảng trống, hãy xem histogram hoặc các quan sát gốc. Trước khi loại điểm ngoài rào, cần phân biệt lỗi nhập liệu với một trường hợp hiếm thực sự xảy ra."
+    ],
+    [
+      "?",
+      "Cộng 2 vào mọi giá trị ở B có khiến một điểm đang trong rào trở thành ngoại lai không?",
+      "Không. Hai tứ phân vị và hai rào cùng tăng 2, còn IQR giữ nguyên. Khoảng cách từ từng quan sát đến rào tương ứng vì vậy không đổi."
+    ],
+    [
+      "Nguồn",
+      "2. Hieu du lieu (2).pdf · tr. 70–76. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "2.4": [
+    [
+      "Đọc tên trục tung trước khi so cột",
+      "Biểu đồ cột theo loại dành một vị trí cho mỗi nhãn. Với nhãn định danh, có thể đổi thứ tự để thấy nhóm đông nhất. Ở histogram, đáy cột nằm trên trục số và chỉ một khoảng giá trị. Đổi hai cột mà giữ nguyên trục sẽ gán tần số cho sai khoảng.",
+      "Trong hình độ rộng 2, bốn khoảng có 2, 6, 0 và 4 quan sát. Khoảng [2,4) gồm 2 nhưng loại 4. Khoảng [4,6) trống nên chắc chắn không có điểm bằng 4, còn điểm bằng 6 thuộc khoảng tiếp theo. Cần đọc dấu ngoặc cả khi cột có chiều cao bằng 0."
+    ],
+    [
+      "Vì sao cột cao gấp đôi vẫn có thể chứa cùng số mẫu?",
+      "Trong ví dụ tự luyện, hai khoảng rộng 2 và 4 cùng chứa 8 mẫu. Khi dùng mật độ đếm, chiều cao lần lượt là 8/2 = 4 và 8/4 = 2. Diện tích mỗi cột đều bằng 8. Nếu trục ghi mật độ xác suất, chia tiếp cả hai chiều cao cho tổng cỡ mẫu để tổng diện tích bằng 1.",
+      "Gộp các cột trên hình gốc thành hai khoảng rộng 4 cho 8 và 4 mẫu. Bốn mẫu bên phải có thể dồn hết vào nửa sau như ban đầu hoặc chia đều cho hai nửa. Hình đã gộp không đủ thông tin để phân biệt hai khả năng."
+    ],
+    [
+      "?",
+      "Khoảng chứa nhiều quan sát nhất có cho biết chính xác giá trị xuất hiện nhiều nhất không?",
+      "Không. Sáu quan sát trong một khoảng có thể đều khác nhau, trong khi bốn quan sát ở khoảng khác có thể trùng một số. Histogram chỉ giữ số đếm của từng khoảng."
+    ],
+    [
+      "Nguồn",
+      "Book1-DataMining-ConceptsAndTechniques(3rdEd).pdf · tr. 91–92. Phép tính mật độ với khoảng không đều là phần mở rộng."
+    ]
+  ],
+  "2.5": [
+    [
+      "Ghép theo xác suất tích lũy",
+      "Giả sử A và B là thời gian chờ của hai quầy có số lượt phục vụ khác nhau. Tại mức 50%, lấy trung vị của A làm hoành độ và trung vị của B làm tung độ. Lặp lại ở các mức khác để có đồ thị Q–Q. Mỗi điểm ghép hai vị trí tương ứng trong hai phân phối. Không cần cùng một khách ghé cả hai quầy.",
+      "Trong hình, cặp (1,3) ở mức 10% và (5,11) ở mức 90% cho độ dốc (11−3)/(5−1) = 2. Thế cặp đầu vào, ta được hệ số chặn 3−2×1 = 1. Kiểm tra thêm trung vị (3,7) thấy 7 = 2×3 + 1. Cả năm cặp đều khớp B = 2A + 1."
+    ],
+    [
+      "Đường thẳng nào mới biểu thị bằng nhau?",
+      "Đường đồng nhất có phương trình B = A. Các điểm trong hình đều ở phía trên, nên ở năm mức đã vẽ, B có phân vị lớn hơn A. Khoảng cách theo chiều dọc lần lượt tăng từ 2 tới 6. Nếu chỉ cộng một hằng số vào A, mọi khoảng cách ấy phải bằng nhau.",
+      "Độ dốc cần tính theo số trên trục. Một đường trông nghiêng 45° trên màn hình có thể ứng với hệ số khác 1 khi trục được co giãn khác nhau. Ngay cả năm điểm nằm sát đường đồng nhất cũng chưa kiểm chứng các mức phân vị chưa vẽ."
+    ],
+    [
+      "?",
+      "Nếu chỉ các điểm cuối bên phải cong lên so với đường khớp phần giữa, cần kiểm tra gì?",
+      "So sánh các phân vị cao của B với giá trị dự kiến từ đường khớp. Kiểm tra thêm cỡ mẫu và quan sát cực trị vì một vài lượt chờ rất lâu có thể chi phối phần đuôi."
+    ],
+    [
+      "Nguồn",
+      "Book1-DataMining-ConceptsAndTechniques(3rdEd).pdf · tr. 90–92. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "2.6": [
+    [
+      "Vì sao phải trừ trung bình?",
+      "Pearson xét hai biến cùng lệch khỏi mức điển hình của chúng theo hướng nào. Một điểm có cả X và Y thấp hơn trung bình vẫn đóng góp dương vì tích hai số âm là số dương. Vẽ hai đường qua trung bình chia đám mây thành bốn miền sẽ giúp xác định dấu của từng đóng góp.",
+      "Trên hình, X nhận −2, −1, 0, 1, 2 và Y = X². Hai trung bình là 0 và 2. Các tích độ lệch theo thứ tự là −4, 1, 0, −1, 4. Tổng bằng 0. Tổng bình phương độ lệch của X bằng 10, của Y bằng 14, nên r = 0/√140 = 0. Biết X vẫn cho phép suy ra Y chính xác."
+    ],
+    [
+      "Góc nào được dùng trong cách hiểu hình học?",
+      "Ghép năm độ lệch của X thành một vectơ, năm độ lệch của Y thành vectơ kia. Pearson là cosin góc giữa hai vectơ đã trừ trung bình này. Góc ở đây nằm trong không gian có năm tọa độ, khác với độ nghiêng của một đường vẽ trên đồ thị hai chiều.",
+      "Cộng hằng số vào X bị triệt tiêu khi trừ trung bình. Nhân X với số dương làm tử và mẫu cùng tăng theo hệ số đó. Nhân với số âm đảo chiều vectơ, khiến r đổi dấu. Nếu thay toàn bộ X bằng một hằng số, độ dài vectơ bằng 0 và r không xác định."
+    ],
+    [
+      "?",
+      "Với năm điểm trên, nếu thay X bằng X² thì Pearson giữa biến mới và Y bằng bao nhiêu?",
+      "Bằng 1. Hai vectơ sau khi trừ trung bình giống nhau và đều có độ dài dương. Điều này cho thấy cần xem hình dạng quan hệ trước khi kết luận từ một hệ số."
+    ],
+    [
+      "Nguồn",
+      "2. Hieu du lieu (2).pdf · tr. 85–92. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "2.7": [
+    [
+      "Khi nào thay giá trị bằng thứ hạng?",
+      "Spearman đo mức đồng biến hoặc nghịch biến theo thứ tự. Với X = (10, 20, 20, 80), hai số 20 cùng chiếm vị trí 2 và 3 nên đều nhận hạng 2,5. Ta tính Pearson giữa hai dãy hạng sau khi xử lý hòa. Công thức rút gọn dùng tổng bình phương chênh lệch hạng cho trường hợp không hòa có thể cho kết quả sai ở đây.",
+      "Nếu Y = (1, 4, 4, 9), hạng của Y cũng lần lượt là 1 rồi 2,5 rồi 2,5 rồi 4. Hai dãy hạng giống nhau nên Spearman bằng 1, dù bước tăng từ 10 tới 20 và từ 20 tới 80 không tỉ lệ với bước tăng tương ứng của Y."
+    ],
+    [
+      "Với hai biến định danh, hãy lập bảng đếm",
+      "Giả sử mỗi nhóm A và B có 20 người. A có 14 người chọn học trực tiếp, 6 người chọn trực tuyến. B có các số tương ứng 6 và 14. Nếu độc lập, số kỳ vọng ở mỗi ô là 20×20/40 = 10. Bốn ô đều lệch 4 về độ lớn, mỗi ô góp 16/10 = 1,6. Tổng χ² bằng 6,4 với (2−1)(2−1) = 1 bậc tự do.",
+      "Để kết luận phải đối chiếu với mức ý nghĩa và kiểm tra giả định về các quan sát độc lập cùng số đếm kỳ vọng. Dấu chênh lệch bị mất khi bình phương, nên muốn biết nhóm nào chọn trực tiếp nhiều hơn, hãy quay lại bảng gốc."
+    ],
+    [
+      "?",
+      "Đổi mã hai ngành từ 1 và 2 thành 10 và 99 có làm thay đổi χ² không?",
+      "Không. Chỉ tên hàng thay đổi, các số đếm và tổng biên giữ nguyên. Mã số tự gán cho ngành cũng không tạo ra một thứ tự có ý nghĩa để phân tích hạng."
+    ],
+    [
+      "Nguồn",
+      "2. Hieu du lieu (2).pdf · tr. 94–104. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "2.8": [
+    [
+      "Tách vị trí phân vị khỏi giá trị phân vị",
+      "Sau khi sắp tăng, hãy ghi chỉ số trên từng quan sát. Trong ví dụ này ta đánh số từ 0 và chọn vị trí h = (n−1)p. Với dãy 2, 6, 10, 14 và p = 0,25, h = 0,75. Số 0,75 cho biết ta đi được ba phần tư đoạn từ phần tử thứ nhất tới phần tử thứ hai.",
+      "Nội suy tuyến tính cho Q₁ = 2 + 0,75 × (6−2) = 5. Quy ước lower lấy phần tử có chỉ số nguyên phía dưới, tức 0, nên cho 2. Nếu đề dùng trung vị nửa dưới thì lấy trung vị của 2 và 6, kết quả là 4. Ba kết quả xuất phát từ ba quy ước trên cùng một mẫu nhỏ."
+    ],
+    [
+      "Kiểm tra sự nhất quán bằng Q₃ và IQR",
+      "Theo nội suy, vị trí Q₃ là 3 × 0,75 = 2,25 nên Q₃ = 10 + 0,25 × 4 = 11. IQR bằng 11−5 = 6. Với lower, Q₃ bằng 10 và IQR bằng 10−2 = 8. Nếu lấy Q₁ của cách đầu và Q₃ của cách sau, cả hai đều là giá trị có thể gặp nhưng hiệu 5 không thuộc hai kết quả vừa tính.",
+      "Khi p = 1, h đã bằng n−1, hãy trả về phần tử cuối. Khi hai giá trị kề nhau bằng nhau, nội suy và lower có thể trùng nhau dù h không nguyên."
+    ],
+    [
+      "?",
+      "Thêm 18 vào cuối dãy có làm Q₁ của cách nội suy giảm vì n tăng không?",
+      "Không. Với n = 5, h = 4 × 0,25 = 1 nên Q₁ bằng 6, tăng từ 5. Cách lower cũng trả về 6. Đây là ví dụ cho thấy phân vị có thể đổi khi thêm một điểm ở xa đầu đang xét."
+    ],
+    [
+      "Nguồn",
+      "2. Hieu du lieu (2).pdf · tr. 64–70. Cách đánh chỉ số từ 0, linear và lower là quy ước của ví dụ."
+    ]
+  ],
+  "3.1": [
+    [
+      "Một ô trống có thể mang nhiều ý nghĩa",
+      "Trong bảng đơn hàng, cân nặng để trống có thể do cân hỏng, do đơn là dịch vụ điện tử hoặc do người nhập chưa cân. Điền 0 cho cả ba trường hợp sẽ gộp các nguyên nhân khác nhau thành cùng một khối lượng. Trước khi chọn phương pháp, hãy xác định giá trị ấy có thể tồn tại, có thể quan sát và có sẵn vào lúc cần dự đoán hay không.",
+      "Giả sử ba khối lượng đã đo là 1, 2 và 12 kg. Điền theo trung bình cho kiện thứ tư được 5 kg, còn trung vị cho 2 kg. Nếu các kiện nặng thường vượt khả năng của cân và bị bỏ trống, cả hai cách đều có nguy cơ đánh giá thấp trọng lượng. Xóa mọi dòng thiếu cũng làm giảm tỉ lệ kiện nặng trong mẫu."
+    ],
+    [
+      "Vì sao một cách điền hợp lý khi mô tả lại gây lỗi khi dự báo?",
+      "Trang 17 giới thiệu cách tính đại diện theo lớp. Khi mô tả dữ liệu lịch sử, ta có thể biết một đơn đã bị trả. Nhưng khi dự báo ngay lúc nhận đơn, dùng trung vị riêng của nhóm bị trả đòi hỏi biết trước chính nhãn cần dự đoán.",
+      "Một lựa chọn có thể thực hiện là tính trung vị theo khu vực giao đã biết. Trong từng lượt kiểm định, tính các trung vị từ phần huấn luyện, lưu cả trung vị chung để dùng khi khu vực mới chưa có dữ liệu. Đánh giá cách điền trên các đơn chưa dùng để tính những đại diện đó."
+    ],
+    [
+      "?",
+      "Sau khi điền giá trị thiếu bằng trung bình, trung bình cột không đổi. Có thể kết luận phân phối được giữ nguyên không?",
+      "Không. Thêm nhiều điểm ngay tại trung bình làm tăng số quan sát ở giữa và giảm phương sai khi các giá trị ban đầu có độ phân tán. Hãy kiểm tra cả tỉ lệ thiếu và độ trải."
+    ],
+    [
+      "Nguồn",
+      "3. Tien xu ly du lieu (1).pdf · tr. 12–19. Phân tích rò rỉ và quy trình điền theo lượt kiểm định là phần vận dụng."
+    ]
+  ],
+  "3.2": [
+    [
+      "Tìm khóa đúng bắt đầu từ ý nghĩa một dòng",
+      "Hai hệ thống cùng dùng mã 102 có thể đang nói về hai người khác nhau nếu mỗi chi nhánh tự đánh số. Ngược lại, một người có thể có hai tài khoản. Hãy xác định hệ cấp mã, kiểm tra tính duy nhất của khóa trong phạm vi đó và đối chiếu thêm thông tin có khả năng phân biệt thực thể.",
+      "Kể cả khi nhận diện đúng khách hàng, hai nguồn có thể ghi dữ liệu ở mức chi tiết khác nhau. Bảng đơn có một dòng cho D1 trị giá 50. Bảng chi tiết có hai dòng của D1, Bút 20 và Vở 30. Sau khi nối, cả hai dòng cùng mang tổng đơn 50. Với D2 trị giá 20, cộng cột tổng sau nối cho 120 thay vì 70."
+    ],
+    [
+      "Phân biệt dòng lặp hợp lệ với dữ liệu trùng",
+      "Giữ một dòng cho mỗi mã đơn khi cần tính tổng theo đơn, hoặc cộng cột tiền dòng khi mỗi dòng thực sự là một phần riêng của đơn. Xóa một dòng Bút vì hai đơn cùng có Bút 20 sẽ đánh mất giao dịch hợp lệ. Nếu hai đơn có cùng số tiền, cộng các số tiền phân biệt cũng làm thiếu doanh thu.",
+      "Một kiểm tra khác là chuẩn hóa đơn vị. Cân nặng 1,5 kg và 1.500 g biểu diễn cùng một giá trị. Còn 1,5 kg lúc đóng gói và 1,7 kg sau khi thêm hộp có thể cùng đúng ở hai thời điểm."
+    ],
+    [
+      "?",
+      "Số dòng sau phép nối bằng số dòng ban đầu có chứng minh việc tích hợp đúng không?",
+      "Chưa đủ. Một đơn bị mất vì không khớp khóa và một đơn khác bị nhân đôi có thể bù nhau. Đối chiếu danh sách mã thiếu, số dòng trên từng mã và tổng tiền trước, sau nối."
+    ],
+    [
+      "Nguồn",
+      "3. Tien xu ly du lieu (1).pdf · tr. 31–34. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "3.3": [
+    [
+      "Hai cách chia cùng sáu giá trị",
+      "Với dãy đã sắp 1, 2, 3, 4, 5, 90, hai thùng đồng độ sâu mỗi thùng chứa ba điểm. Thùng đầu trải từ 1 tới 3, thùng sau từ 4 tới 90. Khoảng trống từ 5 tới 90 lớn hơn nhiều nhưng không làm tăng số phần tử. Nếu chia đồng độ rộng, mốc giữa là (1+90)/2 = 45,5, dẫn tới hai nhóm có 5 và 1 điểm.",
+      "Trên hình, hãy phân biệt vị trí các chấm với nhãn thùng. Hai điểm 3 và 4 ở rất gần nhưng có nhãn khác nhau. Hai điểm 4 và 90 ở rất xa nhưng cùng nhãn. Rời rạc hóa theo thùng có thể làm mất cấu trúc khoảng cách ban đầu."
+    ],
+    [
+      "Cùng một thùng, ba cách làm mịn",
+      "Với thùng 4, 5, 90, thay bằng trung bình cho 33, 33, 33. Tổng vẫn là 99. Thay bằng trung vị cho 5, 5, 5. Hai điểm đầu được đại diện sát hơn nhưng tổng chỉ còn 15. Thay bằng biên gần nhất của thùng quan sát cho 4, 4, 90 vì 5 cách 4 một đơn vị và cách 90 tới 85 đơn vị.",
+      "Khi dùng biên gần nhất, hãy xác định đề đang lấy cực trị quan sát của thùng hay hai đầu khoảng quy định sẵn. Nếu điểm ở chính giữa, cần có quy tắc xử lý hòa để đáp án duy nhất."
+    ],
+    [
+      "?",
+      "Nếu thay 90 bằng 900, làm mịn bằng trung vị và trung bình thay đổi thế nào khi giữ nguyên nhóm?",
+      "Trung vị vẫn là 5. Trung bình mới bằng (4+5+900)/3 = 303. Chỉ một thay đổi ở điểm cuối đã đẩy đại diện theo trung bình lên thêm 270."
+    ],
+    [
+      "Nguồn",
+      "3. Tien xu ly du lieu (1).pdf · tr. 25–26. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "3.4": [
+    [
+      "Đổi đơn vị có thể đổi kết quả dự đoán",
+      "Trên hình, truy vấn O ở gốc, A ở (3,0), B ở (0,4). Nếu A và B mang hai nhãn khác nhau, KNN với k = 1 ban đầu trả về nhãn A. Nhân riêng tọa độ x với 2 làm khoảng cách tới A tăng thành 6, còn khoảng cách tới B giữ nguyên 4. Dự đoán đảo sang nhãn B dù ta chưa thêm quan sát.",
+      "Tổng bình phương khoảng cách mới là c²Δx² + Δy² khi đổi đơn vị x bằng hệ số c. Với c dương, hai ứng viên trong hình hòa tại 3c = 4. Vì thế muốn A vẫn gần hơn, c phải nhỏ hơn 4/3. Ở đúng ngưỡng cần biết quy tắc phá hòa."
+    ],
+    [
+      "Đọc công thức qua ý nghĩa của mẫu số",
+      "Min–max chia chênh lệch cho khoảng biến thiên. Với cột từ 10 tới 50, hai điểm cách nhau 8 trở thành cách nhau 0,2 trên thang [0,1]. Nếu xuất hiện cực đại 90 khi học lại thang, chênh lệch chỉ còn 0,1. Một giá trị cực đoan có thể làm các điểm còn lại dồn gần nhau.",
+      "Z-score đo độ lệch khỏi trung bình theo đơn vị độ lệch chuẩn. Hai điểm cách nhau 8 trên cột có độ lệch chuẩn 4 sẽ cách nhau 2 sau chuẩn hóa. Giá trị z âm chỉ báo nằm dưới trung bình. Không có yêu cầu mọi z đều thuộc [0,1]."
+    ],
+    [
+      "?",
+      "Trừ cùng một hằng số khỏi cột x của mọi điểm, kể cả truy vấn, có làm đổi láng giềng Euclid không?",
+      "Không. Hiệu (x₁−a)−(x₂−a) vẫn bằng x₁−x₂. Cần phân biệt tịnh tiến cả hệ tọa độ với nhân riêng một trục làm thay đổi trọng số khoảng cách."
+    ],
+    [
+      "Nguồn",
+      "3. Tien xu ly du lieu (1).pdf · tr. 51–55. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "3.5": [
+    [
+      "Đọc hai hình như hai bước của cùng một phép chiếu",
+      "Bốn điểm đã có trung bình (0,0). Hướng dọc đường y = x có vectơ đơn vị u = (1,1)/√2. Điểm D = (3,3) có tọa độ trên trục mới bằng D·u = 6/√2 = 3√2. Nhân tọa độ này trở lại với u được (3,3). Con số 3√2 là vị trí trên một trục, còn (3,3) là điểm dựng lại trong mặt phẳng.",
+      "Với B = (−1,1), tổng hai tọa độ bằng 0 nên hình chiếu rơi vào gốc. Bình phương sai số bằng (−1)² + 1² = 2. C ở phía đối diện cũng mất 2. A và D nằm trên đường nên không mất gì. Nếu dữ liệu ban đầu có trung bình khác 0, phải trừ trung bình trước khi chiếu và cộng lại khi dựng về hệ gốc."
+    ],
+    [
+      "Giữ 90% phương sai có ý nghĩa gì?",
+      "Trên trục u, hai điểm ngoài cùng đóng góp tổng bình phương 18+18 = 36. Trên trục vuông góc, B và C đóng góp 2+2 = 4. Với bộ điểm đối xứng này, hai hướng là trục chính và tỉ lệ được giữ là 36/(36+4) = 90%. Dùng cùng mẫu số khi tính phương sai khiến mẫu số ấy triệt tiêu trong tỉ lệ.",
+      "Nếu B và C có nhãn trái nhau, sau phép chiếu chúng trùng tọa độ. Giữ được nhiều phương sai vẫn có thể làm mất tín hiệu cần cho phân lớp. Hãy kiểm tra riêng kết quả của tác vụ sau giảm chiều."
+    ],
+    [
+      "?",
+      "Một lời giải chọn hướng (−1,−1)/√2. Có cần sửa không?",
+      "Không. Đổi dấu hướng làm tọa độ chiếu cũng đổi dấu. Tích của hai đại lượng đó khi dựng lại vẫn giữ nguyên, nên sai số và tỉ lệ phương sai không đổi."
+    ],
+    [
+      "Nguồn",
+      "3. Tien xu ly du lieu (1).pdf · tr. 61–63. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "3.6": [
+    [
+      "Cùng khảo sát 40 người nhưng thông tin thu được khác nhau",
+      "Một khóa có 10 lớp, mỗi lớp 20 người. Bốc thăm 4 người ở mỗi lớp bảo đảm đủ cả 10 lớp. Đây là lấy mẫu phân tầng theo lớp. Nếu bốc thăm 2 lớp và lấy tất cả người trong đó, đơn vị được chọn đầu tiên là lớp. Đây là lấy mẫu cụm một giai đoạn.",
+      "Nếu bốc thăm 4 lớp rồi chọn 10 người trong từng lớp đã trúng, ta lấy mẫu cụm nhiều giai đoạn. Cả ba cách có thể cho mỗi người xác suất được chọn là 1/5 khi bốc thăm đều và không hoàn lại. Tuy vậy, nếu sinh viên cùng lớp có trải nghiệm rất giống nhau, lấy trọn hai lớp sẽ ít phản ánh sự khác biệt giữa các lớp."
+    ],
+    [
+      "Khi tỉ lệ tầng trong mẫu khác tỉ lệ thật",
+      "Xét ví dụ mở rộng với hai tầng chiếm 90% và 10% dân số, có điểm trung bình mẫu lần lượt 6 và 9. Nếu lấy số người hai tầng bằng nhau, trung bình trực tiếp bằng 7,5. Để ước lượng cho cơ cấu dân số đã biết, ta dùng 0,9 × 6 + 0,1 × 9 = 6,3. Lấy thêm ở tầng nhỏ giúp quan sát tầng đó rõ hơn nhưng cần cân lại khi tổng hợp.",
+      "Bootstrap thông thường rút có hoàn lại từ mẫu sẵn có. Trong 4 lượt từ A, B, C, D có thể thu A, A, C, D. B vắng mặt dù số lượt bằng kích thước mẫu."
+    ],
+    [
+      "?",
+      "Một lớp không xuất hiện trong mẫu. Có đủ để gọi đây là lấy mẫu cụm không?",
+      "Chưa đủ. Lấy ngẫu nhiên từng sinh viên cũng có thể tình cờ bỏ sót lớp. Cần biết có bốc thăm các lớp trước khi lấy người hay không."
+    ],
+    [
+      "Nguồn",
+      "3. Tien xu ly du lieu (1).pdf · tr. 79–85. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "3.7": [
+    [
+      "Miền học và miền giá trị có thể gặp",
+      "Giả sử tập huấn luyện có giá trị nhỏ nhất 10 và lớn nhất 30. Để đưa hai mốc này về 0 và 1, ta trừ 10 rồi chia cho 20. Với điểm 20, kết quả là 0,5. Điểm 40 cách mốc dưới 30 đơn vị, tức 1,5 lần độ rộng miền học. Điểm 6 nằm phía dưới nên cho −0,2.",
+      "Công thức sắp thứ tự các điểm theo một đường thẳng có độ dốc dương. Nếu tính lại cực đại thành 40 khi gặp dữ liệu mới, điểm 20 cũ sẽ chuyển từ 0,5 thành 1/3. Mô hình đã học trên thang đầu có thể hiểu sai con số này. Khi đánh giá, hãy dùng đúng hai mốc lấy trong tập huấn luyện."
+    ],
+    [
+      "Khi thêm thao tác cắt ngưỡng",
+      "Cắt về [0,1] có nghĩa là thay mọi giá trị vượt 1 bằng 1 và mọi giá trị dưới 0 bằng 0. Các điểm 30, 40, 50 từng có giá trị 1, 1,5 và 2 nay đều bằng 1. Điều này có thể phù hợp với yêu cầu đầu vào bị giới hạn, đổi lại mô hình mất khả năng phân biệt các mức vượt ngưỡng.",
+      "Khi cả cột huấn luyện bằng 10, mẫu số bằng 0. Một quy ước có thể dùng là bỏ cột hằng và theo dõi khi có giá trị lạ. Nếu đề chưa cho quy ước, hãy chỉ ra công thức không xác định."
+    ],
+    [
+      "?",
+      "Sau khi cắt, một quan sát có giá trị 1. Có suy ra giá trị gốc bằng 30 được không?",
+      "Chỉ biết giá trị ban đầu ít nhất bằng 30. Nếu chưa cắt, công thức nghịch x = 10 + 20z mới khôi phục được duy nhất giá trị ở mốc này."
+    ],
+    [
+      "Nguồn",
+      "3. Tien xu ly du lieu (1).pdf · tr. 52–53. Cắt ngưỡng và xử lý cột hằng là phần mở rộng."
+    ]
+  ],
+  "4.1": [
+    [
+      "Từ dòng quét sang tập giao dịch",
+      "Một hóa đơn ghi hai hộp A và một hộp B có ba lượt quét nhưng chỉ một mã giỏ. Khi khai phá tập mục nhị phân, ta chuyển giỏ ấy thành {A, B}. Hai lần quét A trong cùng hóa đơn chỉ cho biết A có mặt. Ngược lại, hai hóa đơn có cùng tập món vẫn phải được tính hai lần nếu chúng là hai giao dịch thực sự.",
+      "Trong bảng, A xuất hiện ở giỏ 1, 2, 4 và B ở giỏ 1, 2, 3. Muốn đếm AB, lấy giao hai danh sách mã giỏ, được 1 và 2. Vì vậy support(AB) = 2/5 = 40%. Nếu lấy hợp, ta đếm được 4/5 giỏ có ít nhất một trong hai món. Câu hỏi “cả hai” và “ít nhất một” dùng hai phép toán khác nhau."
+    ],
+    [
+      "Vì sao thêm món không thể làm tăng support?",
+      "Mọi giỏ chứa toàn bộ ABC đều chứa AB. Trong bảng chỉ giỏ 2 có đủ ba món, nên số đếm giảm từ 2 còn 1. Nếu mọi giỏ có AB đều có C, hai số đếm sẽ bằng nhau. Đây là tính không tăng theo quan hệ bao hàm, không bảo đảm giảm nghiêm ngặt.",
+      "Đừng nhầm thêm một mục vào tập đang xét với thêm giao dịch vào cơ sở dữ liệu. Thêm một giỏ có AB sẽ làm tỉ lệ từ 2/5 thành 3/6. Thêm một giỏ chỉ có C lại làm tỉ lệ còn 2/6."
+    ],
+    [
+      "?",
+      "Với ngưỡng 40%, có thể bỏ giỏ 5 chỉ chứa C rồi tính lại support của AB không?",
+      "Nếu vẫn trả lời cho toàn bộ năm giỏ, mẫu số phải giữ là 5. Chia cho 4 sẽ cho 50%, tương ứng một quần thể khác. Có thể bỏ qua giỏ không khớp khi đếm tử số nhưng phải giữ tổng ban đầu."
+    ],
+    [
+      "Nguồn",
+      "4. Luat ket hop (1).pdf · tr. 13–17. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "4.2": [
+    [
+      "Đọc dàn theo hướng thêm mục",
+      "Mỗi cạnh đi lên thêm một mục. Nếu BD không phổ biến, mọi giỏ chứa ABD hoặc BCD đều thuộc số giỏ chứa BD, nên hai tập lớn hơn đó cũng không phổ biến. Tập ABCD bị loại theo cùng lý do. Không thể suy ngược rằng B hay D riêng lẻ cũng hiếm, vì từng món có thể thường xuyên xuất hiện ở các giỏ khác nhau.",
+      "Để phân biệt các bước trong mã giả, viết riêng danh sách sau nối, sau tỉa và sau đếm. Tên biến ứng viên có thể dùng cho các mốc khác nhau, hãy đọc thao tác ngay trước dòng được hỏi."
+    ],
+    [
+      "Vì sao một tập mất ngay khi nối, tập khác mất khi tỉa?",
+      "Với thứ tự A, B, C, D và các cặp AB, AC, AD, BC, CD, ba cặp đầu cùng tiền tố A cho ABC, ABD, ACD. Muốn tạo BCD theo phép nối cùng tiền tố cần BC và BD. Vì BD vắng mặt, BCD chưa được sinh.",
+      "ABD vẫn được sinh từ AB và AD, nhưng phải kiểm tra cả BD. Thiếu cặp này nên loại ABD, còn ABC và ACD được đưa đi đếm. Trên hình, hai tập ABD và BCD cùng bị gạch vì chứa BD, dù ở mã giả chúng biến mất tại hai mốc khác nhau."
+    ],
+    [
+      "?",
+      "Có thể bỏ lượt đếm nếu cả ba cặp con của ABC đều phổ biến không?",
+      "Không. Xét sáu giỏ gồm hai AB, hai AC và hai BC. Mỗi cặp có số đếm 2 nhưng ABC có số đếm 0. Với ngưỡng 2, ABC qua tỉa rồi trượt khi đếm."
+    ],
+    [
+      "Nguồn",
+      "4. Luat ket hop (1).pdf · tr. 29–37. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "4.3": [
+    [
+      "Phân biệt hai câu hỏi về tập cha",
+      "Cố định ngưỡng đếm 2 và chỉ xét các tập không rỗng trong bảng. Muốn biết một tập phổ biến có đóng hay không, hãy tìm tập cha thực sự có cùng số đếm. Muốn biết nó có cực đại hay không, chỉ cần tìm một tập cha thực sự vẫn đạt ngưỡng. Nếu có tập cha như vậy, tính chất tương ứng bị bác bỏ.",
+      "B có số đếm 4 và AB cũng có 4. Vì mọi giỏ AB đều có B, hai tập giao dịch lồng nhau lại có cùng kích thước nên phải trùng nhau. Thêm A vào B không làm mất giỏ nào. B vì thế không đóng. AB có số đếm 4, còn ABC có 2. AB đóng nhưng chưa cực đại do ABC vẫn phổ biến."
+    ],
+    [
+      "Lần theo tất cả các trường hợp",
+      "A có số đếm 5, lớn hơn các tập cha trực tiếp AB và AC, nên A đóng. C, AC và BC có cùng số đếm 2 với ABC nên đều không đóng. Trong miền ba mục này, ABC là tập phổ biến cực đại duy nhất. Các tập phổ biến đóng là A, AB, ABC.",
+      "Nếu một tập phổ biến có tập cha cùng số đếm thì tập cha đó cũng đạt ngưỡng. Do đó một tập cực đại không thể có tập cha cùng số đếm. Chiều ngược lại bị bác bỏ ngay bởi AB ở trên."
+    ],
+    [
+      "?",
+      "Khi nâng ngưỡng đếm lên 3, tập nào trở thành cực đại và có tập nào tự nhiên trở thành đóng do đổi số đếm không?",
+      "AB trở thành cực đại vì ABC chỉ có 2. B vẫn không đóng do AB vẫn cùng số đếm. Đổi ngưỡng chỉ đổi danh sách được xét, không sửa số giỏ chứa từng tập."
+    ],
+    [
+      "Nguồn",
+      "Book1-DataMining-ConceptsAndTechniques(3rdEd).pdf · tr. 284–285. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "4.4": [
+    [
+      "Một tập ba mục sinh được bao nhiêu luật?",
+      "Muốn sinh luật sử dụng đúng tập ABC, mỗi mục phải thuộc đúng một phía. Ba mục có 2³ cách phân vào hai phía, trừ hai cách để một phía rỗng còn 6. Ba luật có một mục bên trái là A → BC, B → AC, C → AB. Đảo chiều từng luật cho ba luật còn lại. Luật A → B thuộc tập AB, nên không tính vào sáu luật này.",
+      "Cả sáu luật dùng support của ABC. Trong 100 giỏ có 24 giỏ chứa cả ba, mọi luật trên đều đạt ngưỡng hỗ trợ 20%. Độ tin cậy lại phụ thuộc số giỏ chứa toàn bộ vế trái."
+    ],
+    [
+      "Đặt đúng mẫu số trước khi so ngưỡng",
+      "AB → C có confidence 24/40 = 60%, còn C → AB có 24/50 = 48%. Chỉ chiều đầu đạt ngưỡng ít nhất 60%. Với A → BC, mẫu số tăng lên 80 nên confidence còn 30%. Luật BC → A đạt 24/30 = 80%.",
+      "Khi giữ nguyên hợp ABC và chuyển B từ trái sang phải trong AB → C, nhóm điều kiện mở rộng từ giỏ có AB thành giỏ có A. Tử số giữ nguyên nên confidence không thể tăng. Lập luận này không tự động áp dụng khi thêm một mục mới làm thay đổi cả hợp."
+    ],
+    [
+      "?",
+      "Từ các số đếm đã cho, có tính được confidence chính xác của B → AC không?",
+      "Chưa đủ. Tử số là 24 nhưng mẫu số phải là số giỏ chứa B. Bảng cho số giỏ AB và BC, chưa cho số giỏ có B mà không có A hay C."
+    ],
+    [
+      "Nguồn",
+      "4. Luat ket hop (1).pdf · tr. 16–18. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "4.5": [
+    [
+      "Đọc bộ đếm theo đường từ gốc",
+      "Trong ví dụ, A và B cùng xuất hiện 4 lần, C xuất hiện 3 lần. Dùng thứ tự A trước B khi hòa và áp dụng nhất quán cho mọi giỏ. Hai giỏ ABC đi cùng đường nên sau hai lần chèn, cả ba nút trên đường đó đều mang số 2. Chèn AB tăng A và B lên 3 nhưng giữ C bằng 2.",
+      "Tiếp theo AC tăng A lên 4 và mở một nhánh C trực tiếp dưới A. Giỏ B cuối cùng tạo một nút B ngay dưới gốc. Hai nút B đại diện cho hai tiền tố khác nhau. Đọc riêng nút B dưới A được 3 giỏ có tiền tố AB. Cộng thêm B dưới gốc mới được 4 giỏ có B."
+    ],
+    [
+      "Chiếu theo C mà không đếm thừa",
+      "Lần ngược từ từng nút C, bỏ chính C rồi ghi các tiền tố theo chiều từ gốc. Đường ABC cho AB với trọng số 2. Đường AC cho A với trọng số 1. Trọng số lấy từ nút C đích vì chỉ những lượt đi đến đó mới mang hậu tố cần xét. Dùng số 3 ở nút AB sẽ đếm cả giỏ dừng trước C.",
+      "Trong ba giỏ chứa C, A có 3 lần, B có 2 lần. Với ngưỡng đếm 3, chỉ A còn lại trong phần tiền tố. B vẫn phổ biến trên toàn bộ dữ liệu vì ở đó có 4 giỏ chứa B."
+    ],
+    [
+      "?",
+      "Có cộng số 4 ở A với số 3 ở B bên dưới để tìm số giỏ qua một trong hai nút này không?",
+      "Không. Ba lượt qua B dưới A đã nằm trong bốn lượt qua A. Cộng chúng sẽ tính trùng. Hợp hai nhóm giỏ này có kích thước 4."
+    ],
+    [
+      "Nguồn",
+      "4. Luat ket hop (1).pdf · tr. 43–55. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "4.6": [
+    [
+      "Chọn đúng mức nền để đánh giá luật",
+      "Trong 100 giỏ trên hình, có 20 giỏ chứa X, 90 chứa Y và 16 chứa cả hai. Nếu chỉ xét 20 giỏ có X, dự đoán Y đúng 16 lần nên confidence bằng 80%. Nhưng chọn ngẫu nhiên một giỏ từ toàn bộ dữ liệu đã có xác suất gặp Y là 90%. Biết X gắn với mức thấp hơn nền 10 điểm phần trăm.",
+      "Dưới giả thiết độc lập, trong 20 giỏ có X ta kỳ vọng 20 × 0,9 = 18 giỏ có Y. Lift bằng 16/18 ≈ 0,889. Cũng có thể tính bằng 0,8/0,9. Tỉ số này nhỏ hơn 1 dù luật có thể qua ngưỡng confidence 75%."
+    ],
+    [
+      "Ba cách so sánh dễ lẫn",
+      "Nếu đổi chiều thành Y → X, confidence giảm thành 16/90 ≈ 17,78%. Mức nền cần so bây giờ là P(X) = 20%. Chia hai đại lượng lại cho cùng lift 0,889. So confidence chiều ngược với 90% sẽ dùng sai biến đích.",
+      "Nếu câu hỏi so người mua X với người không mua X, nhóm đối chứng trực tiếp có tỉ lệ Y là 74/80 = 92,5%. Chênh lệch lúc đó là 12,5 điểm phần trăm. Con số này khác 10 vì toàn bộ 100 giỏ ban đầu bao gồm cả nhóm có X. Dù chọn cách so nào, bảng quan sát chưa chứng minh tác động của việc khuyến khích mua X."
+    ],
+    [
+      "?",
+      "Giữ nguyên hai tổng biên, nếu số giỏ chung tăng lên 18 thì bốn ô thay đổi ra sao?",
+      "Cả hai có 18, chỉ X có 2, chỉ Y có 72, 8 giỏ còn lại không có món nào trong hai món. Khi đó confidence của X → Y bằng 90%, đúng mức nền, và lift bằng 1."
+    ],
+    [
+      "Nguồn",
+      "4. Luat ket hop (1).pdf · tr. 64–68. Ví dụ tự luyện dựa trên khái niệm trong tài liệu."
+    ]
+  ],
+  "4.7": [
+    [
+      "Biến điều kiện tỉ lệ thành điều kiện số nguyên",
+      "Gọi c là số giỏ chứa mẫu và N là tổng số giỏ, với N dương. Điều kiện c/N ≥ s tương đương c ≥ Ns. Vì c chỉ nhận số nguyên, số nhỏ nhất thỏa mãn là số nguyên đầu tiên không thấp hơn Ns. Nếu đề dùng dấu >, ta phải lấy số nguyên đầu tiên lớn hơn hẳn Ns.",
+      "Với ngưỡng 30% và 10 giỏ, Ns = 3. Điều kiện ít nhất 30% chấp nhận 3, còn trên 30% đòi 4. Với 11 giỏ, Ns = 3,3 nên cả hai điều kiện đều đòi 4. Dấu bằng chỉ tạo khác biệt khi tích Ns là số nguyên."
+    ],
+    [
+      "Đừng để số hiển thị thay thế phân số gốc",
+      "Một mẫu xuất hiện trong 1 trên 3 giỏ. Nếu đề yêu cầu ít nhất 33,34%, hãy so 1/3 với 3334/10000. Nhân chéo cho 10.000 < 10.002 nên mẫu bị loại. Việc làm tròn cả hai thành 33,3% trước khi so có thể khiến ta giữ nhầm mẫu.",
+      "Khi thêm giao dịch, hãy cập nhật cả tử lẫn mẫu. Ban đầu 3/10 vừa đạt 30%. Thêm một giỏ không chứa mẫu làm tỉ lệ còn 3/11. Nếu giỏ mới chứa mẫu, tỉ lệ thành 4/11. Ngưỡng đếm cố định 3 lại chấp nhận cả hai trường hợp."
+    ],
+    [
+      "?",
+      "Một mẫu xuất hiện đúng 7 lần. Tổng số giỏ lớn nhất để mẫu còn đạt ít nhất 20% là bao nhiêu?",
+      "Từ 7/N ≥ 1/5 suy ra N ≤ 35. Ở 35 giỏ, support đúng 20%. Với yêu cầu trên 20%, tổng lớn nhất chỉ còn 34."
+    ],
+    [
+      "Nguồn",
+      "4. Luat ket hop (1).pdf · tr. 13–17. Phép đổi ngưỡng nghiêm ngặt và bài tính ngược là phần vận dụng."
+    ]
+  ]
+}

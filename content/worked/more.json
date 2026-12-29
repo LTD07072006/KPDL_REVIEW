@@ -1,0 +1,300 @@
+[
+  {
+    "group": 4,
+    "title": "Phân biệt lõi, biên và nhiễu bằng DBSCAN",
+    "goal": "Khi đề cho bán kính và MinPts, kiểm tra khả năng lan cụm trước khi gắn nhãn nhiễu.",
+    "lesson": "5.6",
+    "source": "07-data-clustering.pdf · tr. 106–109",
+    "problem": "Trên trục số, dùng ε = 1 và MinPts = 3. Tính cả điểm đang xét, nhận khoảng cách bằng ε. Xác định cụm và điểm nhiễu.",
+    "table": [
+      [
+        "Điểm",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      [
+        "x",
+        "0",
+        "1",
+        "2",
+        "3",
+        "6"
+      ]
+    ],
+    "steps": [
+      [
+        "Đếm lân cận",
+        "Tại mỗi x, lấy mọi điểm trong [x − 1, x + 1].",
+        "A có A,B. B có A,B,C. C có B,C,D. D có C,D. E chỉ có E."
+      ],
+      [
+        "Xác định lõi",
+        "Chỉ những điểm có đủ MinPts mới được mở rộng lân cận.",
+        "B và C cùng đủ 3, cách nhau 1 nên ở chung một cụm lõi."
+      ],
+      [
+        "Kiểm tra các điểm còn lại",
+        "Điểm thiếu láng giềng vẫn thuộc cụm nếu chạm lõi.",
+        "A chạm B và D chạm C. E cách lõi gần nhất 4 nên không thỏa."
+      ]
+    ],
+    "answer": "Một cụm {A,B,C,D}. Hai điểm biên A,D. Chỉ E là nhiễu.",
+    "traps": [
+      [
+        "Loại A ngay khi duyệt đầu tiên",
+        "Đánh dấu nhiễu tạm thời có thể được sửa khi mở rộng từ B."
+      ],
+      [
+        "Tự bỏ điểm ở đúng ε",
+        "Dấu ≤ giữ lại B trong lân cận A. Dùng dấu < sẽ làm mất cả hai lõi."
+      ]
+    ],
+    "check": "Hai lõi cộng hai biên cộng một nhiễu bằng đúng năm điểm ban đầu.",
+    "quiz": [
+      "Giữ ε, nâng MinPts lên 4. Có bao nhiêu điểm nhiễu?",
+      5,
+      "Không còn điểm lõi vì lân cận lớn nhất chỉ có ba điểm. Không có lõi thì cũng không có điểm biên."
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Đổi dữ liệu thành vectơ từ và chuỗi SAX",
+    "goal": "Chọn phép tổng hợp theo thông tin cần giữ. Túi từ giữ số lần xuất hiện, SAX giữ thứ tự các cửa sổ.",
+    "lesson": "3.3",
+    "source": "3. Tien xu ly du lieu (1).pdf · tr. 46–47",
+    "problem": "Mã hóa hai đầu vào độc lập. Dùng tần suất tương đối theo từ vựng (mưa, nắng, gió). Với chuỗi đã chuẩn hóa, lấy cửa sổ hai số không chồng lấn, dùng a nếu trung bình < −0,5, b nếu từ −0,5 đến dưới 0,5, c nếu ≥ 0,5.",
+    "table": [
+      [
+        "Dữ liệu",
+        "Thứ tự đầu vào"
+      ],
+      [
+        "Văn bản",
+        "mưa gió mưa nắng"
+      ],
+      [
+        "Chuỗi",
+        "−2, 0, 1, 0, 0, 1"
+      ]
+    ],
+    "steps": [
+      [
+        "Cố định các cột",
+        "Đếm theo thứ tự từ vựng, không theo vị trí xuất hiện đầu tiên.",
+        "Có 2 lần mưa, 1 lần nắng, 1 lần gió. Chia cho 4 được (0,5 | 0,25 | 0,25)."
+      ],
+      [
+        "Tạo chuỗi trung bình",
+        "Mỗi đoạn thời gian liên tiếp cho một đại diện.",
+        "(−2 + 0)/2 = −1. (1 + 0)/2 = 0,5. (0 + 1)/2 = 0,5."
+      ],
+      [
+        "Tra ký hiệu",
+        "Xét chính xác cận dưới và trên của từng miền.",
+        "−1 thuộc a, hai giá trị 0,5 đều thuộc c. Đọc theo thời gian được acc."
+      ]
+    ],
+    "answer": "Vectơ (0,5 | 0,25 | 0,25). Chuỗi SAX là acc.",
+    "traps": [
+      [
+        "Chia cho kích thước từ vựng",
+        "Mẫu số là bốn lượt từ. Ba là số cột."
+      ],
+      [
+        "Sắp chuỗi tăng trước khi chia",
+        "Đổi thứ tự thời gian sẽ đổi cửa sổ ngay cả khi tổng không đổi."
+      ]
+    ],
+    "check": "Tổng các tần suất bằng 1 và độ dài chuỗi ký hiệu là 6/2 = 3.",
+    "quiz": [
+      "Thêm một từ gió vào cuối văn bản. Tần suất tương đối của gió là bao nhiêu?",
+      0.4,
+      "Hai lượt gió trên năm lượt từ cho 2/5."
+    ]
+  },
+  {
+    "group": 6,
+    "title": "KL và khoảng cách sửa chuỗi",
+    "goal": "Dùng cùng hai chuỗi để thấy sự khác biệt giữa tỷ lệ ký tự và trật tự.",
+    "lesson": "10.4",
+    "source": "06-distance-and-similarity.pdf · tr. 13–16, 28–30",
+    "problem": "Đổi ab thành ba, chỉ chèn, xóa hoặc thay một ký tự với giá 1. Tính thêm KL cơ số 2 trên tần suất ký tự.",
+    "table": [
+      [
+        "Chuỗi",
+        "a",
+        "b"
+      ],
+      [
+        "ab",
+        "1",
+        "1"
+      ],
+      [
+        "ba",
+        "1",
+        "1"
+      ]
+    ],
+    "steps": [
+      [
+        "Chuẩn hóa số đếm",
+        "Chia theo tổng riêng của từng chuỗi. Với P trùng Q, mỗi hạng p log₂(p/q) bằng 0.",
+        "P = Q = (1/2,1/2). KL = 0 bit."
+      ],
+      [
+        "Khởi tạo bảng khoảng cách",
+        "Lấy hàng là tiền tố nguồn, cột là tiền tố đích. Đổi từ chuỗi rỗng cần chèn từng ký tự.",
+        "Hàng đầu là 0,1,2. Cột đầu cũng là 0,1,2."
+      ],
+      [
+        "Điền từng ô",
+        "Chọn nhỏ nhất giữa từ trên cộng 1, từ trái cộng 1 và chéo cộng chi phí thay. Nếu hai ký tự bằng nhau, chi phí chéo bằng 0.",
+        "Hàng a là 1,1,1. Hàng ab là 2,1,2. Ô cuối lấy min(1+1, 1+1, 1+1) = 2."
+      ]
+    ],
+    "answer": "KL bằng 0 bit. Levenshtein bằng 2.",
+    "traps": [
+      [
+        "Đếm đổi chỗ là một bước",
+        "Đề không cho phép hoán đổi kề nhau."
+      ],
+      [
+        "Kết luận hai chuỗi trùng vì KL bằng 0",
+        "Hai phân phối ký tự trùng nhau nhưng thứ tự đã khác."
+      ]
+    ],
+    "check": "Hai phép thay đủ để đổi ab thành ba. Một phép thay không thể sửa cả hai vị trí, còn một chèn hay xóa làm sai độ dài.",
+    "quiz": [
+      "Đổi ab thành cab theo đúng ba phép sửa. Khoảng cách bằng bao nhiêu?",
+      1,
+      "Chỉ cần chèn c ở đầu và chênh độ dài cũng là 1."
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Gộp cụm theo Ward, bán kính và đường kính",
+    "goal": "Khi có tọa độ, phân biệt độ tăng SSE với độ trải rộng của cụm mới.",
+    "lesson": "5.3",
+    "source": "Book5-Data Mining and Analysis - Fundamental Concepts and Algorithms.pdf · tr. 416–417 · 07-data-clustering.pdf · tr. 46",
+    "problem": "Trên trục số, gộp A và B. Tính chi phí Ward theo ΔSSE, bán kính lớn nhất từ tâm trung bình và đường kính cụm mới.",
+    "table": [
+      [
+        "Cụm",
+        "Tọa độ"
+      ],
+      [
+        "A",
+        "1, 3, 5"
+      ],
+      [
+        "B",
+        "9"
+      ]
+    ],
+    "steps": [
+      [
+        "Tính SSE cũ",
+        "Mỗi cụm dùng tâm của chính mình.",
+        "A có tâm 3, SSE = 4 + 0 + 4 = 8. B có tâm 9, SSE = 0."
+      ],
+      [
+        "Cập nhật tâm",
+        "Trọng số của một tâm là số điểm cụm đó đại diện.",
+        "Tâm gộp = (3 × 3 + 1 × 9)/4 = 4,5."
+      ],
+      [
+        "Trừ SSE trước gộp",
+        "Ward đo số mất mát tăng thêm do buộc hai nhóm dùng chung một tâm.",
+        "SSE mới = 12,25 + 2,25 + 0,25 + 20,25 = 35. ΔSSE = 35 − 8 = 27."
+      ],
+      [
+        "Đo độ trải rộng",
+        "Bán kính xét điểm xa tâm nhất. Đường kính xét hai điểm xa nhau nhất.",
+        "Bán kính = 9 − 4,5 = 4,5. Đường kính = 9 − 1 = 8."
+      ]
+    ],
+    "answer": "Ward bằng 27 đơn vị bình phương. Bán kính 4,5 và đường kính 8.",
+    "traps": [
+      [
+        "Lấy trung bình không trọng số của hai tâm",
+        "Giá trị 6 sẽ cho cụm một điểm và cụm ba điểm trọng lượng như nhau."
+      ],
+      [
+        "Lấy căn của ΔSSE",
+        "Bài quy định dùng trực tiếp phần tăng SSE."
+      ]
+    ],
+    "check": "Công thức rút gọn cho (3×1/4)×(9−3)² = 27.",
+    "quiz": [
+      "Nếu thay tọa độ 9 bằng 7, chi phí Ward mới là bao nhiêu?",
+      12,
+      "Tâm A vẫn là 3. Thay vào công thức được (3/4) × (7 − 3)² = 12."
+    ]
+  },
+  {
+    "group": 9,
+    "title": "Kiểm tra ví dụ nắng và nóng trong slide",
+    "goal": "Đối chiếu một lời giải bằng tỷ số điểm hai lớp trước khi tin kết quả in sẵn.",
+    "lesson": "6.4",
+    "source": "7. Phan lop (3).pdf · tr. 59–63",
+    "problem": "Cho X = (nắng, nóng). Tính lại hậu nghiệm theo tần suất thô, giả sử hai dấu hiệu độc lập có điều kiện theo lớp. Bảng tổng hợp từ sáu quan sát trong slide.",
+    "table": [
+      [
+        "Lớp",
+        "Số mẫu",
+        "Nắng",
+        "Nóng"
+      ],
+      [
+        "Ra ngoài",
+        "2",
+        "2",
+        "2"
+      ],
+      [
+        "Không ra ngoài",
+        "4",
+        "1",
+        "1"
+      ]
+    ],
+    "steps": [
+      [
+        "Tách mẫu số",
+        "Prior dùng cả sáu quan sát. Mỗi likelihood chỉ nhìn trong lớp đang xét.",
+        "P(ra) = 2/6 và P(không) = 4/6. Trong lớp ra cả hai tỷ lệ bằng 1. Trong lớp không cả hai bằng 1/4."
+      ],
+      [
+        "Tính điểm từng lớp",
+        "Nhân prior đúng một lần với hai likelihood.",
+        "Điểm ra = (2/6) × 1 × 1 = 1/3. Điểm không = (4/6) × (1/4)² = 1/24."
+      ],
+      [
+        "Chuẩn hóa",
+        "Tổng hai điểm là xác suất của X theo mô hình Naive Bayes.",
+        "P(X) = 8/24 + 1/24 = 9/24 = 0,375. Hai xác suất là 8/9 và 1/9."
+      ]
+    ],
+    "answer": "Chọn Ra ngoài với hậu nghiệm xấp xỉ 88,89%.",
+    "traps": [
+      [
+        "Dùng số 0,1528 in ở trang 62",
+        "Tổng hai số không âm phải ít nhất bằng số lớn hơn. 0,1528 nhỏ hơn riêng 1/3 nên không thể là tổng ở đây."
+      ],
+      [
+        "Chỉ kiểm tra tổng hai hậu nghiệm",
+        "Cần giữ tỷ số 8 trên 1. Cặp 0,651 và 0,347 ở trang 63 không cho tỷ số này."
+      ]
+    ],
+    "check": "Lấy tỷ số prior 1/2 nhân hai tỷ số likelihood 4 và 4. Kết quả 8 khớp với tỷ số hậu nghiệm.",
+    "quiz": [
+      "Nếu đề quy định hai prior bằng nhau và giữ các likelihood, tỷ số điểm ra so với không ra là bao nhiêu?",
+      16,
+      "Prior triệt tiêu và hai tỷ số likelihood cho 4 × 4 = 16."
+    ]
+  }
+]

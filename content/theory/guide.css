@@ -8,3 +8,14 @@
 .steps21 li+li{margin-top:8px}
 .steps21 li::marker{font-weight:700;color:#07695f}
 @media(max-width:600px){.steps21,.deep21{padding:12px}.steps21 ol{padding-left:1.2em}}
+.lessonReading{line-height:1.72;overflow-wrap:anywhere;margin:1.4rem 0;color:#18374a}
+.thArticle .lessonReading h3{color:#075c55;font-size:1.12rem;line-height:1.4;margin:1.5rem 0 .65rem}
+.lessonReading p{margin:.65rem 0}
+.lessonReading details{background:#eff9f6;border:1px solid #bedad4;border-radius:12px;padding:0 1rem;margin:.75rem 0}
+.lessonReading summary{cursor:pointer;padding:.85rem 0;color:#075c55;font-weight:650}
+.lessonReading summary span{display:block;font-size:.87rem;font-weight:500;color:#365866}
+.lessonReading details[open] summary{border-bottom:1px solid #bedad4}
+.lessonReading footer{font-size:.9rem;color:#365866;margin-top:1rem}
+.lessonReading .readingLinks{display:flex;flex-wrap:wrap;gap:8px}
+.lessonReading .readingLinks button{font-size:.9rem;padding:8px 12px;min-height:44px}
+.lessonReading footer a{color:#075c55;text-decoration:underline}

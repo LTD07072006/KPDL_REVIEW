@@ -1,6 +1,6 @@
 function lesson21(id){
- const [source,concept,example]=lessons21[id]
- return '<section class="deep21"><h3>Hiểu sâu hơn</h3><p>'+esc(concept)+'</p><p><strong>Ví dụ và lưu ý</strong> · '+esc(example)+'</p><small>Đọc thêm về chủ đề này · '+esc(source)+'</small></section>'
+ const [,concept,example]=lessons21[id]
+ return '<section class="deep21"><h3>Hiểu sâu hơn</h3><p>'+esc(concept)+'</p><p><strong>Ví dụ và lưu ý</strong> · '+esc(example)+'</p></section>'
 }
 function figure21(id,index){
  const [step,result]=figures21[id][index]

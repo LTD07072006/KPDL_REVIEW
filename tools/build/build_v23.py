@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import build_v22 as prior
+import worked
 
 base = prior.base
 
@@ -55,6 +56,7 @@ def integrate(src):
 def build():
     site = prior.build()
     src = integrate((site/'index.html').read_text(encoding='utf8'))
+    src = worked.integrate(src, base.extract(site/'index.html'), base.replace)
     out = base.ROOT/'dist-v23'
     if out.resolve()!=out or out.is_symlink():
         raise ValueError('Unsafe output path')

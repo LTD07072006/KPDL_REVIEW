@@ -1,0 +1,169 @@
+{
+  "1.1": [
+    [
+      "Từ một con số đến một câu hỏi có thể kiểm chứng",
+      "Cửa hàng nhận 100 đơn bị trả trong tháng này, gấp đôi tháng trước. Giám đốc hỏi liệu chất lượng đóng gói có giảm. Có ba câu hỏi khác nhau ở đây. Bao nhiêu đơn bị trả? Những đơn nào thường bị trả? Nếu thay cách đóng gói, số đơn bị trả có giảm không?",
+      "Câu đầu cần thống kê. Câu thứ hai cần tìm mẫu hoặc học một mô hình dự báo từ các thuộc tính đã biết. Câu cuối hỏi về tác động của một thay đổi. Dữ liệu cũ có thể gợi ý giả thuyết, nhưng để kết luận về tác động ta còn cần so sánh những nhóm tương đương, chẳng hạn bằng thử nghiệm phân nhóm ngẫu nhiên.",
+      "Giả sử tháng trước có 50 đơn trả trong 1.000 đơn, tháng này có 100 trong 2.500 đơn. Số đơn trả tăng 100%, còn tỷ lệ trả giảm từ 5% xuống 4%, tức giảm 1 điểm phần trăm hay 20% so với mức cũ. Kho phải xử lý nhiều đơn trả hơn, trong khi nguy cơ trả trên mỗi đơn lại thấp hơn. Hai kết luận cùng đúng vì trả lời hai câu hỏi khác nhau."
+    ],
+    [
+      "Đọc hình bậc thang KDD từ trái sang phải",
+      "Ở trang 18 của slide Giới thiệu, hãy đọc tên dưới mỗi hình để biết dữ liệu đang ở trạng thái nào. Sau đó đọc chữ cạnh mũi tên để biết thao tác nào đã làm trạng thái ấy thay đổi. KDD là quá trình khám phá tri thức từ cơ sở dữ liệu.",
+      "1. Chọn dữ liệu đích. Từ toàn bộ lịch sử, lấy các đơn đã giao và đã qua hạn trả hàng. Nếu xem đơn vừa giao hôm qua là đơn chắc chắn không trả, mô hình sẽ học từ những nhãn còn dang dở.",
+      "2. Tiền xử lý. Nối đơn với yêu cầu trả bằng mã đơn, kiểm tra bản ghi trùng và ngày tháng bất hợp lý. Một đơn có ba lần cập nhật trạng thái vẫn chỉ là một đơn. Xóa mọi dòng trùng mã mà chưa xét ý nghĩa của chúng có thể làm mất lần trả thật.",
+      "3. Biến đổi. Chuyển lịch sử thành một dòng cho mỗi đơn. Nếu dự báo lúc đóng gói, có thể tính số món và khối lượng đã biết khi ấy. Lý do hoàn hàng được ghi sau này sẽ tiết lộ kết quả. Đây là rò rỉ dữ liệu dù cột đó hoàn toàn chính xác.",
+      "4. Khai phá. Thuật toán tìm ra một nhóm đơn có tỷ lệ trả cao, chẳng hạn đơn chứa nhiều món dễ vỡ. Đầu ra ở bậc này là mẫu ứng viên. Việc ta đặt sẵn tên cột không có nghĩa là ta đã biết tổ hợp nào sẽ nổi bật.",
+      "5. Đánh giá và trình bày. Ghi rõ nhóm có bao nhiêu đơn, cao hơn mức nền bao nhiêu và còn đúng ở tháng sau hay không. Khi trình bày cho kho, nêu cả phạm vi áp dụng và trường hợp chưa đủ dữ kiện."
+    ],
+    [
+      "Vì sao có sơ đồ ba khối, năm bước và bảy bước?",
+      "Trang 23 gộp các thao tác thành tiền xử lý, khai phá và hậu xử lý. Trang 18 tách riêng chọn dữ liệu và biến đổi. Hình 1.4 trong giáo trình của Han, Kamber và Pei tách làm sạch khỏi tích hợp, rồi tách đánh giá mẫu khỏi trình bày tri thức. Khi đề dẫn chiếu một hình, hãy theo cách chia của hình đó.",
+      "Trang 22 còn đặt việc hiểu miền ứng dụng ở đầu và sử dụng tri thức ở cuối. Chọn phân lớp là chọn loại đầu ra. Chọn cây quyết định là chọn cách học. Huấn luyện cây mới tạo ra mô hình cụ thể. Ba quyết định này có thể thay đổi độc lập.",
+      "Trong nghĩa hẹp của KDD, data mining chỉ bước tìm mẫu. Trong cách gọi rộng, cụm từ này đôi khi chỉ cả dự án. Nếu đề hỏi “trong quy trình KDD, bước nào sinh mẫu?”, hãy chọn khai phá. Nếu đề hỏi “dự án bắt đầu từ đâu?”, hãy tìm mục tiêu ứng dụng."
+    ],
+    [
+      "Một mẫu nổi bật có đáng tin không?",
+      "Trong 2.500 đơn của tháng này, có 20 đơn gồm nhiều món dễ vỡ, 4 đơn bị trả. Tỷ lệ 4/20 = 20% cao gấp 5 lần mức chung 4%. Nhưng nhóm ấy chỉ chứa 4/100 = 4% tổng số đơn bị trả. Tập trung vào nhóm này có thể giúp kiểm tra đúng chỗ mà vẫn bỏ sót phần lớn vấn đề.",
+      "Hãy thử thay một quan sát. Nếu chỉ 3 đơn bị trả, tỷ lệ của nhóm giảm ngay từ 20% xuống 15%. Nếu đã thử hàng trăm cách chia nhóm rồi mới chọn nhóm cao nhất, kết quả còn dễ nổi bật do ngẫu nhiên. Giữ nguyên quy tắc đã tìm, đánh giá trên một tháng khác và báo cả tử số lẫn mẫu số.",
+      "Cuối cùng, kiểm tra khả năng hành động. Nếu hàng dễ vỡ chủ yếu đi tuyến xa, quãng đường có thể giải thích một phần chênh lệch. So sánh trong từng nhóm tuyến và thử thay cách đóng gói trước khi hứa mức tiết kiệm."
+    ],
+    [
+      "Ba cách diễn đạt dễ làm chọn sai",
+      "“Dùng SQL nên đây là truy vấn thông thường.” SQL có thể tạo thuộc tính, đếm hỗ trợ hoặc thực hiện một phần thuật toán. Hãy xem người dùng đã chỉ định chính xác nhóm cần đếm hay yêu cầu hệ thống khám phá nhóm.",
+      "“Mẫu có độ chính xác cao nên dùng được.” Một mô hình đoán không trả cho cả 2.500 đơn đúng 2.400 lần, đạt 96%, nhưng tìm được 0 trong 100 đơn bị trả. Luôn hỏi loại sai nào gây tổn thất.",
+      "“Vẽ biểu đồ là đã khai phá.” Biểu đồ có thể giúp phát hiện giả thuyết khi khám phá dữ liệu, hoặc truyền đạt mẫu sau đánh giá. Muốn gọi tên bước, cần biết người phân tích đang dùng biểu đồ để làm gì."
+    ],
+    [
+      "?",
+      "Trong 20 đơn dễ vỡ có 4 đơn bị trả. Vì sao cả 20% và 4% đều có thể là đáp án đúng?",
+      "Nếu đã biết đơn dễ vỡ, mẫu số là 20 đơn dễ vỡ. Nếu đã biết đơn bị trả, mẫu số là 100 đơn bị trả. Tử số cùng bằng 4. Còn tỷ lệ đồng thời dễ vỡ và bị trả trên toàn bộ đơn là 4/2.500 = 0,16%."
+    ],
+    [
+      "?",
+      "Tìm thấy 20% trên dữ liệu cũ rồi tính lại đúng 20% trên chính bảng ấy có xác nhận được mẫu không?",
+      "Phép tính lại giúp phát hiện lỗi tính toán. Nó chưa kiểm tra khả năng áp dụng ngoài dữ liệu dùng để phát hiện mẫu. Hãy cố định điều kiện lọc và dùng dữ liệu chưa tham gia lựa chọn mẫu."
+    ],
+    [
+      "Nguồn",
+      "1.KPDL - Gioi thieu (1).pdf · tr. 18, 22–23 · 01-course-introduction.pdf · tr. 7 · Book1-DataMining-ConceptsAndTechniques(3rdEd).pdf · tr. PDF 43–45, hình 1.4. Số liệu cửa hàng là ví dụ tự luyện."
+    ]
+  ],
+  "1.2": [
+    [
+      "Đọc vòng tròn bằng một quyết định cụ thể",
+      "Theo hình trang 9, dữ liệu ở tâm vì cả sáu pha đều cần đến nó. Vòng ngoài diễn tả việc tiếp tục học sau triển khai. Các mũi tên bên trong giúp xác định phải quay lại đâu khi phát hiện một giả định sai.",
+      "1 ↔ 2 · Hiểu nghiệp vụ và hiểu dữ liệu. Kho chỉ gọi được 50 khách mỗi ngày. Hãy xác định chi phí một lần gọi và giá trị của một đơn tránh được trả. Kiểm tra xem số điện thoại có sẵn trước giờ gọi, nhãn trả hàng có đủ thời gian quan sát và các chi nhánh có ghi nhận giống nhau không. Nếu khách thiếu số điện thoại, cần xác định lại nhóm có thể can thiệp.",
+      "3 ↔ 4 · Chuẩn bị và mô hình hóa. Kiểm tra tỷ lệ thiếu thuộc pha hiểu dữ liệu. Chọn quy tắc xử lý thiếu và tạo bảng đặc trưng thuộc pha chuẩn bị. Huấn luyện, so sánh các cấu hình thuộc mô hình hóa. Khi thuật toán yêu cầu mã hóa biến loại, quay lại chuẩn bị rồi huấn luyện lại.",
+      "5 → 6 · Đánh giá và triển khai. Đánh giá xem danh sách 50 đơn có đáp ứng mục tiêu chi phí và thời hạn hay chưa. Triển khai gồm giao danh sách, quy định ai xử lý, theo dõi hiệu quả và cách phản ứng khi dữ liệu thay đổi. Một báo cáo được dùng để ra quyết định cũng có thể là sản phẩm triển khai."
+    ],
+    [
+      "Phân biệt dự báo đúng với can thiệp có ích",
+      "Ví dụ tự luyện. Mỗi cuộc gọi tốn 4.000 đồng. Gọi 50 người tốn 200.000 đồng. Mỗi lần ngăn được một đơn trả tiết kiệm 50.000 đồng. Bốn đơn chỉ đủ hòa vốn. Cần ít nhất năm đơn thực sự tránh được để có lãi.",
+      "Nếu trong nhóm được chọn có 12 người vốn sẽ trả hàng, chưa thể ghi nhận tiết kiệm cho cả 12. Nếu cuộc gọi chỉ thay đổi quyết định của ba người, lợi ích ròng là 150.000 − 200.000 = −50.000 đồng. Muốn ước lượng tác động, có thể so với nhóm tương tự được chọn ngẫu nhiên để không gọi."
+    ],
+    [
+      "?",
+      "Mô hình xếp hạng tốt nhưng chạy xong lúc xe đã rời kho. Quay lại pha nào?",
+      "Nếu vừa phát hiện khi duyệt kết quả, ta đang ở pha đánh giá. Nếu đầu vào chỉ xuất hiện quá muộn, quay lại chuẩn bị hoặc đổi thời điểm ra quyết định ở pha nghiệp vụ. Nếu đầu vào đã sẵn sàng nhưng lịch chạy sai, sửa khâu triển khai. Phân biệt nơi phát hiện lỗi với nơi cần sửa."
+    ],
+    [
+      "Nguồn",
+      "01-course-introduction.pdf · tr. 8–15 · 1.KPDL - Gioi thieu (1).pdf · tr. 21–22. Ví dụ chi phí được dựng để luyện cách đánh giá."
+    ]
+  ],
+  "1.3": [
+    [
+      "Cùng một bảng khách hàng, năm yêu cầu khác nhau",
+      "Trang 18 liệt kê các dạng bài toán, còn trang 19 liệt kê lĩnh vực ứng dụng. “Chống gian lận” là mục tiêu. Để biết phải dùng phương pháp nào, hãy viết ra một dòng kết quả mà hệ thống phải trả về.",
+      "Phân lớp · Từ các giao dịch đã xác nhận gian lận hoặc hợp lệ, dự đoán nhãn cho giao dịch mới. Mô hình trả về xác suất 0,83 vẫn có thể là bộ phân lớp. Con số ấy mô tả mức tin vào một lớp.",
+      "Hồi quy · Dự đoán số tiền tổn thất. Sai 10.000 đồng gần đáp án hơn sai một triệu đồng. Nếu chuyển mục tiêu thành ba mức thấp, vừa, cao đã định trước, ta đổi sang dự đoán nhãn có thứ tự.",
+      "Phân cụm · Tìm nhóm khách có kiểu chi tiêu gần nhau mà chưa có nhãn nhóm mẫu. Yêu cầu tìm ba nhóm chỉ quy định số cụm. Đổi tên cụm 1 thành 3 và ngược lại vẫn có thể giữ nguyên cách chia.",
+      "Luật kết hợp · Tìm những dịch vụ thường được mua cùng nhau. Đầu ra là quan hệ giữa các mục trên nhiều giao dịch. Mũi tên X → Y trong luật không cho biết X được mua trước Y.",
+      "Phát hiện ngoại lai · Tìm giao dịch khác thường so với lịch sử của khách. Một giao dịch lớn có thể bình thường với doanh nghiệp và bất thường với sinh viên. Điểm bất thường cao là lý do kiểm tra, chưa xác nhận gian lận."
+    ],
+    [
+      "Thử đổi mục tiêu mà giữ nguyên dữ liệu",
+      "Vẫn với lịch sử giao dịch, hãy thử đặt hai câu hỏi. “Khách có chi quá 5 triệu tháng tới không?” cần một nhãn có hoặc không. “Khách sẽ chi bao nhiêu tháng tới?” cần một con số. Dù cùng dùng cột doanh số để tạo đáp án, hai mô hình học hai đại lượng khác nhau.",
+      "Giả sử số thật là 5,1 triệu. Hai dự báo 4,9 và 5,3 triệu có cùng sai số tuyệt đối 0,2 triệu, nhưng chỉ dự báo thứ hai đứng đúng phía của ngưỡng. Vì thế cần chọn cách đánh giá phù hợp với quyết định cuối cùng."
+    ],
+    [
+      "?",
+      "Một nhóm tạo ba cụm rồi huấn luyện cây để gán khách mới vào một trong ba cụm. Đây là phân lớp hay phân cụm?",
+      "Có hai tác vụ. Bước đầu khám phá cấu trúc bằng phân cụm. Bước sau học từ nhãn do bước đầu tạo nên là phân lớp theo nhãn thay thế. Độ chính xác cao của cây chỉ cho thấy cây bắt chước tốt cách gán cụm, chưa chứng minh ba nhóm hữu ích."
+    ],
+    [
+      "Nguồn",
+      "01-course-introduction.pdf · tr. 18–19 · 1.KPDL - Gioi thieu (1).pdf · tr. 22. Các yêu cầu trên cùng bảng là tình huống tự luyện."
+    ]
+  ],
+  "1.4": [
+    [
+      "Thử dựng lại hóa đơn từ đồ thị",
+      "Xét ba đơn. D1 của An có Trà và Bánh, D2 của An chỉ có Trà, D3 của Bình chỉ có Trà. Khi mỗi dòng lưu một cặp đơn–món, ta có bốn dòng, ba đơn, hai khách và hai mặt hàng. Hãy chọn đơn vị cần đếm trước khi đặt mẫu số.",
+      "Theo dòng, Trà chiếm 3/4. Theo đơn, Trà có mặt trong 3/3. Theo khách, 2/2 khách từng mua Trà. Cả ba tỷ lệ đều mô tả đúng dữ liệu. Chỉ 3/3 đo support của Trà khi mỗi giao dịch là một đơn.",
+      "Ở hình chỉ ghi có mua, An nối với hai món. Hai lần mua Trà chồng lên một cạnh. Ở hình có trọng số, cạnh An–Trà mang số 2. Tổng trọng số quanh An bằng 3 vì D1 đóng góp hai lần, mỗi món một lần. Bậc của An trong đồ thị đơn vẫn là 2."
+    ],
+    [
+      "Thông tin nào đã mất khi gộp?",
+      "Thử một lịch sử khác. An mua Trà ở D1 và D2, rồi mua riêng Bánh ở D4. Mọi cạnh và trọng số khách–món đều giữ nguyên, nhưng lần này Trà và Bánh không nằm chung đơn nào. Đây là phản ví dụ cho suy luận rằng hai cạnh chung khách bảo đảm đồng xuất hiện trong một giỏ.",
+      "Muốn phục dựng giỏ, giữ mã đơn hoặc dùng đồ thị đơn–món. Muốn xét mua trước hay sau, giữ thời gian và quy tắc xử lý các giao dịch cùng thời điểm. Muốn tính số sản phẩm, lưu số lượng riêng vì một dòng có thể ghi nhiều hộp Trà."
+    ],
+    [
+      "?",
+      "Nếu D1 chứa hai hộp Trà thay vì một, support của Trà theo đơn có tăng không?",
+      "Không. D1 vẫn đóng góp một lần vào số giỏ chứa Trà. Số hộp bán tăng, còn số giao dịch và tập món phân biệt trong D1 giữ nguyên."
+    ],
+    [
+      "Nguồn",
+      "2. Hieu du lieu (2).pdf · tr. 34–46, đặc biệt tr. 45 về nút, cạnh và thuộc tính. D1–D4 là ví dụ minh họa của bài học."
+    ]
+  ],
+  "1.5": [
+    [
+      "Giải lại ví dụ games và videos ở trang 64",
+      "Trong 10.000 giao dịch, 6.000 có games, 7.500 có videos và 4.000 có cả hai. Từ phần giao suy ra 2.000 giỏ chỉ có games, 3.500 chỉ có videos và 500 không có món nào trong hai món. Tổng bốn vùng phải bằng 10.000.",
+      "Support của luật games → videos bằng 4.000/10.000 = 40%. Confidence bằng 4.000/6.000 ≈ 66,67%. Với ngưỡng lần lượt 30% và 60%, luật vượt cả hai yêu cầu. Đến đây mới trả lời được luật có đạt ngưỡng hay không.",
+      "Trong toàn bộ giỏ, tỷ lệ có videos là 75%. Nếu hai biến độc lập, ta kỳ vọng 6.000 × 0,75 = 4.500 giỏ có cả hai. Quan sát chỉ có 4.000. Lift = 4.000/4.500 ≈ 0,889. Trong dữ liệu này, biết giỏ có games làm xác suất quan sát videos thấp hơn mức nền khoảng 8,33 điểm phần trăm."
+    ],
+    [
+      "Đổi chiều luật để thấy đại lượng nào phụ thuộc mẫu số",
+      "Với videos → games, phần giao vẫn là 4.000 nhưng confidence đổi thành 4.000/7.500 ≈ 53,33%, dưới ngưỡng 60%. Support giữ nguyên. Lift cũng giữ nguyên vì tích hai xác suất ở mẫu số không đổi khi hoán vị.",
+      "Lift dưới 1 cho thấy liên hệ âm trong bảng đang xét. Chưa thể kết luận bán games làm giảm doanh số videos. Có thể các nhóm khách có sở thích khác nhau. Muốn quyết định gợi ý sản phẩm còn cần xem lợi nhuận, chi phí và kết quả thử nghiệm."
+    ],
+    [
+      "?",
+      "Nếu hạ MinConf xuống 50%, quan hệ giữa hai món có mạnh lên không?",
+      "Cả hai chiều đều qua ngưỡng mới. Các giỏ không thay đổi nên support, confidence và lift của từng luật vẫn giữ nguyên. Ngưỡng chỉ quyết định luật nào được giữ lại."
+    ],
+    [
+      "Nguồn",
+      "4. Luat ket hop (1).pdf · tr. 64–68. Số đếm và hai ngưỡng lấy từ tr. 64. Bảng bốn vùng, chiều ngược và phép thay ngưỡng là phần giải thêm."
+    ]
+  ],
+  "1.6": [
+    [
+      "Trước khi chia tập, hãy xác định điều gì phải mới",
+      "Slide phân lớp trang 133–135 giới thiệu holdout, k-fold và phân tầng. Trong k-fold, mỗi lượt dành một phần để đánh giá và học trên các phần còn lại. Phân tầng cố giữ tỷ lệ lớp gần nhau. Cả hai mô tả này tự chúng chưa yêu cầu các dòng cùng khách phải đi cùng nhau.",
+      "Giả sử A có 4 đơn, B có 2, C và D mỗi người có 1. Nếu rút ngẫu nhiên từng đơn, mô hình có thể đã thấy địa chỉ hoặc thói quen của A khi được hỏi về một đơn khác của A. Điểm số lúc đó có thể quá lạc quan cho mục tiêu tiếp nhận khách hoàn toàn mới. Xóa cột mã khách vẫn có thể để lại những dấu hiệu nhận dạng gián tiếp."
+    ],
+    [
+      "Mở rộng từ k-fold sang GroupKFold",
+      "Dùng mã khách làm nhóm. Với hai phần, một cách chia hợp lệ là để cả 4 đơn A ở phần thứ nhất và 4 đơn B, C, D ở phần thứ hai. Lượt đầu học từ B, C, D và đánh giá trên A. Lượt sau đảo vai trò. Trong từng lượt, giao hai tập mã khách phải rỗng.",
+      "Hai phần cùng có bốn đơn nhưng số khách là một và ba. Nếu A chiếm hầu hết đơn bị trả, tỷ lệ lớp có thể lệch mạnh. Giữ nhóm nguyên vẹn, cân bằng số dòng và cân bằng nhãn là ba mục tiêu riêng. Với bốn khách, không thể tạo năm phần kiểm tra khác rỗng mà mỗi khách chỉ thuộc một phần.",
+      "Đừng tính trung bình điền thiếu, tham số chuẩn hóa hay chọn biến trên cả tám dòng trước khi chia. Trong từng lượt, học các tham số đó từ phần huấn luyện rồi áp dụng nguyên trạng cho phần đánh giá. Nếu dùng kết quả nhiều lượt để chọn mô hình, cần dữ liệu đánh giá cuối độc lập để báo cáo hiệu năng."
+    ],
+    [
+      "Khi nào phải chia theo thời gian?",
+      "Nếu mục tiêu là dự đoán đơn tháng sau của khách hiện có, quá khứ của chính khách đó là thông tin hợp lệ. Hãy học trên các đơn trước mốc dự báo có nhãn đã hoàn tất và đánh giá trên giai đoạn sau. Khi tạo đặc trưng cho từng đơn, chỉ dùng lịch sử có tại thời điểm dự báo. Chia theo nhóm đơn thuần vẫn có thể đưa tương lai vào quá khứ."
+    ],
+    [
+      "?",
+      "Hai phần đều có 50% đơn trả. Có đủ để kết luận không rò rỉ khách không?",
+      "Chưa đủ. Một khách có thể góp một đơn trả và một đơn không trả ở cả hai phía. Hãy đối chiếu tập mã khách, mốc thời gian và nơi học tham số tiền xử lý. Tỷ lệ nhãn chỉ kiểm tra phân bố lớp."
+    ],
+    [
+      "Nguồn",
+      "04-data-classification.pdf · tr. 132–137 về các cách chia tập. GroupKFold, chia theo thời gian và ví dụ A–D là phần vận dụng mở rộng. Các trang này không nêu trực tiếp GroupKFold."
+    ]
+  ]
+}

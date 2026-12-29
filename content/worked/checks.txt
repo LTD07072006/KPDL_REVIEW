@@ -1,0 +1,59 @@
+1.1|Nhân ngược 9 × 6 = 54 phút. Nếu dời khách chờ 30 phút xuống 12 phút, tổng giảm 18 và trung bình giảm 18/6 = 3 phút. Đổi thứ tự khách không ảnh hưởng.
+1.2|Khai triển bảng thành 4, 4, 7, 7, 7, 10. Có sáu người, không phải ba. Tổng độ lệch quanh 6,5 bằng 2×(−2,5) + 3×0,5 + 3,5 = 0.
+1.3|Hai vị trí giữa của dãy tăng là 4 và 6, nên 5 vẫn là trung vị dù chẳng ai chờ đúng 5 phút. Xóa 30 làm thay đổi số vị trí giữa, khác với thay 30 bằng 300.
+1.4|A và B cùng xuất hiện ba lần, C một lần. Đổi tên các mức thành ba màu vẫn giữ hai mốt. Chỉ thứ tự xuất hiện đầu tiên không đủ phá hòa.
+1.5|Đo hai quãng từ 16 tới 2 và 30. Cả hai đều bằng 14. Nếu thay 30 bằng 32, midrange tăng 1, trong khi trung bình sáu số chỉ tăng 2/6.
+1.6|Thay ngược vào dữ kiện ban đầu. (4 + 7 + 10 + 11)/4 = 8. Nếu có hai lượt chưa biết, trung bình chung thường chỉ đủ xác định tổng hai lượt.
+2.1|Trên trục số, đi từ −3 đến 0 mất 3 đơn vị rồi tới 7 mất thêm 7. Cộng cùng một hằng số cho mọi số đo không làm đổi độ dài đoạn này.
+2.2|Có 5/8 = 62,5% quan sát nhỏ hơn 12 và 6/8 = 75% không vượt 12. Đây là giá trị đầu tiên có tần suất tích lũy đạt 70%. Không làm tròn 5,6 xuống.
+2.3|Ghi rõ sáu giá trị trong mỗi nửa. Hai cặp giữa là (47,50) và (62,70). Dùng 215 làm Q₃ sẽ biến cực đại thành phân vị 75%.
+2.4|Hàng rào là 48,5 − 26,25 = 22,25 và 66 + 26,25 = 92,25. Không vẽ râu tới 92,25 vì không có quan sát ở đó. Hai điểm cao hơn phải được đánh dấu riêng.
+2.5|Chỉ số bắt đầu từ 0 là 0,6 × 3 = 1,8. Kết quả nội suy phải ở giữa 8 và 10, gần 10 hơn. Lower lấy giá trị tại chỉ số 1, không lấy phần nguyên của 9,6.
+3.1|Cộng 10 vào mọi điểm Y rồi trừ trung bình mới. Các độ lệch Y không đổi nên r vẫn bằng 0,7. Nếu một cột hằng, mẫu số bằng 0 và r chưa xác định.
+3.2|Hai người đổi chỗ liền nhau tạo hai độ lệch hạng +1 và −1. Tổng bình phương bằng 2 dù tổng có dấu bằng 0. Đảo chiều xếp hạng chỉ một cột sẽ đổi dấu hệ số.
+3.3|Cặp đồng hạng nhận 2,5 và 2,5. Tổng hạng mỗi cột vẫn bằng 10. Tách tùy ý thành 2 và 3 sẽ làm kết quả phụ thuộc thứ tự dòng dữ liệu.
+3.4|Với một bậc tự do, 6,25 vượt mốc xấp xỉ 3,841 ở mức 5%. Kết luận về sự phụ thuộc thống kê không xác nhận việc đổi hình thức học sẽ gây ra thay đổi điểm.
+3.5|Kiểm tra tỷ lệ cột B trong toàn bảng là 48/120 = 0,4. Khi giả định độc lập, hàng A cũng có tỷ lệ kỳ vọng 0,4 nên 30 × 0,4 = 12. Số quan sát thực tế có thể khác.
+4.1|Ngày thứ ba nằm trong nhóm A. Giá trị lớn 50 thuộc nhóm B có thể kéo trung bình chung lên nhưng không ảnh hưởng trung bình nhóm A. Với dự báo theo thời gian, cần loại thêm dữ liệu chưa có lúc dự báo.
+4.2|Tại x = 5, phần dư có dấu là 20 − 13 = 7. Giá trị 13 từ mô hình và độ lệch 7 trả lời hai câu hỏi khác nhau. Trước khi thay dữ liệu thật, kiểm tra quy tắc của đề.
+4.3|Điểm 2 có ba láng giềng tính cả chính nó. Điểm 1 và 3 thiếu số lượng để làm lõi nhưng tiếp xúc với lõi 2. Điểm 9 mới là điểm bị bỏ lại.
+4.4|Đổi 25 ở tập kiểm tra thành 250. Nếu số điền thay đổi, bạn đã dùng thông tin ngoài tập học. Sau khi điền 5 vào tập học, trung bình vẫn bằng 5 dù độ phân tán đã đổi.
+5.1|Bỏ một cột màu khỏi 5 cột ban đầu rồi ghép 3 cột chỉ báo. Kiểm tra tổng các bit màu của một dòng hợp lệ bằng 1. Giữ nguyên cột màu cũ sẽ đếm thừa.
+5.2|Tổng tần suất tương đối phải bằng 1 vì cả bốn lượt từ đều thuộc từ vựng. Từ “học” xuất hiện hai lần nhưng chỉ có một tọa độ. Không xóa tọa độ của “lớp”.
+5.3|Cộng số phần tử của từng cách đều được 9. Một thùng rỗng hoàn toàn hợp lệ khi cố định độ rộng. Đếm trùng phần tử tại mép sẽ khiến tổng vượt 9.
+5.4|Bốn mép 2, 8, 32, 128 có cùng tỷ số 4 giữa hai mép liên tiếp. Ở thang gốc, các hiệu không bằng nhau. Nếu x bằng 32 thì xét dấu đóng mở trước khi chọn thùng.
+5.5|Khi tâm đã là 2 và 9, đường chia nằm ở 5,5. Gán lại vẫn cho ba điểm bên trái và hai điểm bên phải. Đó là cách xác nhận nhãn đã ổn định.
+5.6|Ba trung bình −1, 0, 1 phải cho đúng ba ký hiệu. Đảo thứ tự ba cửa sổ cho chuỗi cba dù tập giá trị không đổi. Vì vậy không sắp tăng như khi chia thùng số liệu.
+5.7|Trong thùng 10, 13, 16, số 13 cách đều hai biên. Đổi quy tắc phá hòa chỉ có thể tác động tới 13. Làm mịn theo trung bình sẽ thay cả ba phần tử bằng 13.
+5.8|20 đi được 1/4 quãng từ 10 đến 50. Trên đoạn mới dài 2, đi từ −1 thêm 1/2 được −0,5. Hai đầu mút phải ánh xạ đúng về −1 và 1.
+5.9|Ba điểm z theo độ lệch chuẩn mẫu là −1, 0, 1. Tổng bằng 0, tổng bình phương bằng n − 1 = 2. Dùng mẫu số n ở bước phương sai sẽ không đạt kiểm tra thứ hai.
+5.10|Thử j nhỏ hơn một đơn vị. Với j = 2, trị tuyệt đối lớn nhất bằng 1, chưa nhỏ hơn 1. j = 3 vừa đạt yêu cầu vừa là số nguyên nhỏ nhất thỏa mãn.
+5.11|Đổi ngược 62 theo chiều thuận. (62 − 20)/60 = 0,7 nên −1 + 2 × 0,7 = 0,4. Lấy 0,4 làm tỷ lệ sẽ bỏ qua gốc −1.
+6.1|Độ lệch tuyệt đối là 3, 4, 0. Kiểm tra 4 ≤ ∛91 ≤ 5 ≤ 7 theo thứ tự L∞, L₃, L₂, L₁. Lấy căn bậc hai sau khi nâng lũy thừa ba sẽ phá thứ tự này.
+6.2|Cả hai vectơ có độ dài 5 nhưng chỉ trùng phần đóng góp ở tọa độ cuối. Tích vô hướng là 16. Tổng độ tương tự và khoảng cách theo quy ước 1 − cosine phải bằng 1.
+6.3|Có hai lần cùng 1, hai lần lệch và hai lần cùng 0. Jaccard bỏ hai cột cùng 0, Hamming đếm hai lần lệch. Nối thêm cột cùng 0 chỉ làm đổi Hamming chuẩn hóa.
+6.4|Giữ nguyên tên địa bàn nhưng đổi mã số của chúng. Kết quả phải giữ nguyên. Khi cột bị thiếu, bỏ trọng số tương ứng ở cả tử lẫn mẫu trước khi chia.
+6.5|Hai số đếm cùng tổng 4 nên xác suất là (0,5, 0,5) và (0,25, 0,75). Trọng số luôn lấy từ phân phối đứng trước ký hiệu ∥. Giữ các số gốc đến phép chia cuối.
+6.6|Chênh độ dài cho cận dưới 1. Chèn b ở đầu chuỗi nguồn đạt đúng cận dưới nên đã tối ưu. Không cần thử mọi chuỗi phép sửa để xác nhận đáp án.
+6.7|Bốn cặp chéo có độ dài 3, 5, 5, 3. Trung bình bằng 4. Hai tâm nằm cùng độ cao nên cách nhau 3. Khoảng cách tâm trùng single trong ví dụ này chỉ là trùng hợp.
+6.8|Cụm mới có ba điểm, cách 10 lần lượt 10, 8, 6. Lấy trung bình trực tiếp được 8. Nếu cập nhật bằng bảng cũ, phải cho A trọng số gấp đôi B vì A có hai điểm.
+6.9|Hai đầu 0 và 10 xác định đường kính 10. Tâm trung bình là 4, lệch khỏi trung điểm 5 nên khoảng cách xa nhất tới tâm là 6. Không tự chia đường kính cho 2.
+6.10|Dùng công thức Ward để đối chiếu. Hai tâm 1 và 10 cách nhau 9, hệ số kích thước là 2×1/(2+1). Tích (2/3)×9² = 54 là phần tăng, không phải SSE mới.
+6.11|Thử giao 5 thì hợp có 7 + 8 − 5 = 10 món. Tỷ số 5/10 đúng bằng 1/2 và giao không vượt kích thước danh sách ngắn hơn.
+7.1|Điểm ngoài cụm gần nhất là 5 nhưng cả cụm C còn có 15. Trung bình đến C bằng (3 + 13)/2 = 8, lớn hơn 6 đến B. Chọn theo một điểm gần nhất sẽ sai b.
+7.2|Hai đầu 0 và 10 có cùng hệ số 7/9. Hai điểm trong 2 và 8 cùng đạt 5/7. Đối xứng này giúp phát hiện lỗi khi tính lại bốn dòng.
+7.3|Từ F₁ = 0,75 hãy kiểm tra nó nằm giữa P và R. Accuracy cao hơn nhiều vì còn tính thư thường được phân loại đúng. F₁ lớp thư rác không có TN trong công thức.
+7.4|Bảy dự báo sai tạo bảy FP và bảy FN khi tổng hợp đủ các lớp. Mỗi lỗi ghi một lần ở lớp dự báo và một lần ở lớp thật. Không trừ 14 lỗi khỏi 20 mẫu.
+7.5|F₁ của B và C đều bằng 0,5 dù P và R khác nhau. Tính trung bình ba F₁ được 0,6. Tính F₁ từ hai trung bình P và R cho một đại lượng khác.
+7.6|Đối chiếu ba ràng buộc. Tổng bốn ô bằng 100, TP + FN = 30, TP + FP = 40. Đổi chỗ FP và FN vẫn giữ tổng nhưng đảo P và R.
+8.1|Với hai lớp, Gini = 2p(1−p) nên 2×0,2×0,8 = 0,32. Đổi tên hai lớp không làm đổi độ hỗn tạp. Entropy cơ số 2 của nút này phải nhỏ hơn 1 bit.
+8.2|Cộng phần còn lại 0,20 với phần giảm 0,30 phải trở về Gini cha 0,50. Chọn phần còn lại nhỏ nhất tương đương chọn mức giảm lớn nhất khi đang xét cùng một nút.
+8.3|Nút cha có entropy 1 bit. Sau chia theo A còn khoảng 0,451 bit, theo B còn 0,811 bit. Chọn giá trị nhỏ hơn ở đây phải khớp với lựa chọn IG lớn hơn.
+8.4|Với B chia đều 4 và 4, SplitInfo = 1 nên Gain Ratio bằng IG. Với A chia 3 và 5, tính SplitInfo trên tỷ lệ kích thước nhánh, không dùng tỷ lệ mua của từng nhánh.
+8.5|Thử x = 5 ngay trên ngưỡng để chốt nhánh trái. Hai ngưỡng khác nhau có thể chia giống nhau trên tập học nhưng dự báo khác nhau cho một điểm mới nằm giữa hai ngưỡng.
+8.6|Đi lần lượt qua các điều kiện tới đúng một lá. Khi tính lỗi toàn cây, cộng số mẫu thiểu số bị đoán sai trong mọi lá rồi mới chia 8. Không lấy trung bình đều tỷ lệ lỗi ở từng lá.
+8.7|Độ giảm trong nút bằng 0,18. Nút chỉ chứa 1/5 dữ liệu nên mức giảm trên toàn tập bằng 0,036. So sánh trực tiếp 0,18 với ngưỡng toàn cây sẽ cho quyết định ngược.
+9.1|Hai hậu nghiệm 3/7 và 4/7 cộng thành 1. Chọn lớp có điểm lớn nhất có thể bỏ mẫu số chung, nhưng khi đề hỏi xác suất mua phải chuẩn hóa cả hai điểm.
+9.2|Kiểm tra tổng xác suất có điều kiện của một thuộc tính trong một lớp bằng 1 sau làm trơn. Thu nhập có ba mức, thẻ có hai mức, nên phần cộng vào hai mẫu số khác nhau.
+9.3|Hai lớp có cùng prior và phương sai. x = 6 cách tâm A một đơn vị và tâm B ba đơn vị. Tỷ số mật độ bằng exp((9 − 1)/2) = exp(4), nên A phải chiếm gần hết xác suất.
+9.4|P(A|x) = 2/3 tương ứng tỷ số A so với B bằng 2. Tỷ số ban đầu là 1/3, vậy tích các tỷ số likelihood phải bằng 6 để đảo thứ tự ưu tiên.

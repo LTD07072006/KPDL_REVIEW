@@ -14,15 +14,18 @@ def read(name):
 
 def guides(data):
     names = {i: name for i, name in enumerate(data['files'])}
-    names.update({18:'04-data-classification', 19:'07-data-clustering',
+    names.update({23:'09-recommender-systems', 18:'04-data-classification', 19:'07-data-clustering',
                   22:'06-distance-and-similarity', 24:'01-course-introduction'})
     lessons, figures = {}, {}
     for line in read('lessons.txt').splitlines():
         key, ref, idea, example = line.split('|')
-        doc, pages = ref.split('/')
+        sources = []
+        for part in ref.split(' + '):
+            doc, pages = part.split('/')
+            sources.append(f'{names[int(doc)]}.pdf · tr. {pages}')
         if key in lessons or not idea or not example:
             raise ValueError(key)
-        lessons[key] = [f'{names[int(doc)]}.pdf · tr. {pages}', idea, example]
+        lessons[key] = ['\n'.join(sources), idea, example]
     for line in read('figures.txt').splitlines():
         key, title, step, result = line.split('|')
         rows = figures.setdefault(key, [])
@@ -35,6 +38,25 @@ def guides(data):
             k:len(v) for k,v in data['thFigs'].items()}:
         raise ValueError('Incomplete coverage')
     return lessons, figures
+
+
+def readings(lessons):
+    result = {}
+    for name in ('intro', 'foundation', 'models', 'applications', 'supplement'):
+        for key, rows in json.loads(read(name + '.json')).items():
+            if key in result or len(rows) < 4 or rows[-1][0] != 'Nguồn':
+                raise ValueError(f'Invalid reading {key}')
+            for row in rows:
+                if len(row) < 2 or not all(isinstance(x, str) and x.strip() for x in row):
+                    raise ValueError(f'Empty reading content {key}')
+                if row[0] == '?' and len(row) != 3:
+                    raise ValueError(f'Incomplete recall prompt {key}')
+            if not any(row[0] == '?' for row in rows):
+                raise ValueError(f'Missing recall prompt {key}')
+            result[key] = rows
+    if result.keys() != lessons.keys():
+        raise ValueError(f'Unexpected lesson coverage {result.keys() ^ lessons.keys()}')
+    return result
 
 
 def build():
@@ -50,8 +72,8 @@ def build():
     data = base.extract(site/'index.html')
     src = (site/'index.html').read_text(encoding='utf8')
     notes = guides(data)
-    payload = json.dumps(notes, ensure_ascii=False, separators=(',',':')).replace('</','<\\/')
-    js = 'const [lessons21,figures21]='+payload+'\n'+read('guide.js')
+    payload = json.dumps((*notes, readings(notes[0])), ensure_ascii=False, separators=(',',':')).replace('</','<\\/')
+    js = 'const [lessons21,figures21,readingNotes]='+payload+'\n'+read('guide.js')+'\n'+read('intro.js')
     practice = [line.split('|') for line in read('practice.txt').splitlines()]
     if len(practice) != 24 or any(k not in notes[0] for k,_ in practice):
         raise ValueError('Practice links')
@@ -71,8 +93,10 @@ def build():
  box.innerHTML=thPicture(id,index)
  box.querySelector('.thSwitch [aria-pressed="true"]')?.focus({preventScroll:true})"""),
         ("+u.body.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>'",
-         "+u.body.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>'+lesson21(id)"),
-        ("u.change,...(thFigs[id]||[])", "u.change,...lessons21[id],...(figures21[id]||[]).flat(),...(thFigs[id]||[])"),
+         "+u.body.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>'+lesson21(id)+lessonReading(id)"),
+        ("const sources=u.refs.map(([j,b])=>'<li>'+esc(files[j])+'.pdf · <b>tr. '+esc(b)+'</b></li>').join('')",
+         r"const sources=lessons21[id][0].split('\n').map(ref=>'<li>'+esc(ref)+'</li>').join('')"),
+        ("u.change,...(thFigs[id]||[])", "u.change,...lessons21[id],...(readingNotes[id]||[]).flat(),...(figures21[id]||[]).flat(),...(thFigs[id]||[])"),
     ]:
         src = base.replace(src,old,new)
     for name in base.PAGES:

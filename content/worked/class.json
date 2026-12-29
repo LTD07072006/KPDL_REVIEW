@@ -1,0 +1,728 @@
+[
+  {
+    "group": 7,
+    "title": "Silhouette của một điểm",
+    "goal": "Đọc khoảng cách từ một điểm đến nhiều cụm và nhận ra khi nào điểm nằm lệch về cụm khác.",
+    "lesson": "5.7",
+    "source": "07-data-clustering.pdf · tr. 126–127",
+    "problem": "Điểm x đang ở A. Bảng cho khoảng cách từ x đến từng điểm. Tính s(x), giải thích dấu và xác định cụm cạnh tranh gần nhất theo silhouette.",
+    "table": [
+      [
+        "Cụm",
+        "Điểm",
+        "Khoảng cách từ x"
+      ],
+      [
+        "A",
+        "x, a₁, a₂",
+        "0, 2, 6"
+      ],
+      [
+        "B",
+        "b₁, b₂",
+        "1, 9"
+      ],
+      [
+        "C",
+        "c₁, c₂, c₃",
+        "2, 3, 4"
+      ]
+    ],
+    "steps": [
+      [
+        "Tính độ xa trong cụm a(x)",
+        "Bỏ x khỏi tập điểm cùng cụm trước khi lấy trung bình. Tự so x với chính nó sẽ làm cụm có vẻ chặt hơn.",
+        "A có ba điểm nhưng chỉ hai bạn cùng cụm. a(x) = (2 + 6)/2 = 4."
+      ],
+      [
+        "Tính riêng trung bình của mỗi cụm khác",
+        "Mỗi cụm là một phương án cạnh tranh. Phải xét mọi thành viên của cụm đó trước khi so hai phương án.",
+        "Với B, trung bình là (1 + 9)/2 = 5. Với C, trung bình là (2 + 3 + 4)/3 = 3."
+      ],
+      [
+        "Chọn b(x) nhỏ nhất",
+        "Chọn giá trị nhỏ nhất trong các trung bình vừa tính. Cụm chứa một láng giềng rất gần chưa chắc gần xét trên toàn cụm.",
+        "b(x) = min(5, 3) = 3, ứng với C dù b₁ gần x nhất."
+      ],
+      [
+        "Chuẩn hóa độ chênh",
+        "s(x) = [b(x) − a(x)] / max{a(x), b(x)}. Mẫu số là giá trị lớn hơn để kết quả có độ lớn không quá 1.",
+        "s(x) = (3 − 4)/4 = −0,25. Trung bình x gần C hơn các điểm khác trong A."
+      ]
+    ],
+    "answer": "b(x) = 3, s(x) = −0,25. Nên xem lại cách gán x. Muốn biết đổi cụm có cải thiện toàn bộ phân hoạch, cần tính lại cả các điểm bị ảnh hưởng.",
+    "traps": [
+      [
+        "Dùng 1 làm b(x)",
+        "Đó là khoảng cách tới một điểm của B. Phải tính trung bình rồi mới lấy min."
+      ],
+      [
+        "Quên loại chính x",
+        "Chia 8 cho 3 làm a(x) nhỏ hơn 3 và đảo cả dấu silhouette."
+      ],
+      [
+        "Tự gán điểm đơn độc s = 1",
+        "Nếu cụm chỉ có một phần tử, mẫu số của a bằng 0. Nêu quy ước của đề, thường đặt s = 0 cho trường hợp này."
+      ]
+    ],
+    "check": "Ở đây b < a nên s phải âm. Nếu đổi mọi khoảng cách sang đơn vị gấp 10 lần, cả tử và mẫu cùng nhân 10 nên s giữ nguyên.",
+    "quiz": [
+      "Giữ A và B, đổi các khoảng cách tới C thành 4, 5, 6. Tính s(x) dạng thập phân.",
+      0.2,
+      "Cả B và C đều có trung bình 5. Khi đó s(x) = (5 − 4)/5 = 0,2."
+    ]
+  },
+  {
+    "group": 7,
+    "title": "Silhouette trung bình của toàn bộ phân hoạch",
+    "goal": "Tính hệ số cho từng điểm rồi gộp đúng trọng số khi các cụm khác kích thước.",
+    "lesson": "5.7",
+    "source": "07-data-clustering.pdf · tr. 126–127",
+    "problem": "Cho năm điểm trên trục số, d(x,y) = |x − y|. Tính silhouette trung bình trên năm điểm, làm tròn kết quả cuối tới bốn chữ số thập phân.",
+    "table": [
+      [
+        "Cụm",
+        "Tọa độ",
+        "Số điểm"
+      ],
+      [
+        "A",
+        "0, 2",
+        "2"
+      ],
+      [
+        "B",
+        "7, 8, 9",
+        "3"
+      ]
+    ],
+    "steps": [
+      [
+        "Kẻ ba cột a, b, s cho mỗi điểm",
+        "Với mỗi x, a là trung bình khoảng cách tới các điểm cùng cụm trừ x. Chỉ có hai cụm nên b là trung bình tới mọi điểm ở cụm còn lại.",
+        "Với 0, a = 2, b = (7 + 8 + 9)/3 = 8. Với 2, a = 2, b = (5 + 6 + 7)/3 = 6."
+      ],
+      [
+        "Đổi vai trò hai cụm",
+        "Khi sang B, phải tính cả a và b từ điểm đang xét. Hai mẫu số bây giờ cùng bằng 2 nhưng là hai tập điểm khác nhau.",
+        "Với 7, a = (1 + 2)/2 = 1,5 và b = (7 + 5)/2 = 6. Với 8, a = 1 và b = 7. Với 9, a = 1,5 và b = 8."
+      ],
+      [
+        "Tính tỷ số từng dòng",
+        "Áp dụng s = (b − a)/max(a,b) trước khi cộng. Trong ví dụ, cả năm dòng đều có b lớn hơn a.",
+        "Theo thứ tự 0, 2, 7, 8, 9 nhận được 6/8 = 3/4, 4/6 = 2/3, 4,5/6 = 3/4, 6/7 và 6,5/8 = 13/16."
+      ],
+      [
+        "Gộp theo số điểm",
+        "Mỗi điểm đóng góp một lần. Nếu có sẵn trung bình từng cụm, nhân lại với kích thước cụm trước khi chia cho tổng số điểm.",
+        "S = (3/4 + 2/3 + 3/4 + 6/7 + 13/16)/5 ≈ 0,7672619."
+      ]
+    ],
+    "answer": "Silhouette trung bình ≈ 0,7673. Điểm 2 có hệ số thấp nhất dù vẫn dương.",
+    "traps": [
+      [
+        "Cho hai cụm trọng số 1/2",
+        "Kết quả xấp xỉ 0,7574 sẽ cho từng điểm trong cụm nhỏ trọng số lớn hơn. Đề yêu cầu trung bình theo điểm."
+      ],
+      [
+        "Lấy (b trung bình − a trung bình) chia cho một số chung",
+        "Mỗi điểm có thang khoảng cách riêng. Chuẩn hóa trước khi lấy trung bình."
+      ]
+    ],
+    "check": "Kết quả phải nằm giữa 2/3 và 6/7. Từng hệ số dương vì trong dữ liệu này mỗi điểm gần cụm mình hơn theo khoảng cách trung bình.",
+    "quiz": [
+      "Một phân hoạch khác có 2 điểm trung bình 0,3 và 3 điểm trung bình 0,8. Tính trung bình trên 5 điểm dạng thập phân.",
+      0.6,
+      "Tổng đóng góp là 2 × 0,3 + 3 × 0,8 = 3. Chia 5 được 0,6."
+    ]
+  },
+  {
+    "group": 7,
+    "title": "Precision, Recall và F của lớp dương",
+    "goal": "Xác định đúng FP và FN ngay cả khi hàng là dự đoán, rồi tính P, R, F₁ và Fβ.",
+    "lesson": "6.8",
+    "source": "04-data-classification.pdf · tr. 117–119, 122–123",
+    "problem": "Bộ lọc đánh dấu thư rác là dương. Hàng là dự đoán, cột là nhãn thật. Hãy tính Precision, Recall, F₁ và F₂ của lớp thư rác.",
+    "table": [
+      [
+        "Dự đoán",
+        "Thật rác",
+        "Thật thường"
+      ],
+      [
+        "Rác",
+        "12",
+        "8"
+      ],
+      [
+        "Thường",
+        "3",
+        "77"
+      ]
+    ],
+    "steps": [
+      [
+        "Viết bốn biến theo ý nghĩa",
+        "TP là thư rác bị bắt đúng, FP là thư thường bị chặn nhầm. FN là thư rác lọt qua, TN là thư thường được giữ.",
+        "TP = 12, FP = 8, FN = 3, TN = 77. Có 20 thư bị chặn trong khi chỉ 15 thư thực sự là rác."
+      ],
+      [
+        "Chọn mẫu số bằng câu hỏi",
+        "Trong số thư bị chặn, bao nhiêu là rác? Đó là Precision. Trong toàn bộ thư rác, bắt được bao nhiêu? Đó là Recall.",
+        "P = 12/(12 + 8) = 0,6. R = 12/(12 + 3) = 0,8."
+      ],
+      [
+        "Tính F₁",
+        "Trung bình điều hòa phạt sự thiếu cân bằng giữa hai chỉ số. Công thức theo số đếm tránh làm tròn P và R.",
+        "F₁ = 2PR/(P + R) = 2TP/(2TP + FP + FN) = 24/35 ≈ 0,6857."
+      ],
+      [
+        "Đổi trọng số nếu đề cho β",
+        "Fβ = (1 + β²)TP / [(1 + β²)TP + β²FN + FP]. Với β lớn hơn 1, bỏ sót bị phạt nặng hơn.",
+        "F₂ = 5 × 12/(5 × 12 + 4 × 3 + 8) = 60/80 = 0,75."
+      ]
+    ],
+    "answer": "P = 0,6, R = 0,8, F₁ ≈ 0,6857 và F₂ = 0,75. Khi đề chỉ ghi F, hãy nêu giả định dùng F₁ nếu không cho β.",
+    "traps": [
+      [
+        "Ghi FP chỉ dựa vào vị trí ô",
+        "Đọc cả tên hàng và tên cột. Chuyển vị ma trận mà giữ nguyên ý nghĩa nhãn không làm thay đổi P hay R."
+      ],
+      [
+        "Thay F₁ bằng (P + R)/2",
+        "Kết quả 0,7 là trung bình cộng. Dùng công thức điều hòa."
+      ],
+      [
+        "Đặt mọi tỷ số 0/0 bằng 0",
+        "Nếu không dự đoán dương thì P chưa xác định. Chỉ thay bằng 0 khi đề cho quy ước đó."
+      ],
+      [
+        "Chỉ dựa vào tên ký hiệu trên slide",
+        "Ở 7. Phan lop (3).pdf trang 21, ký hiệu và lời dẫn chưa khớp. Nhìn mẫu số. TP + FP đếm dự đoán dương, dùng cho precision. TP + FN đếm dương thật, dùng cho recall."
+      ]
+    ],
+    "check": "F₁ nằm giữa P và R, F₂ gần R hơn. Thêm các thư âm được dự đoán đúng chỉ thay TN nên không đổi ba chỉ số P, R, F₁.",
+    "quiz": [
+      "Nếu bắt đúng thêm 2 thư rác từng bị bỏ sót và không đổi các thư khác, F₁ mới bằng bao nhiêu? Làm tròn 4 chữ số thập phân.",
+      0.7568,
+      "TP = 14 và FN = 1, FP vẫn bằng 8. F₁ = 28/(28 + 8 + 1) = 28/37 ≈ 0,7568."
+    ],
+    "decimals": 4
+  },
+  {
+    "group": 7,
+    "title": "Phân lớp nhiều lớp và trung bình micro, macro",
+    "goal": "Lập P, R, F₁ cho từng lớp rồi gộp theo số lượt dự đoán hoặc theo số lớp.",
+    "lesson": "6.8",
+    "source": "04-data-classification.pdf · tr. 113–121",
+    "problem": "Mỗi mẫu có đúng một nhãn thật và một nhãn dự đoán. Hàng là lớp thật, cột là lớp dự đoán. Tính P, R, F₁ cho A, B, C và cả micro, macro trên đủ ba lớp. Macro-F₁ ở đây là trung bình F₁ từng lớp.",
+    "table": [
+      [
+        "Thật / đoán",
+        "A",
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "6",
+        "1",
+        "1"
+      ],
+      [
+        "B",
+        "2",
+        "2",
+        "0"
+      ],
+      [
+        "C",
+        "1",
+        "0",
+        "1"
+      ]
+    ],
+    "steps": [
+      [
+        "Tính hai bộ tổng",
+        "Mỗi lần xét lớp i là dương, gộp tất cả lớp còn lại thành âm. Đường chéo cho TPᵢ, tổng hàng nᵢ là số thật, tổng cột mᵢ là số dự đoán.",
+        "Theo A, B, C, ta có n = (8, 4, 2), m = (9, 3, 2), TP = (6, 2, 1). Lấy m − TP được FP = (3, 1, 1), lấy n − TP được FN = (2, 2, 1)."
+      ],
+      [
+        "Chia riêng cho từng lớp",
+        "Pᵢ = TPᵢ/mᵢ, Rᵢ = TPᵢ/nᵢ, F₁ᵢ = 2TPᵢ/(mᵢ + nᵢ). Ghi đúng thứ tự P, R, F₁ trên mỗi dòng.",
+        "A có (6/9, 6/8, 12/17). B có (2/3, 2/4, 4/7). C có (1/2, 1/2, 1/2)."
+      ],
+      [
+        "Micro gộp số đếm trước khi chia",
+        "Cộng TP, FP, FN qua tất cả lớp. Mỗi lỗi là một FP của lớp đoán và một FN của lớp thật.",
+        "Tổng TP = 9, FP = FN = 5. Micro-P = micro-R = 9/14. Micro-F₁ = 18/(18 + 5 + 5) = 9/14 ≈ 0,6429."
+      ],
+      [
+        "Macro tính từng chỉ số trước khi lấy trung bình",
+        "Ba lớp có trọng số bằng nhau, kể cả lớp C chỉ có hai mẫu. Giữ phân số đến cuối.",
+        "Macro-P = (2/3 + 2/3 + 1/2)/3 ≈ 0,6111. Macro-R = (3/4 + 1/2 + 1/2)/3 ≈ 0,5833. Macro-F₁ = (12/17 + 4/7 + 1/2)/3 ≈ 0,5924."
+      ]
+    ],
+    "answer": "Micro-P, R, F₁ đều ≈ 0,6429. Macro-P ≈ 0,6111, macro-R ≈ 0,5833, macro-F₁ ≈ 0,5924.",
+    "traps": [
+      [
+        "Lấy F₁ của macro-P và macro-R",
+        "Cách đó cho khoảng 0,5969. Hai thứ tự phép tính khác nhau. Nếu đề yêu cầu cách gộp này thì ghi rõ công thức."
+      ],
+      [
+        "Nhân F₁ từng lớp với số mẫu thật rồi chia 14",
+        "Đó là trung bình có trọng số theo số mẫu, khác macro đều lớp."
+      ],
+      [
+        "Luôn dùng micro-F₁ = accuracy",
+        "Đẳng thức áp dụng ở đây vì đủ nhãn và mỗi mẫu thuộc đúng một lớp, dự đoán đúng một lớp. Không suy rộng sang đa nhãn."
+      ],
+      [
+        "Mặc định mọi đề đều gộp F₁ theo một cách",
+        "Ví dụ bốn lớp ở trang 119–121 của 04-data-classification.pdf cho trung bình F₁ từng lớp là (8/12 + 2/5 + 20/29 + 8/14)/4 ≈ 0,58194. Nếu đề yêu cầu lấy trung bình điều hòa của macro-P và macro-R thì dùng 2 × 0,601190 × 0,571429 / (0,601190 + 0,571429) ≈ 0,58593. Ghi công thức trước khi thay số."
+      ]
+    ],
+    "check": "Hai bộ tổng đều cho 14. Đường chéo có 9 mẫu đúng nên accuracy = 9/14, khớp micro. Nếu một lớp không có dự đoán, cần nêu cách xử lý P chưa xác định trước khi gộp.",
+    "quiz": [
+      "Sửa đúng một mẫu thật B đang bị đoán thành A. Tính micro-F₁ mới trên cả ba lớp, làm tròn 4 chữ số thập phân.",
+      0.7143,
+      "Tổng mẫu vẫn là 14, số đúng tăng từ 9 lên 10. Micro-F₁ = 10/14 ≈ 0,7143."
+    ],
+    "decimals": 4
+  },
+  {
+    "group": 8,
+    "title": "Entropy và Information Gain của một phép chia",
+    "goal": "Tách độ hỗn tạp ban đầu, thông tin còn lại và lượng thông tin thu được.",
+    "lesson": "6.3",
+    "source": "04-data-classification.pdf · tr. 41–49",
+    "problem": "Tại nút có 6 dương và 4 âm, thuộc tính A chia thành hai nhánh như bảng. Dùng log₂, tính entropy cha, entropy sau chia và IG(A) theo bit.",
+    "table": [
+      [
+        "Nút",
+        "Dương",
+        "Âm"
+      ],
+      [
+        "Cha",
+        "6",
+        "4"
+      ],
+      [
+        "Trái",
+        "3",
+        "0"
+      ],
+      [
+        "Phải",
+        "3",
+        "4"
+      ]
+    ],
+    "steps": [
+      [
+        "Kiểm tra số đếm, lập phân bố tại từng nút",
+        "Cộng dọc từng lớp để kiểm tra cây. Sau đó chia số đếm cho tổng ngay tại nút đó.",
+        "Dương có 3 + 3 = 6, âm có 0 + 4 = 4. Cha có tỷ lệ (0,6, 0,4), trái (1, 0), phải (3/7, 4/7)."
+      ],
+      [
+        "Tính entropy trước và tại các con",
+        "H = −Σ pᵢ log₂ pᵢ. Quy ước hạng có pᵢ = 0 đóng góp 0. Nút thuần đã biết chắc nhãn.",
+        "H cha = −0,6 log₂0,6 − 0,4 log₂0,4 ≈ 0,970951. H trái = 0. H phải = −(3/7)log₂(3/7) − (4/7)log₂(4/7) ≈ 0,985228."
+      ],
+      [
+        "Tính lượng còn lại",
+        "Một mẫu ngẫu nhiên của nút cha chỉ có xác suất 3/10 đi trái. Dùng tỷ trọng số mẫu để tính kỳ vọng entropy còn lại.",
+        "H sau = (3/10) × 0 + (7/10) × 0,985228… ≈ 0,689660 bit."
+      ],
+      [
+        "Lấy phần giảm",
+        "Information Gain đo lượng bất định đã loại bỏ. Trừ phần còn lại khỏi lượng ban đầu.",
+        "IG(A) = H cha − H sau ≈ 0,970951 − 0,689660 ≈ 0,281291 bit."
+      ]
+    ],
+    "answer": "H cha ≈ 0,9710, H sau ≈ 0,6897 và IG(A) ≈ 0,2813 bit. Nếu đề chỉ hỏi entropy sau chia thì dừng ở bước 3.",
+    "traps": [
+      [
+        "Chia đều cho số nhánh",
+        "Hai nhánh có 3 và 7 mẫu. Trung bình đều chỉ hợp lý nếu chúng có cùng kích thước."
+      ],
+      [
+        "Đưa (3/10, 7/10) vào H thay cho tỷ lệ lớp",
+        "Đó là phân bố kích thước nhánh, cho SplitInfo. Entropy tại một nút lấy phân bố nhãn của chính nút đó."
+      ]
+    ],
+    "check": "H sau + IG phải bằng H cha. H của riêng nhánh phải có thể lớn hơn H cha vì 3/7 gần 1/2 hơn 6/10. Điều cần kiểm tra là trung bình có trọng số.",
+    "quiz": [
+      "Nếu thay bằng phép chia hai nhánh cùng có 3 dương và 2 âm, IG bằng bao nhiêu bit?",
+      0,
+      "Mỗi nhánh giữ phân bố 0,6 và 0,4 như cha. H sau bằng H cha nên IG bằng 0."
+    ]
+  },
+  {
+    "group": 8,
+    "title": "Gini và chọn phép chia tốt nhất",
+    "goal": "So sánh hai cách chia cùng một nút, hiểu vì sao Gini và IG có thể chọn khác nhau.",
+    "lesson": "6.3",
+    "source": "04-data-classification.pdf · tr. 41–49, 55–58",
+    "problem": "A và B là hai cách chia thay thế nhau tại cùng nút cha. Tính Gini sau mỗi cách chia và độ giảm Gini, rồi đối chiếu với lựa chọn theo Information Gain dùng log₂.",
+    "table": [
+      [
+        "Nút",
+        "Dương",
+        "Âm"
+      ],
+      [
+        "Cha",
+        "6",
+        "4"
+      ],
+      [
+        "A trái",
+        "3",
+        "0"
+      ],
+      [
+        "A phải",
+        "3",
+        "4"
+      ],
+      [
+        "B trái",
+        "5",
+        "1"
+      ],
+      [
+        "B phải",
+        "1",
+        "3"
+      ]
+    ],
+    "steps": [
+      [
+        "Cố định tiêu chí và nút cha",
+        "Gini = 1 − Σ pᵢ². Với hai lớp có số đếm u và v, rút gọn thành 2uv/(u + v)². Cả A và B phải tái tạo được 6 dương, 4 âm.",
+        "G cha = 1 − 0,6² − 0,4² = 0,48. Chia A dùng hàng A trái và A phải. Chia B dùng hai hàng B, không cộng cả bốn hàng."
+      ],
+      [
+        "Tính Gini sau chia A",
+        "Tính Gini từng con, nhân với tỷ trọng mẫu của con rồi cộng. Độ giảm bằng G cha trừ tổng này.",
+        "Trái thuần có G = 0. Phải có G = 2 × 3 × 4/7² = 24/49. G sau A = (3/10) × 0 + (7/10) × 24/49 = 12/35 ≈ 0,342857. Giảm ≈ 0,137143."
+      ],
+      [
+        "Tính Gini sau chia B",
+        "Dùng lại công thức với tỷ trọng mới. Trong cùng một nút, G sau nhỏ nhất cũng cho độ giảm lớn nhất.",
+        "Trái có G = 10/36, phải có G = 6/16. G sau B = (6/10) × 10/36 + (4/10) × 6/16 ≈ 0,316667. Giảm ≈ 0,163333. Chọn B."
+      ],
+      [
+        "Giải lại theo entropy nếu đề hỏi IG",
+        "Dùng H(p,q) = −p log₂p − q log₂q cho cả cha lẫn con. Hai độ đo phạt mức pha trộn nhãn khác nhau.",
+        "H cha ≈ 0,970951. H sau A = 0,7H(3/7,4/7) ≈ 0,689660. H sau B = 0,6H(5/6,1/6) + 0,4H(1/4,3/4) ≈ 0,714525. IG(A) ≈ 0,281291 > IG(B) ≈ 0,256426."
+      ]
+    ],
+    "answer": "Gini chọn B, IG chọn A. A có một nhánh thuần nhưng nhánh kia chứa tới 7 mẫu gần cân bằng. Không thể chọn dựa vào một nhánh riêng lẻ.",
+    "traps": [
+      [
+        "Chọn Gini sau chia lớn nhất",
+        "Gini đo sự hỗn tạp, cần giảm. Chỉ chọn lớn nhất khi đại lượng đang xét là mức giảm Gini."
+      ],
+      [
+        "Lấy entropy cha trừ Gini con",
+        "Hai độ đo có thang khác nhau. Đánh giá toàn bộ cây con bằng cùng tiêu chí trong một phép so sánh."
+      ]
+    ],
+    "check": "Gini nhị phân nằm trong [0, 0,5]. G sau A cao hơn G sau B bao nhiêu thì mức giảm ở B lớn hơn A bấy nhiêu.",
+    "quiz": [
+      "Đổi B thành hai nhánh (4 dương, 2 âm) và (2 dương, 2 âm). Tính Gini sau chia, làm tròn 4 chữ số thập phân.",
+      0.4667,
+      "G sau = (6/10) × 16/36 + (4/10) × 8/16 = 7/15 ≈ 0,4667."
+    ],
+    "decimals": 4
+  },
+  {
+    "group": 8,
+    "title": "Tìm ngưỡng chia thuộc tính liên tục",
+    "goal": "Sinh các điểm cắt hợp lệ và quét số đếm hai phía để tối thiểu hóa Gini.",
+    "lesson": "6.3",
+    "source": "04-data-classification.pdf · tr. 51, 55–58",
+    "problem": "Sắp xếp dữ liệu theo x và chọn ngưỡng t trong các trung điểm giữa hai giá trị phân biệt liên tiếp. Nhánh trái gồm x ≤ t, nhánh phải gồm x > t. Dùng Gini sau chia.",
+    "table": [
+      [
+        "x",
+        "8",
+        "2",
+        "10",
+        "4",
+        "6"
+      ],
+      [
+        "Nhãn",
+        "+",
+        "+",
+        "−",
+        "+",
+        "−"
+      ]
+    ],
+    "steps": [
+      [
+        "Sắp cả cặp giá trị và nhãn",
+        "Một phép thử ngưỡng chỉ thay đổi khi đi qua một giá trị được quan sát. Giữ các giá trị bằng nhau cùng phía.",
+        "Dãy sau sắp là (2,+), (4,+), (6,−), (8,+), (10,−). Năm giá trị khác nhau tạo bốn trung điểm 3, 5, 7, 9."
+      ],
+      [
+        "Lập số đếm phía trái và phải",
+        "Ghi cặp (số dương, số âm). Mỗi lần đi qua một điểm, cộng nhãn ấy vào trái và trừ khỏi phải.",
+        "t = 3 cho (1,0) và (2,2). t = 5 cho (2,0) và (1,2). t = 7 cho (2,1) và (1,1). t = 9 cho (3,1) và (0,1)."
+      ],
+      [
+        "Tính Gini có trọng số",
+        "Dùng G(u,v) = 2uv/(u+v)². Nhân G mỗi bên với số mẫu bên đó chia 5.",
+        "G₃ = 4/5 × 1/2 = 0,4. G₅ = 3/5 × 4/9 ≈ 0,2667. G₇ = 3/5 × 4/9 + 2/5 × 1/2 ≈ 0,4667. G₉ = 4/5 × 6/16 = 0,3."
+      ],
+      [
+        "Chọn giá trị nhỏ nhất",
+        "So sánh G sau chia rồi tính mức giảm để xác nhận ích lợi của phép chia.",
+        "G nhỏ nhất tại t = 5. G cha = 2 × 3 × 2/25 = 0,48. Mức giảm = 0,48 − 4/15 ≈ 0,2133."
+      ]
+    ],
+    "answer": "Chọn x ≤ 5 và x > 5. Mọi t từ 4 đến dưới 6 tạo cùng cách chia trên tập học, nhưng đề yêu cầu trung điểm.",
+    "traps": [
+      [
+        "Sắp x mà giữ nhãn ở chỗ cũ",
+        "Phải di chuyển cả bản ghi để không thay đổi quan hệ giữa thuộc tính và nhãn."
+      ],
+      [
+        "Đặt ngưỡng tách hai dòng cùng x",
+        "Một phép thử trên x cho cùng kết quả với mọi dòng có x bằng nhau. Chuyển cả nhóm qua cùng lúc."
+      ]
+    ],
+    "check": "Mỗi cặp nhánh phải cộng lại thành (3,2). Với t = 5, hai mẫu bên trái đều dương nên mọi phần hỗn tạp còn lại đến từ bên phải.",
+    "quiz": [
+      "Nếu bổ sung một điểm có x = 6 và nhãn dương, có bao nhiêu trung điểm ứng viên giữa các giá trị phân biệt liên tiếp?",
+      4,
+      "Vẫn chỉ có năm giá trị phân biệt. Phải tính lại Gini từng ngưỡng nhưng số ứng viên vẫn là 5 − 1 = 4."
+    ]
+  },
+  {
+    "group": 9,
+    "title": "Naive Bayes rời rạc và xác suất hậu nghiệm",
+    "goal": "Từ bảng đếm trong từng lớp, tính prior, likelihood, điểm từng lớp rồi chuẩn hóa.",
+    "lesson": "6.4",
+    "source": "04-data-classification.pdf · tr. 15, 17–22",
+    "problem": "Trong 10 thư đã gán nhãn, bảng ghi số thư có từng dấu hiệu, một thư có thể có cả hai. Phân lớp thư mới có cả từ “quà” và liên kết. Dùng prior thực nghiệm, giả định hai dấu hiệu độc lập khi biết lớp, không làm trơn.",
+    "table": [
+      [
+        "Lớp",
+        "Số thư",
+        "Có từ quà",
+        "Có liên kết"
+      ],
+      [
+        "Rác",
+        "6",
+        "4",
+        "3"
+      ],
+      [
+        "Thường",
+        "4",
+        "1",
+        "2"
+      ]
+    ],
+    "steps": [
+      [
+        "Tính xác suất tiên nghiệm",
+        "Prior cho biết tỷ lệ mỗi lớp trước khi quan sát dấu hiệu. Mẫu số là toàn bộ tập học.",
+        "P(rác) = 6/10 = 0,6. P(thường) = 4/10 = 0,4."
+      ],
+      [
+        "Tính xác suất của dữ kiện trong từng lớp",
+        "Cố định một lớp rồi chia số thư có dấu hiệu cho số thư trong lớp. Giả định độc lập có điều kiện cho phép nhân các xác suất này.",
+        "Với rác, P(x|rác) = (4/6)(3/6) = 1/3. Với thường, P(x|thường) = (1/4)(2/4) = 1/8."
+      ],
+      [
+        "Nhân prior một lần cho mỗi lớp",
+        "Điểm S(c) = P(c)P(x|c). Mẫu số P(x) của Bayes giống nhau giữa các lớp khi x đã cố định nên có thể so sánh trực tiếp.",
+        "S(rác) = 0,6 × 1/3 = 0,20. S(thường) = 0,4 × 1/8 = 0,05. Điểm rác lớn hơn."
+      ],
+      [
+        "Chuẩn hóa nếu cần xác suất",
+        "Hai lớp loại trừ nhau và phủ toàn bộ khả năng. Chia mỗi điểm cho tổng hai điểm để lấy hậu nghiệm.",
+        "P(x) theo mô hình là 0,20 + 0,05 = 0,25. P(rác|x) = 0,20/0,25 = 0,8. P(thường|x) = 0,2."
+      ]
+    ],
+    "answer": "Chọn lớp rác với xác suất hậu nghiệm 0,8 theo mô hình. Con số 0,20 là điểm trước chuẩn hóa.",
+    "traps": [
+      [
+        "Chia 4 cho tổng 5 thư có từ quà",
+        "4/5 ước lượng P(rác|quà). Bước nhân cần chiều ngược lại, P(quà|rác) = 4/6."
+      ],
+      [
+        "Cộng hai cột dấu hiệu để suy ra số thư",
+        "Hai cột có thể chồng lấn. Một thư có cả hai dấu hiệu đóng góp cho cả hai cột."
+      ],
+      [
+        "Suy ra có đúng 2 thư rác có cả hai dấu hiệu",
+        "Tích xác suất dựa trên giả định mô hình. Số thư thực sự có cả hai không được xác định bởi hai cột đếm riêng."
+      ]
+    ],
+    "check": "Hai hậu nghiệm phải cộng thành 1. Tỷ lệ giữa chúng là 4, bằng tỷ lệ hai điểm chưa chuẩn hóa.",
+    "quiz": [
+      "Thư khác có từ quà nhưng không có liên kết. Dùng cùng mô hình nhị phân, tính P(rác|x) dạng thập phân.",
+      0.8,
+      "Trong lớp rác có 6 − 3 = 3 thư không có liên kết, lớp thường có 4 − 2 = 2. Hai xác suất bù vẫn bằng 1/2 nên kết quả giữ nguyên 0,8."
+    ]
+  },
+  {
+    "group": 9,
+    "title": "Naive Bayes với tần số 0 và làm trơn Laplace",
+    "goal": "Tính đúng mẫu số riêng của từng thuộc tính, kể cả khi số giá trị khác số lớp.",
+    "lesson": "6.4",
+    "source": "04-data-classification.pdf · tr. 17–19",
+    "problem": "Phân lớp hồ sơ có thu nhập thấp và là sinh viên. Thu nhập có ba mức thấp, vừa, cao. Sinh viên có hai giá trị có, không. Dùng prior thực nghiệm cố định và cộng 1 cho mọi giá trị của từng thuộc tính trong từng lớp. Giả định độc lập có điều kiện.",
+    "table": [
+      [
+        "Lớp",
+        "Tổng",
+        "Thấp",
+        "Vừa",
+        "Cao",
+        "Sinh viên"
+      ],
+      [
+        "Mua",
+        "6",
+        "0",
+        "4",
+        "2",
+        "5"
+      ],
+      [
+        "Không mua",
+        "4",
+        "2",
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "steps": [
+      [
+        "Nhận ra điểm bị triệt tiêu",
+        "Một thừa số 0 làm cả tích bằng 0. Không thấy một giá trị trong mẫu nhỏ chưa đủ chứng minh giá trị đó bất khả thi.",
+        "Nếu không làm trơn, S(mua) = (6/10)(0/6)(5/6) = 0. S(không mua) = (4/10)(2/4)(1/4) = 0,05."
+      ],
+      [
+        "Cộng giả đếm theo từng thuộc tính",
+        "Với thuộc tính có m giá trị và lớp có N mẫu, xác suất mới là (số đếm + 1)/(N + m). Mỗi giá trị nhận thêm một lượt giả.",
+        "P(thấp|mua) = 1/9. P(thấp|không mua) = 3/7. P(sinh viên|mua) = 6/8. P(sinh viên|không mua) = 2/6."
+      ],
+      [
+        "Tính lại cả hai điểm",
+        "Làm trơn nhất quán kể cả ô có số đếm dương. Prior giữ nguyên theo đề.",
+        "S(mua) = (6/10)(1/9)(6/8) = 1/20. S(không mua) = (4/10)(3/7)(2/6) = 2/35."
+      ],
+      [
+        "Đưa về cùng mẫu số và chuẩn hóa",
+        "Đưa hai phân số về cùng mẫu để so sánh chính xác. Chia cho tổng trước khi làm tròn.",
+        "1/20 = 7/140 và 2/35 = 8/140. Hậu nghiệm mua là 7/(7 + 8) = 7/15. Hậu nghiệm không mua là 8/15."
+      ]
+    ],
+    "answer": "Chọn không mua với hậu nghiệm 8/15 ≈ 0,5333. Làm trơn đã cho lớp mua cơ hội khác 0 nhưng chưa đủ để đổi nhãn.",
+    "traps": [
+      [
+        "Cộng 2 vào mọi mẫu số vì có hai lớp",
+        "Thu nhập có ba mức nên phải cộng 3. Chỉ thuộc tính sinh viên có hai mức."
+      ],
+      [
+        "Chỉ sửa ô bằng 0",
+        "Trong lớp mua, phân bố thu nhập phải thành (1/9, 5/9, 3/9) để tổng vẫn bằng 1."
+      ],
+      [
+        "Làm trơn luôn prior",
+        "Đề đã yêu cầu prior theo tần suất gốc. Chỉ sửa prior nếu đề quy định riêng."
+      ]
+    ],
+    "check": "Điểm không mua lớn hơn điểm mua vì 8/140 > 7/140. Hậu nghiệm không mua phải lớn hơn 0,5 nhưng gần 0,5 vì chênh lệch nhỏ.",
+    "quiz": [
+      "Nếu thuộc tính thu nhập có thêm mức thứ tư và bảng đếm cũ giữ nguyên, tính P(thấp|mua) sau Laplace dạng thập phân.",
+      0.1,
+      "Có bốn giá trị có thể nhận. P(thấp|mua) = (0 + 1)/(6 + 4) = 0,1."
+    ]
+  },
+  {
+    "group": 9,
+    "title": "Naive Bayes với thuộc tính số phân phối chuẩn",
+    "goal": "Thay xác suất đếm bằng mật độ Gaussian khi đề cho trung bình và độ lệch chuẩn theo từng lớp.",
+    "lesson": "6.4",
+    "source": "04-data-classification.pdf · tr. 15–17",
+    "problem": "Điểm cần dự đoán có x = 3 và thuộc nhóm thành viên. X trong từng lớp có phân phối chuẩn. Cho prior bằng nhau, X và trạng thái thành viên độc lập khi biết lớp. Dùng bảng tham số đã cho để tính hậu nghiệm.",
+    "table": [
+      [
+        "Lớp",
+        "μ",
+        "Độ lệch chuẩn σ",
+        "P(thành viên | lớp)"
+      ],
+      [
+        "A",
+        "2",
+        "1",
+        "1/2"
+      ],
+      [
+        "B",
+        "5",
+        "2",
+        "3/4"
+      ]
+    ],
+    "steps": [
+      [
+        "Chuẩn hóa độ lệch trong từng lớp",
+        "Đặt z = (x − μ)/σ. Cùng một x có thể lệch khác hướng so với hai trung tâm. Mật độ chuẩn phụ thuộc z².",
+        "z_A = (3 − 2)/1 = 1. z_B = (3 − 5)/2 = −1. Hai số bình phương đều bằng 1."
+      ],
+      [
+        "Tính mật độ theo Gaussian",
+        "f(x|c) = exp(−z²/2)/(σ√(2π)). Hệ số 1/σ làm mật độ của lớp có độ phân tán lớn thấp hơn tại cùng độ lệch chuẩn hóa.",
+        "Đặt K = exp(−1/2)/√(2π) ≈ 0,24197. Khi đó f(3|A) = K và f(3|B) = K/2."
+      ],
+      [
+        "Nhân với prior và dấu hiệu rời rạc",
+        "Mỗi điểm là tích của prior, mật độ của thuộc tính số và xác suất của giá trị rời rạc trong cùng lớp.",
+        "S(A) = (1/2) × K × (1/2) = 4K/16. S(B) = (1/2) × (K/2) × (3/4) = 3K/16."
+      ],
+      [
+        "Khử thừa số chung",
+        "Chia từng điểm cho tổng. Chỉ được rút gọn các thừa số có mặt và bằng nhau trong mọi lớp.",
+        "P(A|x, thành viên) = 4K/(4K + 3K) = 4/7. Lớp B nhận phần còn lại là 3/7."
+      ]
+    ],
+    "answer": "Dự đoán A, hậu nghiệm khoảng 0,5714. K là mật độ tại một giá trị, không phải xác suất biến liên tục nhận đúng giá trị đó.",
+    "traps": [
+      [
+        "Coi hai mật độ bằng nhau vì z² bằng nhau",
+        "Phải giữ hệ số 1/σ. B có độ lệch chuẩn gấp đôi A nên tại đây mật độ chỉ bằng một nửa."
+      ],
+      [
+        "Dùng phương sai thay độ lệch chuẩn",
+        "Nếu đề cho σ² = 4 thì σ = 2. Đọc tiêu đề cột trước khi tính."
+      ],
+      [
+        "Chia trực tiếp cho σ = 0",
+        "Công thức mật độ trên cần σ > 0. Phải có quy định bổ sung cho cột hằng."
+      ]
+    ],
+    "check": "Trước khi xét tư cách thành viên, tỷ số điểm A/B là 2. Nhân thêm (1/2)/(3/4) = 2/3 được 4/3, khớp tỷ số hậu nghiệm.",
+    "quiz": [
+      "Bỏ hẳn thuộc tính thành viên và chỉ xét x = 3. Tính P(A|x) với prior như cũ, làm tròn 4 chữ số thập phân.",
+      0.6667,
+      "Hai điểm tỷ lệ K và K/2. Hậu nghiệm A bằng 1/(1 + 1/2) = 2/3 ≈ 0,6667."
+    ],
+    "decimals": 4
+  }
+]

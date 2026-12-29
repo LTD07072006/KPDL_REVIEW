@@ -1,0 +1,422 @@
+{
+  "5.1": [
+    [
+      "Thay đổi đơn vị cũng có thể thay đổi trọng số",
+      "Khoảng cách Euclid bình phương cộng đóng góp của từng trục. Nếu nhân tọa độ x với hệ số c dương, phần đóng góp của trục này được nhân với c². Một khoảng chênh theo x vì vậy có thể lấn át chênh lệch theo y dù vị trí thực tế của các đối tượng vẫn vậy.",
+      "Trong hình, P ở gốc, A nằm trên trục x tại 3, B nằm trên trục y tại 4. Sau phép đổi, khoảng cách đến A là 3c, đến B vẫn là 4. P gần A khi c < 4/3, cách đều khi c = 4/3 và gần B khi c > 4/3. Chỉ nhìn hình mà bỏ nhãn trục sẽ dễ bỏ qua lần đổi này."
+    ],
+    [
+      "Khi nào chuẩn hóa chưa giải quyết được vấn đề?",
+      "Chia cho độ lệch chuẩn giúp các cột có độ phân tán khác nhau đóng góp trên thang tương đương. Tuy nhiên, nếu đưa cùng một đặc trưng vào hai lần, khoảng cách vẫn đếm hai lần phần chênh lệch ấy. Cột hằng có độ lệch chuẩn bằng 0 phải được xử lý riêng.",
+      "Với hai vòng tròn đồng tâm, tâm trung bình của hai vành có thể trùng nhau. Quy tắc chọn tâm gần nhất khi ấy mất thông tin giúp phân biệt hai vành. Khoảng cách giữa các điểm lân cận dọc theo từng vành có thể hữu ích hơn nếu hai vành cách đủ xa."
+    ],
+    [
+      "?",
+      "Nhân cả hai trục với 10 có buộc phải đổi tham số DBSCAN?",
+      "Nếu muốn giữ nguyên các lân cận Euclid, hãy nhân ε với 10 và giữ MinPts. Thứ tự gần xa giữ nguyên nhưng khoảng cách tuyệt đối đã tăng mười lần."
+    ],
+    [
+      "Nguồn",
+      "07-data-clustering.pdf · tr. 9–17, 55–57, 106. Ngưỡng 4/3 và ví dụ hai vành là phần suy luận thêm."
+    ]
+  ],
+  "5.2": [
+    [
+      "Trên cây, mỗi nút gộp thay đổi điều gì?",
+      "Ban đầu mỗi lá là một cụm. Một lần gộp nhị phân thay hai cụm bằng một, do đó số cụm giảm đúng một. Độ cao nút ghi mức bất tương tự lúc gộp theo quy tắc đã chọn. Khoảng cách giữa hai nhãn in dưới trục ngang không cho biết hai quan sát gần nhau đến đâu.",
+      "Lần theo A và D từ dưới lên. Hai đường chỉ gặp nhau ở độ cao 9, dù A đã đi cùng B từ mức 2. Con số 9 mô tả lần hai nhánh nhập lại. Nó có thể khác khoảng cách ban đầu giữa riêng A và D."
+    ],
+    [
+      "Đọc dấu bằng trước khi đếm nhánh",
+      "Áp dụng quy ước nhận mọi phép gộp ở độ cao ≤ h. Với h = 4, hai lần gộp ở 2 và 4 đều được nhận. Bốn lá còn hai cụm AB và CD. Tăng h lên 8,99 vẫn cho cùng kết quả. Tại 9, cả cây chỉ còn một cụm.",
+      "Nếu đề hỏi khoảng h để có ba cụm, cần nhận gộp đầu và loại gộp tiếp theo. Ghép hai bất đẳng thức được 2 ≤ h < 4. Chọn đúng một giá trị như 3 chỉ cho một ví dụ."
+    ],
+    [
+      "?",
+      "Nếu AB và CD cùng gộp ở mức 2, có thể chọn một ngưỡng độ cao để được ba cụm không?",
+      "Không, nếu mọi phép gộp cùng độ cao được xử lý giống nhau. Dưới mức 2 còn bốn cụm, đến mức 2 còn hai. Dừng sau đúng một thao tác theo thứ tự phá hòa là một quy tắc khác."
+    ],
+    [
+      "Nguồn",
+      "07-data-clustering.pdf · tr. 41–49. Cây bốn lá và quy ước cắt là ví dụ của bài."
+    ]
+  ],
+  "5.3": [
+    [
+      "Hai lần chọn thường bị lẫn trong linkage",
+      "Trước hết, với từng cặp cụm, gom khoảng cách giữa mọi cặp điểm chéo thành một con số. Single lấy nhỏ nhất, complete lấy lớn nhất, average lấy trung bình. Sau đó, trong phân cụm tích tụ, cả ba đều chọn hai cụm có con số vừa tính nhỏ nhất để gộp.",
+      "Với U = {0, 4}, B = {5, 11} và C = {−3}, khoảng cách chéo U–B là 5, 11, 1, 7. Single chỉ cần cặp 4 và 5 cách nhau 1. Complete lại phải tính đến cặp 0 và 11. Ba khoảng cách complete của U–B, U–C, B–C là 11, 7, 14. Chọn U–C vì 7 nhỏ nhất."
+    ],
+    [
+      "Vì sao một chuỗi điểm có thể nối hai nhóm xa?",
+      "Trên trục 0, 1, 2, 3, 4, mỗi cặp kế tiếp cách nhau 1. Với single và ngưỡng gộp ≤ 1, từng liên kết ngắn đủ để cả chuỗi nhập thành một, trong khi hai đầu cách nhau 4. Complete không cho phép cả nhóm này ở ngưỡng đó.",
+      "Average theo mọi cặp chéo còn phụ thuộc kích thước cụm. Khi gộp U với C, mỗi điểm của U và C đóng góp ngang nhau. Coi hai cụm cũ đóng góp bằng nhau sẽ làm điểm duy nhất ở C có trọng số quá lớn."
+    ],
+    [
+      "?",
+      "Sau khi gộp U với C, average-link từ cụm mới đến B bằng bao nhiêu?",
+      "U–B có bốn khoảng cách trung bình 6. C–B có hai khoảng cách trung bình 11. Trung bình sáu cặp là (4 × 6 + 2 × 11)/6 = 23/3. Giá trị 8,5 chỉ đúng nếu lấy trung bình đều hai cụm cũ."
+    ],
+    [
+      "Nguồn",
+      "07-data-clustering.pdf · tr. 41–46, đặc biệt tr. 44–45. Các tọa độ trên trục là ví dụ tự luyện."
+    ]
+  ],
+  "5.4": [
+    [
+      "Một vòng K-means có hai bài toán nhỏ",
+      "Khi giữ tâm cố định, mỗi điểm chọn tâm gần nhất để giảm phần sai số bình phương của chính nó. Khi giữ nhãn cố định, mỗi cụm cần một tâm làm tổng bình phương khoảng cách nhỏ nhất. Trung bình cộng thỏa điều kiện này vì tổng độ lệch quanh trung bình bằng 0.",
+      "Trong hình, hai tâm 0 và 8 tạo biên ở 4. Do đó 0, 2, 3 về trái, 5 và 10 về phải. Tâm mới lần lượt là 5/3 và 15/2. Trung điểm mới là 55/12 ≈ 4,583. Điểm 5 vẫn thuộc bên phải trong lần gán tiếp theo dù khoảng cách đến cả hai tâm đều thay đổi."
+    ],
+    [
+      "Kiểm tra kết quả bằng SSE ở đúng thời điểm",
+      "Sau khi gán theo tâm cũ, SSE bằng 0 + 4 + 9 + 9 + 4 = 26. Sau khi cập nhật, cụm trái đóng góp 14/3, cụm phải đóng góp 12,5. Tổng mới bằng 103/6 ≈ 17,167. So sánh hai giá trị này giúp phát hiện việc lấy nhầm tâm cũ cho một trong hai cụm.",
+      "Nếu lần gán kế tiếp không đổi nhãn, tính trung bình lại cho đúng hai tâm vừa có. SSE giữ nguyên. Lập luận giảm sai số ở từng bước bảo đảm SSE không tăng trong các bước chuẩn với cụm không rỗng, nhưng chưa chứng minh đạt tối ưu toàn cục."
+    ],
+    [
+      "?",
+      "Có cách chia nào cho SSE nhỏ hơn 103/6 trên chính năm điểm ấy?",
+      "Có. Nhóm {0, 2, 3, 5} có tâm 2,5 và SSE bằng 6,25 + 0,25 + 0,25 + 6,25 = 13. Nhóm chỉ chứa 10 có SSE bằng 0. Đây là phản ví dụ cho suy luận hội tụ đồng nghĩa với tối ưu toàn cục."
+    ],
+    [
+      "Nguồn",
+      "07-data-clustering.pdf · tr. 55–61. Hai nghiệm và phép so SSE được tính từ bảng trong bài."
+    ]
+  ],
+  "5.5": [
+    [
+      "Đọc đường khuỷu bằng lợi ích của một cụm thêm",
+      "SSE so sánh mỗi điểm với tâm của cụm đang chứa nó. Khi cho phép nhiều tâm hơn, nghiệm tối ưu có thể mô tả dữ liệu chi tiết hơn. Với k bằng số điểm và mỗi điểm một cụm, SSE bằng 0 nhưng cách chia ấy gần như không tóm tắt được gì.",
+      "Trong bảng, từ k = 1 đến 5, các mức giảm lần lượt là 58, 44, 3 và 2. Chọn k = 2 vì mức giảm đầu lớn nhất sẽ bỏ qua việc thêm cụm thứ ba vẫn giảm tới 44. Sau k = 3, mỗi cụm bổ sung chỉ còn cải thiện rất ít. Đó là lý do cân nhắc 3 nếu mục tiêu là tìm khuỷu."
+    ],
+    [
+      "Đổi đại diện đồng nghĩa với đổi bài toán",
+      "Xét một cụm gồm 0, 1, 2, 97. Tâm trung bình bằng 25, nằm xa ba điểm đầu. Với medoid và khoảng cách tuyệt đối, đại diện phải là điểm quan sát. Chọn 1 cho tổng khoảng cách 98, chọn 2 cũng được 98. Chọn 0 cho 100 và chọn 97 cho 288. Có thể có nhiều đại diện cùng tốt.",
+      "Đừng so trực tiếp SSE của K-means với tổng khoảng cách tuyệt đối của k-medoids. Một bên bình phương độ lệch, bên kia dùng độ lệch tuyệt đối trong ví dụ này. Đổi tiêu chuẩn có thể đổi cả nghiệm hợp lý."
+    ],
+    [
+      "?",
+      "Một lần chạy với k lớn hơn lại cho SSE cao hơn. Điều đó có mâu thuẫn với lý thuyết không?",
+      "Chưa đủ để kết luận. Tính không tăng áp dụng cho giá trị tối ưu trên cùng dữ liệu và cùng mục tiêu. Một lần chạy có thể dừng ở nghiệm cục bộ. Hãy thử nhiều khởi tạo và kiểm tra cách tính SSE."
+    ],
+    [
+      "Nguồn",
+      "07-data-clustering.pdf · tr. 55–57, 67–71, 117–121. Ví dụ bốn điểm dùng khoảng cách tuyệt đối."
+    ]
+  ],
+  "5.6": [
+    [
+      "Tách phép đếm láng giềng khỏi phép mở rộng cụm",
+      "Với ε = 1 và MinPts = 3, tính cả điểm đang xét, một điểm cần ít nhất hai điểm khác ở khoảng cách không vượt 1 để làm lõi. Trên trục 0, 1, 2, 3, 7, điểm 1 thấy {0, 1, 2} và điểm 2 thấy {1, 2, 3}. Cả hai đạt đúng ngưỡng.",
+      "Điểm 0 và 3 đều chỉ thấy hai điểm tính cả chính mình. Chúng nằm cạnh lõi nên được thu nhận vào cụm. Điểm 7 chỉ thấy mình và không nằm gần bất kỳ lõi nào. Phải kiểm tra cả hai điều kiện trước khi gọi một điểm là nhiễu."
+    ],
+    [
+      "Vì sao khoảng cách đối xứng mà hướng lan lại khác?",
+      "Từ 1 có thể thu nhận 0 vì điểm xuất phát 1 là lõi. Từ 0 không thể mở rộng sang 1 vì 0 thiếu láng giềng. Khoảng cách hai chiều bằng nhau, nhưng vai trò của điểm xuất phát đổi. Từ lõi 1 có thể đi qua lõi 2 để tới 3 dù 1 và 3 cách nhau 2.",
+      "Khi duyệt 0 trước, thuật toán có thể đánh dấu tạm là nhiễu. Khi mở rộng từ 1, nó vẫn được đưa vào cụm. Nhãn tạm thời khác với vai trò cuối cùng sau khi duyệt hết dữ liệu."
+    ],
+    [
+      "?",
+      "Nếu giảm ε từ 1 xuống 0,99, điều gì xảy ra?",
+      "Mọi khoảng cách giữa hai điểm phân biệt đều ít nhất bằng 1. Mỗi lân cận chỉ còn chính nó. Không có lõi để mở rộng nên cả năm điểm đều là nhiễu. Sai khác nhỏ ở ngưỡng có thể đổi nhiều nhãn cùng lúc."
+    ],
+    [
+      "Nguồn",
+      "07-data-clustering.pdf · tr. 106–111. Ví dụ dùng lân cận đóng, gồm cả điểm đang xét."
+    ]
+  ],
+  "5.7": [
+    [
+      "Silhouette so sánh hai mức gần trung bình",
+      "Với điểm p trong U, bỏ chính p trước khi tính trung bình nội cụm. Hai khoảng cách 4 và 6 cho a = 5. Tính trung bình từ p sang từng cụm khác rồi chọn trung bình nhỏ nhất. Trong bảng chỉ có V với các khoảng cách 2 và 4, nên b = 3. Lấy luôn khoảng cách gần nhất 2 sẽ làm sai phép so sánh.",
+      "Ta được s = (3 − 5)/5 = −0,4. Trong hình, thanh của p nằm bên trái mốc 0. Dấu âm cho biết xét trung bình, p gần V hơn U theo độ đo đang dùng. Nó chưa chỉ ra nhãn thật và cũng chưa chứng minh rằng chuyển p sẽ cải thiện điểm trung bình toàn bộ dữ liệu."
+    ],
+    [
+      "Đọc lại cùng điểm bằng nhãn tham chiếu",
+      "Với BCubed theo điểm, precision hỏi trong cụm chứa p có bao nhiêu phần cùng nhãn với p. Recall hỏi trong toàn bộ điểm cùng nhãn với p có bao nhiêu phần đã được gom về cụm ấy. Hai phép đếm đều tính p, khác với cách tính a.",
+      "Trong U cả ba điểm đều đỏ, nhưng toàn tập có bốn điểm đỏ. Precision của p bằng 3/3, recall bằng 3/4. Một cụm có thể thuần màu dù còn bỏ sót điểm cùng màu. Kết quả này cùng tồn tại được với silhouette âm."
+    ],
+    [
+      "?",
+      "Thêm cụm W có các khoảng cách đến p là 1 và 11. Giá trị b có đổi không?",
+      "Trung bình sang W là 6, lớn hơn 3 của V. Vì vậy b vẫn bằng 3. Một láng giềng đặc biệt gần chưa đủ để biến W thành cụm gần nhất theo tiêu chuẩn này."
+    ],
+    [
+      "Nguồn",
+      "5. Phan cum (1).pdf · tr. 71–76. Các số và cụm W là ví dụ vận dụng."
+    ]
+  ],
+  "5.8": [
+    [
+      "Đọc elip theo hướng của độ phân tán",
+      "Một đường elip nối các điểm có cùng mật độ trong một thành phần Gaussian hai chiều. Theo trục dài, dữ liệu có thể lệch xa tâm hơn mà vẫn thường gặp. Theo trục ngắn, cùng độ lệch ấy có thể đưa điểm ra vùng rất thưa. Vì vậy khoảng cách Euclid tới tâm chưa đủ để quyết định thành phần nào giải thích tốt hơn cho một quan sát.",
+      "Hai đường đồng mật độ vẽ cho hai thành phần có thể dùng mức khác nhau. Nếu đề không cho mật độ hoặc đủ tham số để tính, đừng suy ra một xác suất cụ thể chỉ bằng cách nhìn diện tích chồng nhau."
+    ],
+    [
+      "Từ trọng số ban đầu đến trách nhiệm sau khi thấy x",
+      "Bước E nhân trọng số trộn với mật độ tại x. Theo bảng, A được 0,8 × 0,2 = 0,16 và B được 0,2 × 0,2 = 0,04. Chia từng số cho tổng 0,20 mới được hai trách nhiệm 0,8 và 0,2. Mật độ tại x và xác suất thuộc thành phần là hai đại lượng khác nhau.",
+      "Bước M dùng trách nhiệm làm trọng số. Nếu hai quan sát 0 và 10 có trách nhiệm đối với A lần lượt là 0,8 và 0,2, tâm A mới bằng (0 × 0,8 + 10 × 0,2)/(0,8 + 0,2) = 2. Cả điểm thiên về B vẫn đóng góp vào tâm A."
+    ],
+    [
+      "?",
+      "Để hai thành phần có trách nhiệm ngang nhau khi trọng số trộn là 0,8 và 0,2, mật độ cần thế nào?",
+      "Hai tích phải bằng nhau và tổng phải dương. Mật độ của B tại x phải gấp bốn lần mật độ của A. Ví dụ 0,4 và 0,1 theo thứ tự B, A đều cho tích 0,08."
+    ],
+    [
+      "Nguồn",
+      "07-data-clustering.pdf · tr. 89–97. Ví dụ hai quan sát và phép tính ngược do bài học bổ sung."
+    ]
+  ],
+  "5.9": [
+    [
+      "Dựng một điểm biên chung mà hai cụm vẫn tách rời",
+      "Xét trục số với ε = 1, MinPts = 4 và tính cả chính điểm đang xét. Đặt p tại 0, a tại −1 và b tại 1. Phía trái thêm −1,2 và −1,4. Phía phải thêm 1,2 và 1,4. Lân cận của p chỉ có a, p, b. Mỗi điểm a và b lại thấy bốn điểm gồm chính nó, p và hai điểm cùng phía.",
+      "Vì thế a và b là lõi, còn p là biên. Khoảng cách a–b bằng 2, vượt ε. Nếu chỉ giữ các điểm lõi rồi nối các cặp đủ gần, hai phía vẫn thuộc hai thành phần riêng. Đường a → p → b không phải đường lan mật độ vì p không đủ điều kiện mở rộng."
+    ],
+    [
+      "Ba thay đổi có tác dụng khác nhau",
+      "Đổi thứ tự duyệt trong phiên bản gán một nhãn và giữ lần nhận cụm đầu tiên có thể đổi cụm của p. Cách duyệt không làm thay đổi số điểm trong từng lân cận hay biến p thành lõi.",
+      "Hạ MinPts xuống 3 giúp p đạt ngưỡng ngay tại ε cũ. Giữ MinPts = 4 nhưng tăng ε lên 1,2 cũng khiến p trở thành lõi vì nhận thêm hai láng giềng. Trong cả hai trường hợp, p có thể nối hai phía thành một cụm."
+    ],
+    [
+      "?",
+      "Hai điểm đều đi tới được p thì có thể suy ra chúng liên thông mật độ không?",
+      "Chưa đủ. Cần một điểm nguồn mà từ đó đi tới được cả hai. Ở cấu hình ban đầu, p là đích chung nhưng không thể là nguồn mở rộng. Hai lõi a và b vẫn tách biệt."
+    ],
+    [
+      "Nguồn",
+      "07-data-clustering.pdf · tr. 106–110. Ví dụ tọa độ và quy tắc giữ lần nhận đầu được nêu riêng để xác định cách xử lý biên chung."
+    ]
+  ],
+  "6.1": [
+    [
+      "Một phép tính có thể học từ dữ liệu mà không cần nhãn",
+      "Xét ba giá trị 0, 2 và 100. Nếu 100 thuộc tập kiểm thử, trung bình của tập học là 1. Tính trung bình trước khi chia lại cho 34. Khi trừ trung bình, cùng điểm 2 được biến đổi thành 1 trong quy trình đầu và −32 trong quy trình sau. Một quan sát tương lai đã tác động đến cách biểu diễn các mẫu học.",
+      "Đó là lý do phải chia dữ liệu trước khi ước lượng tham số tiền xử lý. Trong ví dụ, chỉ xét phép trừ trung bình để thấy đường truyền thông tin. Một phép tịnh tiến chung vẫn giữ khoảng cách Euclid nên chưa thể khẳng định điểm đánh giá chắc chắn tăng. Lỗi nằm ở quy trình mô phỏng dữ liệu chưa thấy."
+    ],
+    [
+      "Theo dõi vai trò từng tập trong kiểm định chéo",
+      "Giữ riêng 20 hồ sơ để kiểm thử cuối. Với 80 hồ sơ còn lại, chia đều thành bốn phần. Mỗi lượt dùng 60 hồ sơ để học cả phép chuẩn hóa lẫn mô hình, rồi áp dụng chúng lên 20 hồ sơ xác thực. Sau bốn lượt, mỗi hồ sơ trong 80 hồ sơ đã được dùng để xác thực một lần.",
+      "Dùng kết quả bốn lượt để chọn cấu hình, huấn luyện lại quy trình trên cả 80 hồ sơ rồi đánh giá trên 20 hồ sơ để riêng ban đầu. Hai nhóm đều có kích thước 20 nhưng quyền sử dụng kết quả của chúng khác nhau."
+    ],
+    [
+      "?",
+      "Nếu xem điểm kiểm thử của mười cấu hình rồi chọn cấu hình cao nhất, tập đó đang đóng vai trò gì?",
+      "Nó đã tham gia chọn cấu hình như một tập xác thực. Điểm tốt nhất có thể phản ánh cả biến động may mắn. Cần tập độc lập khác nếu muốn đánh giá cuối mà chưa dùng kết quả để chọn."
+    ],
+    [
+      "Nguồn",
+      "04-data-classification.pdf · tr. 132–137. Ví dụ rò rỉ qua trung bình và quy trình lồng bước chọn cấu hình là phần vận dụng."
+    ]
+  ],
+  "6.2": [
+    [
+      "Từ phép thử tại nút đến hình chữ nhật trên mặt phẳng",
+      "Mọi điểm đều đi qua gốc nên phép thử x ≤ 4 chia toàn bộ mặt phẳng bằng đường thẳng đứng. Chỉ điểm đi về trái mới gặp phép thử y ≤ 3. Bởi vậy đoạn phân cách ngang phải dừng ở x = 4. Kéo dài đoạn này sang phải sẽ tự tạo một phép thử mà cây không thực hiện.",
+      "Hãy đọc bằng hai điểm cùng tung độ 5. Tại (4, 5), điều kiện ở gốc đúng, điều kiện tiếp theo sai nên nhận B. Tại điểm có x = 4,01 và y = 5, hoành độ đã vượt 4 nên nhận C ngay. Sự thay đổi nhỏ của một tọa độ đủ làm nhãn đổi đột ngột."
+    ],
+    [
+      "Đi từ lá ngược về gốc để viết luật",
+      "Muốn nhận A, một điểm phải thỏa đồng thời x ≤ 4 và y ≤ 3. Muốn nhận B, điểm vẫn cần x ≤ 4 nhưng y > 3. Nếu đổi nhãn lá B thành A, hai miền cùng nhãn hợp lại và phủ toàn bộ nửa mặt phẳng x ≤ 4. Lúc này phép thử y không còn ảnh hưởng tới dự đoán lớp.",
+      "Điểm đúng trên biên không mặc nhiên thuộc cả hai lá. Với các nhánh bổ sung nhau, một điểm luôn đi đúng một đường. Hãy kiểm tra dấu bằng ở từng nút theo thứ tự."
+    ],
+    [
+      "?",
+      "Nếu chỉ đổi phép thử thứ hai thành y < 3, những điểm nào đổi lớp?",
+      "Chỉ các điểm có x ≤ 4 và y = 3 chuyển từ A sang B. Các điểm bên phải gốc đi thẳng đến C nên không chịu ảnh hưởng dù cũng có y = 3."
+    ],
+    [
+      "Nguồn",
+      "7. Phan lop (3).pdf · tr. 28–34, đặc biệt hình tr. 29. Các ngưỡng và phép đổi nhãn là ví dụ tự luyện."
+    ]
+  ],
+  "6.3": [
+    [
+      "So sánh độ hỗn tạp trên cùng phân bố",
+      "Entropy đo lượng thông tin trung bình cần để nhận biết nhãn khi biết phân bố tại nút. Với hai lớp và log cơ số 2, nút cân bằng cho 1 bit. Gini bằng 1 trừ tổng bình phương tỷ lệ các lớp, cũng là xác suất hai lần rút độc lập theo phân bố ấy cho hai nhãn khác nhau. Nút cân bằng có Gini 0,5.",
+      "Hai thước đo cùng bằng 0 ở nút thuần. Điều đó không cho phép trừ Gini con khỏi entropy cha. Trong mỗi phép tính độ giảm, phải dùng cùng một thước đo từ đầu đến cuối."
+    ],
+    [
+      "Tại sao phải cân theo số mẫu đi qua từng nhánh?",
+      "Trong bảng, nút trái thuần chỉ nhận 2 trên 10 mẫu. Tám mẫu còn lại vào nút phải có Gini 1 − (3/8)² − (5/8)² = 0,46875. Theo đường đi của một mẫu lấy ngẫu nhiên tại cha, độ hỗn tạp kỳ vọng sau chia là 0,2 × 0 + 0,8 × 0,46875 = 0,375. Mức giảm là 0,5 − 0,375 = 0,125.",
+      "Nếu dùng ID3 trên cùng dữ liệu, entropy con phải xấp xỉ 0,9544 bit. Sau chia còn 0,8 × 0,9544 ≈ 0,7635 bit. Information Gain xấp xỉ 0,2365 bit. Khi đi xuống nút phải, lấy phân bố 3 và 5 ở chính nút ấy làm mốc cho lần chia tiếp theo."
+    ],
+    [
+      "?",
+      "Nếu nhân đôi mọi số đếm ở cả ba nút, Information Gain có tăng gấp đôi không?",
+      "Không. Các tỷ lệ trong mỗi nút và tỷ lệ mẫu vào từng nhánh đều giữ nguyên. Information Gain ở đây đo mức giảm trung bình trên mỗi mẫu."
+    ],
+    [
+      "Nguồn",
+      "04-data-classification.pdf · tr. 41–45, 55–61. Các kết quả tính từ bảng mười mẫu của bài."
+    ]
+  ],
+  "6.4": [
+    [
+      "Tách ba xác suất trước khi bấm máy",
+      "P(A) là tỷ lệ lớp A trước khi thấy thuộc tính. P(X = 1 | A) hỏi trong số mẫu A có bao nhiêu phần mang dấu hiệu ấy. P(A | X = 1) đổi nhóm làm mẫu số sang những mẫu mang dấu hiệu. Hai xác suất có điều kiện trả lời hai hướng hỏi khác nhau.",
+      "Giả sử có 100 mẫu đúng theo bảng. Trong 80 mẫu A có 16 mẫu mang dấu hiệu. Trong 20 mẫu B có 12 mẫu mang dấu hiệu. Nếu chỉ biết X = 1, xác suất thuộc A là 16/28 = 4/7. So sánh 0,2 với 0,6 mà bỏ tỷ lệ lớp sẽ dẫn tới dự báo B."
+    ],
+    [
+      "Vì sao sao chép cột có thể đảo dự báo?",
+      "Naive Bayes nhân các khả năng dưới giả định độc lập khi đã biết lớp. Nếu Y là bản sao của X, trong lớp A tỷ lệ đồng thời X = 1 và Y = 1 vẫn là 0,2. Nhân máy móc sẽ cho 0,2 × 0,2 = 0,04.",
+      "Với hai cột giống nhau, mô hình ngây thơ cho A điểm 0,8 × 0,2² = 0,032 và B điểm 0,2 × 0,6² = 0,072. B thắng do bằng chứng bị tính hai lần. Làm trơn giúp tránh một xác suất ước lượng bằng 0 làm mất toàn bộ tích, nhưng hai cột vẫn phụ thuộc hoàn toàn."
+    ],
+    [
+      "?",
+      "Khi nào có thể dùng trực tiếp hai điểm 0,16 và 0,12 mà không chia tổng?",
+      "Khi chỉ cần chọn lớp có hậu nghiệm lớn nhất cho cùng quan sát và tổng dương. Nếu đề yêu cầu xác suất hậu nghiệm, phải chia cho tổng điểm của mọi lớp. Điểm 0,16 chưa phải xác suất A sau khi thấy X = 1."
+    ],
+    [
+      "Nguồn",
+      "7. Phan lop (3).pdf · tr. 55–64. Bảng 100 mẫu và thao tác nhân đôi cột là phần minh họa."
+    ]
+  ],
+  "6.5": [
+    [
+      "Đường biên hình thành khi tập láng giềng thay đổi",
+      "Với 1-NN, mỗi điểm học đại diện cho vùng truy vấn gần nó nhất. Hai điểm học khác lớp có thể tạo một đoạn biên ở nơi truy vấn cách đều chúng, miễn là không có điểm nào khác gần hơn. Nếu hai điểm cùng nhãn, đổi láng giềng gần nhất vẫn có thể giữ nguyên dự báo.",
+      "Trên một trục, đặt A tại 0, B tại 4 và một điểm B khác tại 6. Truy vấn ở 1 gần A nhất. Dịch qua mốc 2 về phía 4 thì điểm B đầu tiên gần hơn. Dịch tiếp qua 5, láng giềng gần nhất đổi từ B tại 4 sang B tại 6, nhưng lớp không đổi."
+    ],
+    [
+      "Tăng k và đổi cách đo tác động khác nhau",
+      "Với đúng ba điểm trên và k = 3 bỏ phiếu đều, mọi truy vấn đều nhận B vì hai phiếu B thắng một phiếu A. Khi k lớn tới mức lấy cả tập học, mô hình mất tính địa phương. Trong khi đó, đổi thang đo một cột trên dữ liệu nhiều chiều có thể thay cả danh sách k điểm được xét.",
+      "Cần phân biệt hai loại hòa. Tại vị trí 2 với k = 1, A và B cách đều nên phải quyết định lấy điểm nào. Khi đã chọn đủ láng giềng, tổng phiếu của các lớp cũng có thể bằng nhau. Hai tình huống cần hai quy tắc riêng."
+    ],
+    [
+      "?",
+      "Vì sao k = 3 vẫn có thể hòa phiếu nếu mọi khoảng cách đều khác nhau?",
+      "Nếu ba láng giềng lần lượt thuộc A, B, C, mỗi lớp nhận đúng một phiếu. Khoảng cách khác nhau chỉ xác định thứ tự, còn bỏ phiếu đều cho ba điểm trọng lượng như nhau."
+    ],
+    [
+      "Nguồn",
+      "04-data-classification.pdf · tr. 82–85. Các vị trí trên trục và phân tích biên là ví dụ bổ sung cho hình trong bài."
+    ]
+  ],
+  "6.6": [
+    [
+      "Ba đường song song trả lời ba câu hỏi",
+      "Với f = x + y − 4, đường x + y = 4 phân chia hai vùng dự báo. Hai đường x + y = 3 và x + y = 5 lần lượt ứng với f = −1 và f = 1. Điều kiện lề cứng dùng cả nhãn thật t và giá trị f. Hãy tính t × f rồi mới quyết định mẫu có đạt yêu cầu không.",
+      "Điểm P(2, 3) dương và S(3, 2) âm đều cho f = 1. P đạt đúng lề vì tích bằng 1. S nằm trên cùng đường hình học nhưng tích bằng −1 nên bị phân sai. Điểm Q dương có f = 0,5 được dự đoán đúng mà vẫn vi phạm lề."
+    ],
+    [
+      "Khoảng cách hình học cần chia cho độ dài vectơ pháp tuyến",
+      "Ở đây w = (1, 1) có độ dài √2. Từ đường phân cách tới mỗi đường lề là 1/√2, còn bề rộng cả dải là 2/√2. Với Q, khoảng cách tới đường phân cách bằng 0,5/√2. Lấy 0,5 làm khoảng cách sẽ bỏ qua độ dài của w.",
+      "Nếu nhân cả w và hệ số tự do với 2, dấu dự báo và đường f = 0 không đổi. Giá trị hàm tăng gấp đôi nhưng độ dài w cũng tăng gấp đôi. Vì thế khoảng cách hình học giữ nguyên, trong khi các đường ứng với giá trị ±1 của hàm mới dịch vào gần biên hơn."
+    ],
+    [
+      "?",
+      "Điểm âm có f = −2 nằm ngoài dải lề. Có bị phạt theo hinge không?",
+      "Không. Tích t × f bằng 2 nên max(0, 1 − 2) = 0. Điểm nằm đủ xa về đúng phía. Với Q, cùng công thức cho 0,5 dù dự báo đúng."
+    ],
+    [
+      "Nguồn",
+      "7. Phan lop (3).pdf · tr. 67–70 về phân cách và lề cứng. Phép đổi thang và tổn thất hinge là phần mở rộng."
+    ]
+  ],
+  "6.7": [
+    [
+      "Dựng lại ROC mà không phải nhớ hình",
+      "Giả sử hai mẫu dương có điểm 0,9 và 0,4, hai mẫu âm có điểm 0,7 và 0,2. Mẫu đạt hoặc vượt ngưỡng được báo dương. Bắt đầu trên 0,9, chưa có cảnh báo nên cả FPR và TPR đều bằng 0. Hai trục dùng hai tổng số mẫu thật khác nhau, dù trong ví dụ cả hai cùng bằng 2.",
+      "Hạ ngưỡng lần lượt qua 0,9 rồi 0,7. Mẫu đầu là dương thật nên đi lên đến (0, 0,5). Mẫu thứ hai là âm thật nên sang phải đến (0,5, 0,5). Hạ tiếp xuống 0,4 đi lên tới (0,5, 1). Tại 0,2 đường kết thúc ở (1, 1)."
+    ],
+    [
+      "So diện tích với cách đếm cặp",
+      "Hai đoạn ngang đóng góp diện tích 0,5 × 0,5 và 0,5 × 1. Các đoạn đứng có chiều rộng bằng 0. Tổng AUC là 0,75. Đếm lại bằng cặp dương–âm, mẫu dương 0,9 thắng cả hai mẫu âm, mẫu dương 0,4 chỉ thắng mẫu âm 0,2. Vậy có ba cặp xếp đúng trong bốn cặp.",
+      "Không thể đọc AUC 0,75 thành cam kết mọi ngưỡng đều đúng 75%. Ở ngưỡng 0,7 chỉ có một dương đúng và một âm đúng, tức accuracy bằng 2/4."
+    ],
+    [
+      "?",
+      "Nếu mỗi lần bỏ sót tốn 5 và mỗi báo nhầm tốn 1, chọn ngưỡng 0,9 hay 0,4?",
+      "Ngưỡng 0,9 bỏ sót một và không báo nhầm, chi phí 5. Ngưỡng 0,4 bắt đủ cả hai dương nhưng báo nhầm một, chi phí 1. Trong hai mức đã cho, chọn 0,4."
+    ],
+    [
+      "Nguồn",
+      "04-data-classification.pdf · tr. 124–128. Phép đếm cặp và chi phí là bài vận dụng trên bốn mẫu."
+    ]
+  ],
+  "6.8": [
+    [
+      "Xác định tập đang xét trước khi chia",
+      "Theo bảng, hàng là thực tế và cột là dự báo. Trong 10 ca hiếm có 8 ca được phát hiện. Recall bằng 80%. Trong 40 cảnh báo chỉ có 8 ca hiếm. Precision bằng 20%. Tử số giống nhau nhưng câu đầu nhìn từ phía người cần được phát hiện, câu sau nhìn từ phía người phải xử lý cảnh báo.",
+      "Trong 990 ca thường, chỉ 32 ca bị cảnh báo nhầm. FPR = 32/990 ≈ 3,23%. Trong hàng đợi cảnh báo, chính 32 ca đó chiếm tới 32/40 = 80%. Nhầm FPR với tỷ lệ cảnh báo sai sẽ dẫn đến ước lượng sai khối lượng công việc."
+    ],
+    [
+      "Đổi lớp dương để kiểm tra điểm tổng hợp",
+      "F1 của lớp hiếm bằng 16/(16 + 32 + 2) = 0,32. Đổi sang xem lớp thường là dương, số đúng của lớp ấy là 958, số nhầm hai chiều đổi vai trò. F1 lớp thường bằng 1.916/(1.916 + 2 + 32) ≈ 0,983. Macro F1 theo trung bình hai lớp xấp xỉ 0,651.",
+      "Nếu gộp số đếm trên cả hai lớp của bài đơn nhãn, mỗi lần sai góp một FP cho lớp được dự báo và một FN cho lớp thật. Micro F1 vì vậy bằng accuracy, tức 966/1.000 = 96,6%. Chỉ số này chịu ảnh hưởng lớn của lớp thường."
+    ],
+    [
+      "?",
+      "Một mô hình đoán toàn bộ là lớp thường đạt 99% accuracy. Có nên chọn ngay không?",
+      "Nó bỏ sót cả 10 ca hiếm. Nếu yêu cầu tối thiểu là phát hiện ít nhất 7 ca thì mô hình ấy bị loại, dù accuracy cao hơn. Nếu chưa biết mục tiêu và chi phí, chưa đủ dữ kiện chọn mô hình."
+    ],
+    [
+      "Nguồn",
+      "04-data-classification.pdf · tr. 113–121, 128. Các phép đổi mẫu số và tính F1 dựa trên bảng trong bài."
+    ]
+  ],
+  "6.9": [
+    [
+      "Dữ liệu chưa nhãn cho biết gì về đường biên?",
+      "Bốn điểm có nhãn trong bảng chỉ buộc hai mẫu bên trái thuộc A và hai mẫu bên phải thuộc B. Có nhiều đường ngăn cách đúng cả bốn. Khi thêm các điểm chưa nhãn, ta thấy hai đám dày và một dải thưa ở giữa. Điều này bổ sung thông tin về vị trí thường gặp của đầu vào.",
+      "Ưu tiên đường đi qua dải thưa cần giả định rằng những điểm gần nhau trong cùng đám thường cùng lớp. Nếu trong mỗi đám, lớp thực lại phụ thuộc một thuộc tính khác như độ cao theo trục y, đường dọc giữa hai đám có thể sai nhiều. Hình dạng phân bố đầu vào tự nó chưa xác định nhãn."
+    ],
+    [
+      "Sai số có thể tự củng cố qua nhãn tạm",
+      "Giả sử bộ phân lớp đầu tiên gán nhãn A với độ tin cậy cao cho 20 mẫu chưa nhãn. Nếu thực tế có 5 mẫu B trong đó, lượt học sau nhận 5 tín hiệu sai dưới dạng nhãn A. Mô hình có thể ngày càng tự tin về vùng này dù dữ liệu chưa được xác minh.",
+      "Hãy giữ riêng dữ liệu có nhãn đại diện, so sánh mô hình chỉ học từ nhãn thật với mô hình dùng thêm nhãn tạm trên cùng điều kiện. Nếu dùng tập này để chọn vòng dừng, cần một tập độc lập khác để báo cáo cuối."
+    ],
+    [
+      "?",
+      "Hai mô hình dựa trên tiêu đề và nội dung cùng dự đoán A. Có thể coi A là nhãn thật chưa?",
+      "Chưa. Nếu nội dung lặp nguyên tiêu đề, cả hai có thể dựa trên cùng một dấu hiệu sai. Cần kiểm chứng bằng nhãn độc lập và xem hai cách biểu diễn có thực sự bổ sung thông tin cho nhau hay không."
+    ],
+    [
+      "Nguồn",
+      "7. Phan lop (3).pdf · tr. 73–77. Ví dụ 20 nhãn tạm và tình huống tiêu đề lặp lại là phần minh họa."
+    ]
+  ],
+  "6.10": [
+    [
+      "Phân biệt chọn láng giềng với tính sức nặng của phiếu",
+      "Trước hết sắp theo khoảng cách và chọn k điểm. Sau đó mới áp dụng quy tắc cộng theo nhãn. Với ba láng giềng trong bảng, A cách 1 còn hai điểm B cách 3 và 4. Phiếu đều cho B thắng 2–1. Với trọng số nghịch đảo khoảng cách, A nhận 1 còn B nhận 1/3 + 1/4 = 7/12.",
+      "Chuẩn hóa bằng tổng 19/12 cho A tỷ trọng 12/19 và B tỷ trọng 7/19. Vì cả hai cùng chia cho một số dương, lớp thắng không đổi. Các tỷ trọng ấy mô tả phiếu trong lân cận, chưa chắc là xác suất đã hiệu chỉnh cho tập dữ liệu mới."
+    ],
+    [
+      "Tính ngược khoảng cách làm đổi kết quả",
+      "Giữ hai điểm B và thay khoảng cách của A thành d > 0, với ba điểm vẫn được chọn. A thắng khi 1/d > 7/12, tương đương d < 12/7. Tại 12/7 cần quy tắc phá hòa. Khoảng cách 2 vẫn nhỏ hơn 3 và 4 nhưng đã vượt mốc 12/7, nên A gần nhất mà B thắng.",
+      "Nếu có d = 0, phép tính 1/d không xác định. Có thể chỉ bỏ phiếu giữa các điểm trùng hoàn toàn nếu đề quy định như vậy. Thay bằng 1/(d + ε) lại là một quy tắc khác vì điểm ở xa vẫn đóng góp."
+    ],
+    [
+      "?",
+      "Nhân mọi khoảng cách dương lên 100 lần có làm đổi lớp với quy tắc 1/d không?",
+      "Không. Danh sách láng giềng giữ nguyên và mọi tổng trọng số cùng chia cho 100. Nếu chỉ nhân riêng một thuộc tính trước khi đo, tỷ lệ giữa các khoảng cách có thể thay đổi."
+    ],
+    [
+      "Nguồn",
+      "04-data-classification.pdf · tr. 82–85 về k-NN và bỏ phiếu có trọng số. Công thức 1/d, quy tắc điểm trùng và bài ngược là quy ước luyện tập."
+    ]
+  ],
+  "6.11": [
+    [
+      "Một ngưỡng chỉ tạo được một quyết định cho cùng điểm số",
+      "Xét bốn mẫu với hai dương thật tại 0,9 và 0,6, hai âm thật tại 0,6 và 0,2. Theo quy tắc điểm ≥ ngưỡng, ở mức 0,9 chỉ có một dương được chọn. ROC đang ở FPR = 0 và TPR = 0,5. Đến 0,6, cả một dương lẫn một âm cùng vào nhóm cảnh báo, nên đến thẳng FPR = 0,5 và TPR = 1.",
+      "Nếu bảng tình cờ liệt kê dương 0,6 trước âm 0,6, xử lý từng dòng có thể vẽ thêm điểm (0, 1). Không có ngưỡng nào giữ riêng mẫu dương ở mức 0,6. Đảo thứ tự hai dòng cũng không được phép làm thay đổi ROC của cùng bộ điểm."
+    ],
+    [
+      "Vì sao một cặp hòa được nửa điểm?",
+      "Nối thẳng hai đầu bước chéo cho một hình thang có đáy ngang 0,5 và hai chiều cao 0,5 cùng 1. Diện tích phần này là 0,375. Nửa phải còn lại đóng góp 0,5, tổng AUC bằng 0,875.",
+      "Đếm cặp để kiểm tra. Dương 0,9 thắng cả hai âm. Dương 0,6 thắng âm 0,2 và hòa âm 0,6. Chia đều công cho hai khả năng phá hòa cho (2 + 1 + 0,5)/4 = 0,875. Điểm nằm giữa đoạn chéo biểu diễn nội suy, không nhất thiết thực hiện được bằng một ngưỡng cố định."
+    ],
+    [
+      "?",
+      "Nếu hạ điểm của mẫu âm đang hòa từ 0,6 xuống 0,5, AUC tăng bao nhiêu?",
+      "Cặp hòa trở thành một cặp thắng của lớp dương. Ba cặp kia giữ nguyên. AUC tăng 0,5/4 = 0,125 và đạt 1. Ngưỡng 0,6 lúc này tách đúng cả bốn mẫu."
+    ],
+    [
+      "Nguồn",
+      "04-data-classification.pdf · tr. 124–128 về ROC và AUC. Quy tắc gộp điểm hòa và cách tính hình thang được suy ra trong ví dụ này."
+    ]
+  ]
+}

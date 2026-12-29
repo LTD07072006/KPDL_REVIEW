@@ -1,0 +1,501 @@
+[
+  {
+    "group": 1,
+    "title": "Mean, median, mode và midrange trên dãy số",
+    "goal": "Khi đề hỏi “giá trị trung tâm”, xác định đại lượng dựa vào tổng, vị trí, tần số hay hai đầu mút.",
+    "lesson": "2.3",
+    "source": "2. Hieu du lieu (2).pdf · tr. 52–60, 75",
+    "problem": "Dùng bảng lương 12 nhân viên ở trang 75. Tính bốn thước đo trung tâm theo nghìn USD và giải thích vì sao chúng khác nhau.",
+    "table": [
+      [
+        "Vị trí sau sắp xếp",
+        "Lương (nghìn USD)"
+      ],
+      [
+        "1–4",
+        "30, 36, 47, 50"
+      ],
+      [
+        "5–8",
+        "52, 52, 56, 60"
+      ],
+      [
+        "9–12",
+        "62, 70, 110, 215"
+      ]
+    ],
+    "steps": [
+      [
+        "Sắp tăng và giữ mọi lần lặp",
+        "Đánh số từ 1. Giữ cả hai mức 52 vì chúng thuộc hai người. Nếu bỏ một bản ghi, cả vị trí giữa lẫn tần số đều đổi.",
+        "n = 12. Giá trị nhỏ nhất là 30, lớn nhất là 215. Vị trí thứ 6 và 7 lần lượt là 52 và 56."
+      ],
+      [
+        "Tính mean từ toàn bộ quan sát",
+        "Trung bình cộng là mức mỗi người nhận nếu chia đều tổng lương. Cộng theo từng hàng để kiểm tra số hạng.",
+        "Ba hàng có tổng 163, 220 và 457. Mean = (163 + 220 + 457)/12 = 840/12 = 70."
+      ],
+      [
+        "Tính median từ vị trí giữa",
+        "Với n lẻ, lấy giá trị tại (n + 1)/2. Với n chẵn và dữ liệu số, lấy trung bình hai giá trị tại n/2 và n/2 + 1.",
+        "Median = (52 + 56)/2 = 54. Có sáu người dưới 54 và sáu người trên 54."
+      ],
+      [
+        "Tìm mode theo tần số",
+        "Đếm số lần mỗi giá trị xuất hiện. Nếu nhiều giá trị cùng đạt tần số cao nhất lớn hơn 1, liệt kê đủ. Theo quy ước trang 58, mọi giá trị chỉ xuất hiện một lần thì không có mode.",
+        "52 xuất hiện hai lần, các mức khác chỉ một lần. Mode là 52."
+      ],
+      [
+        "Tính midrange bằng hai cực trị",
+        "Trung điểm của khoảng biến thiên nằm cách đều min và max. Nó bỏ qua mọi giá trị ở giữa.",
+        "Midrange = (30 + 215)/2 = 122,5. Mức 215 kéo trung điểm lên cao dù 11 trong 12 người nhận dưới 122,5."
+      ]
+    ],
+    "answer": "Mean = 70, median = 54, mode = 52, midrange = 122,5 nghìn USD. Nếu cần mô tả người đứng giữa theo lương, dùng 54. Nếu cần suy ra tổng quỹ lương từ số người, dùng 70.",
+    "traps": [
+      [
+        "Chọn 215 làm mode vì lớn nhất",
+        "Tìm mức có số lần xuất hiện cao nhất. Tần số 2 cho biết số người, còn 52 mới là mức lương cần trả lời."
+      ],
+      [
+        "Tính (215 − 30)/2",
+        "Đó là nửa độ rộng. Hãy cộng thêm mốc 30 để đi từ độ dài đến tọa độ trung điểm."
+      ]
+    ],
+    "check": "Nhân 70 với 12 phải thu lại 840. Trung điểm 122,5 cách mỗi đầu đúng 92,5. Median không bắt buộc trùng một mức đã quan sát.",
+    "quiz": [
+      "Nếu thay 215 bằng 275 và giữ nguyên 11 mức khác, mean mới là bao nhiêu nghìn USD?",
+      75,
+      "Tổng tăng 60 nên trung bình tăng 60/12 = 5. Hai vị trí giữa giữ nguyên, còn midrange tăng 60/2 = 30."
+    ]
+  },
+  {
+    "group": 1,
+    "title": "Từ bảng tần số đến trung bình có trọng số và trung vị",
+    "goal": "Nhận ra khi một dòng đại diện cho nhiều người. Tính trực tiếp từ tần số mà không cần chép lại cả dãy.",
+    "lesson": "2.8",
+    "source": "2. Hieu du lieu (2).pdf · tr. 52–59",
+    "problem": "Ví dụ tự luyện. Một lớp có ba mức điểm như bảng. Tính mean, median, mode và midrange. Tìm thêm số học viên cần đạt 8 để mean mới đúng bằng 6.",
+    "table": [
+      [
+        "Điểm x",
+        "Số người f"
+      ],
+      [
+        "2",
+        "3"
+      ],
+      [
+        "5",
+        "2"
+      ],
+      [
+        "8",
+        "5"
+      ]
+    ],
+    "steps": [
+      [
+        "Nhận diện ý nghĩa của trọng số",
+        "Mỗi quan sát có trọng số 1. Khi gộp các quan sát cùng điểm, mức điểm x xuất hiện f lần nên đóng góp x × f vào tổng.",
+        "Có 3 + 2 + 5 = 10 người. Tổng điểm = 2 × 3 + 5 × 2 + 8 × 5 = 56."
+      ],
+      [
+        "Chia cho tổng trọng số",
+        "Với trọng số không âm có tổng dương, mean = Σ(wᵢxᵢ)/Σwᵢ. Ở đây wᵢ là số người.",
+        "Mean = 56/10 = 5,6. Nếu dùng tỷ trọng, kết quả vẫn là 2 × 0,3 + 5 × 0,2 + 8 × 0,5 = 5,6."
+      ],
+      [
+        "Đọc vị trí từ tần số tích lũy",
+        "Cộng dồn từ mức thấp nhất. Mỗi tổng tích lũy cho biết vị trí cuối cùng của mức điểm đó.",
+        "Tổng dồn là 3, 5, 10. Vị trí thứ 5 còn thuộc điểm 5, vị trí thứ 6 đã sang điểm 8. Median = (5 + 8)/2 = 6,5. Mode = 8 vì có 5 người. Midrange = (2 + 8)/2 = 5."
+      ],
+      [
+        "Đặt ẩn cho số người thêm vào",
+        "Thêm m người đạt 8 làm tăng cả tổng điểm lẫn số người. Sau khi giải, kiểm tra m là số nguyên không âm.",
+        "(56 + 8m)/(10 + m) = 6 dẫn đến 56 + 8m = 60 + 6m. Suy ra 2m = 4, vậy m = 2."
+      ]
+    ],
+    "answer": "Mean = 5,6, median = 6,5, mode = 8, midrange = 5. Cần thêm hai người đạt 8.",
+    "traps": [
+      [
+        "Tính (2 + 5 + 8)/3",
+        "Kết quả 5 gán cho ba mức số người bằng nhau. Muốn trung bình theo học viên, phải giữ đúng tần số."
+      ],
+      [
+        "Xem cột trọng số bất kỳ như số người",
+        "Trọng số môn học hoặc độ quan trọng chưa cho biết số quan sát. Chỉ dùng cách tìm vị trí ở đây khi trọng số đúng là tần số."
+      ]
+    ],
+    "check": "Thế m = 2 được 72/12 = 6. Tăng số người có điểm trên trung bình ban đầu phải làm mean tăng.",
+    "quiz": [
+      "Vẫn số người ban đầu. Nếu một người được sửa từ 2 lên 8, mean mới bằng bao nhiêu điểm?",
+      6.2,
+      "Tổng tăng 8 − 2 = 6, số người giữ nguyên. Mean mới = 62/10 = 6,2."
+    ]
+  },
+  {
+    "group": 2,
+    "title": "Range, phân vị và tứ phân vị theo quy ước của đề",
+    "goal": "Đổi giữa phân vị, phần trăm và thứ hạng. Phân biệt cách lấy trung vị hai nửa, hạng gần trên và nội suy tuyến tính.",
+    "lesson": "2.8",
+    "source": "2. Hieu du lieu (2).pdf · tr. 63–70, 75",
+    "problem": "Dùng dãy lương đã sắp ở trang 75. Tính range, Q₁, Q₂, Q₃ và IQR theo trung vị hai nửa. Đối chiếu với cách lấy hạng ⌈np⌉. Riêng P₉₀ dùng nội suy h = (n − 1)p, chỉ số từ 0. Đơn vị nghìn USD.",
+    "table": [
+      [
+        "Vị trí từ 1",
+        "Giá trị tăng dần"
+      ],
+      [
+        "1–6",
+        "30, 36, 47, 50, 52, 52"
+      ],
+      [
+        "7–12",
+        "56, 60, 62, 70, 110, 215"
+      ]
+    ],
+    "steps": [
+      [
+        "Tìm hai đầu và tỷ lệ cần tra",
+        "Range dùng toàn bộ miền. Pₖ ứng với p = k/100, thập phân vị Dⱼ ứng với p = j/10. Q₁, Q₂, Q₃ lần lượt ứng với 0,25, 0,5 và 0,75.",
+        "Range = 215 − 30 = 185. P₉₀ cũng là D₉. Ba mốc tứ phân vị chia dãy thành bốn phần."
+      ],
+      [
+        "Chia đôi rồi tìm trung vị",
+        "Dãy chẵn có hai nửa không chồng nhau. Mỗi nửa có 6 số nên trung vị nằm giữa số thứ 3 và 4 của nửa đó. Nếu dãy lẻ, cần xác định đề có đưa trung vị chung vào cả hai nửa hay không.",
+        "Q₁ = (47 + 50)/2 = 48,5. Q₂ = (52 + 56)/2 = 54. Q₃ = (62 + 70)/2 = 66. IQR = Q₃ − Q₁ = 17,5."
+      ],
+      [
+        "Đối chiếu khi đề buộc chọn một quan sát",
+        "Với 0 < p ≤ 1, quy ước hạng ⌈np⌉ lấy vị trí nguyên nhỏ nhất không dưới np, đếm từ 1. Đây là một cách cụ thể để chọn giá trị có sẵn.",
+        "Với n = 12, ba hạng là 3, 6, 9. Đọc được 47, 52, 62 và IQR = 62 − 47 = 15. Trang 70 in Q₃ = 32, mâu thuẫn với thứ tự các phân vị và IQR trên chính trang đó."
+      ],
+      [
+        "Nội suy tại vị trí lẻ",
+        "Đặt h = (n − 1)p, j = ⌊h⌋ và t = h − j. Nếu t = 0 lấy xⱼ. Nếu t > 0, đi từ xⱼ sang xⱼ₊₁ một phần t của khoảng cách. Ở bước này chỉ số bắt đầu từ 0.",
+        "P₉₀ có h = 11 × 0,9 = 9,9. Chỉ số 9 và 10 tương ứng vị trí 10 và 11. P₉₀ = 70 + 0,9 × (110 − 70) = 106."
+      ]
+    ],
+    "answer": "Theo trung vị hai nửa, range = 185, Q₁ = 48,5, Q₂ = 54, Q₃ = 66 và IQR = 17,5. Theo hạng ⌈np⌉, IQR = 15. Theo nội suy đã cho, P₉₀ = 106 nghìn USD.",
+    "traps": [
+      [
+        "Dùng Q₁ của cách này và Q₃ của cách khác",
+        "Chọn chung một quy ước cho toàn bộ bộ tứ phân vị. Khi đề cho cách tính, ghi cách đó ngay ở đầu lời giải."
+      ],
+      [
+        "Lấy vị trí thứ 9 khi j = 9",
+        "Chỉ số 0 đã là phần tử đầu. Chỉ số 9 là phần tử thứ 10, ở đây bằng 70."
+      ]
+    ],
+    "check": "Luôn kiểm min ≤ Q₁ ≤ Q₂ ≤ Q₃ ≤ max và 0 ≤ IQR ≤ range. P₉₀ phải ở giữa 70 và 110 với phép nội suy đã cho.",
+    "quiz": [
+      "Theo nội suy h = (n − 1)p ở trên, P₂₅ của dãy lương bằng bao nhiêu nghìn USD?",
+      49.25,
+      "h = 2,75 nằm giữa chỉ số 2 và 3. Giá trị là 47 + 0,75 × (50 − 47) = 49,25. Đây là quy ước khác với trung vị hai nửa."
+    ]
+  },
+  {
+    "group": 2,
+    "title": "Dựng boxplot và tìm ngoại lai theo quy tắc 1,5 IQR",
+    "goal": "Từ dữ liệu gốc, tìm phần hộp, hai hàng rào, vị trí thật của hai râu và các điểm vẽ riêng.",
+    "lesson": "2.3",
+    "source": "2. Hieu du lieu (2).pdf · tr. 69, 71–78",
+    "problem": "Dựng lại hình lương ở trang 75. Lấy trung vị từng nửa để tính tứ phân vị. Râu dừng ở quan sát xa nhất còn trong hai hàng rào, tính cả dấu bằng. Đơn vị nghìn USD.",
+    "table": [
+      [
+        "Nửa mẫu",
+        "Giá trị tăng dần"
+      ],
+      [
+        "Dưới",
+        "30, 36, 47, 50, 52, 52"
+      ],
+      [
+        "Trên",
+        "56, 60, 62, 70, 110, 215"
+      ]
+    ],
+    "steps": [
+      [
+        "Dựng năm số tóm tắt",
+        "Giữ nguyên toàn bộ quan sát để tính phân vị trước khi gắn cờ. Hộp trải từ Q₁ đến Q₃, vạch trong hộp đặt tại Q₂.",
+        "Min = 30, Q₁ = (47 + 50)/2 = 48,5, Q₂ = (52 + 56)/2 = 54, Q₃ = (62 + 70)/2 = 66, max = 215."
+      ],
+      [
+        "Tính hai ngưỡng sàng lọc",
+        "Mở rộng ra ngoài mỗi cạnh hộp một đoạn 1,5 lần chiều dài hộp. Đo từ hai mép, không đo từ trung vị.",
+        "IQR = 66 − 48,5 = 17,5. Đoạn mở rộng là 26,25. Rào dưới = 48,5 − 26,25 = 22,25. Rào trên = 66 + 26,25 = 92,25."
+      ],
+      [
+        "Quét từ hai đầu dãy vào giữa",
+        "Đánh dấu riêng mọi x < 22,25 hoặc x > 92,25. Quan sát đầu tiên còn lại từ mỗi phía là đầu râu tương ứng.",
+        "Từ trái, 30 đã trong rào. Từ phải, 215 và 110 vượt rào, tiếp theo là 70 trong rào. Hai râu kết thúc ở 30 và 70."
+      ],
+      [
+        "Vẽ theo tỷ lệ trên cùng một trục",
+        "Đánh dấu râu, hai cạnh hộp và trung vị theo đúng khoảng cách số học. Đặt từng điểm ngoài rào tại tọa độ riêng.",
+        "Từ trái qua phải, ghi 30, mép hộp 48,5, vạch 54, mép hộp 66, đầu râu 70, hai chấm 110 và 215. Phần hộp bên phải trung vị dài 12, bên trái dài 5,5."
+      ]
+    ],
+    "answer": "Hộp [48,5 đến 66], trung vị 54, hai đầu râu 30 và 70. Có hai ngoại lai được gắn cờ là 110 và 215. Giá trị lớn nhất của mẫu vẫn là 215.",
+    "traps": [
+      [
+        "Đặt râu trên tại 92,25",
+        "Đó là ngưỡng xét. Dãy không có quan sát 92,25 nên râu phải dừng ở 70."
+      ],
+      [
+        "Xóa ngay các điểm ngoài rào rồi vẽ lại",
+        "Đây là các quan sát cần kiểm tra. Chưa đủ căn cứ kết luận dữ liệu sai. Xóa rồi tính lại sẽ đổi phân vị của mẫu gốc."
+      ],
+      [
+        "Áp dụng một quy ước râu cho mọi biểu đồ",
+        "Nếu đề quy định râu min–max thì râu trên tới 215. Hãy đọc chú thích hình trước khi suy ra cực trị."
+      ]
+    ],
+    "check": "Có 10 quan sát trong rào và 2 điểm tách riêng, tổng vẫn là 12. Độ dài hộp phải đúng bằng IQR.",
+    "quiz": [
+      "Giữ nguyên hai hàng rào đã tính. Giá trị nguyên nhỏ nhất vượt hẳn rào trên là bao nhiêu nghìn USD?",
+      93,
+      "Rào trên 92,25 nằm giữa 92 và 93. Cần lớn hơn rào nên chọn 93."
+    ]
+  },
+  {
+    "group": 3,
+    "title": "Pearson từ bảng cặp số và kiểm tra dấu",
+    "goal": "Đo xu hướng tuyến tính của hai cột số đã ghép đúng từng quan sát.",
+    "lesson": "2.6",
+    "source": "2. Hieu du lieu (2).pdf · tr. 85, 88–92, 106",
+    "problem": "Ví dụ tự luyện. Năm học viên có số giờ ôn X và số câu đúng Y như bảng. Tính hệ số tương quan Pearson của mẫu, làm tròn đến ba chữ số thập phân.",
+    "table": [
+      [
+        "Học viên",
+        "X",
+        "Y"
+      ],
+      [
+        "A",
+        "1",
+        "4"
+      ],
+      [
+        "B",
+        "2",
+        "4"
+      ],
+      [
+        "C",
+        "3",
+        "5"
+      ],
+      [
+        "D",
+        "4",
+        "7"
+      ],
+      [
+        "E",
+        "5",
+        "5"
+      ]
+    ],
+    "steps": [
+      [
+        "Giữ đúng cặp và tìm tâm từng cột",
+        "Cùng một dòng phải thuộc cùng học viên. Tâm cho biết mỗi điểm cao hay thấp hơn mức trung bình của chính cột đó.",
+        "x̄ = (1 + 2 + 3 + 4 + 5)/5 = 3. ȳ = (4 + 4 + 5 + 7 + 5)/5 = 5."
+      ],
+      [
+        "Lập hai cột độ lệch",
+        "Với từng dòng i, tính uᵢ = xᵢ − x̄ và vᵢ = yᵢ − ȳ. Mỗi cột độ lệch phải có tổng bằng 0 trước khi làm tròn.",
+        "Theo thứ tự A đến E, u = (−2, −1, 0, 1, 2) và v = (−1, −1, 0, 2, 0)."
+      ],
+      [
+        "Tính ba tổng",
+        "Cộng tích cùng dòng để đo xu hướng biến thiên chung. Cộng bình phương từng cột để đo độ lớn của từng vectơ độ lệch.",
+        "Σuv = 2 + 1 + 0 + 2 + 0 = 5. Σu² = 4 + 1 + 0 + 1 + 4 = 10. Σv² = 1 + 1 + 0 + 4 + 0 = 6."
+      ],
+      [
+        "Chuẩn hóa rồi mới làm tròn",
+        "r = Σuv / √(Σu² × Σv²). Nếu một biến là hằng, tổng bình phương độ lệch bằng 0 nên r không xác định.",
+        "r = 5/√60 ≈ 0,645497. Làm tròn trực tiếp từ giá trị đầy đủ được 0,645."
+      ]
+    ],
+    "answer": "r ≈ 0,645. Trong mẫu này, hai biến có quan hệ tuyến tính cùng chiều. Không thể suy ra một giờ ôn thêm sẽ làm tăng đúng 0,645 câu hay chứng minh quan hệ nhân quả.",
+    "traps": [
+      [
+        "Sắp X và Y độc lập cho dễ tính",
+        "Việc đó đổi các cặp quan sát và có thể tạo tương quan giả. Chỉ được hoán vị đồng thời cả dòng."
+      ],
+      [
+        "Chia thêm cho n − 1",
+        "Nếu dùng hiệp phương sai mẫu và hai độ lệch chuẩn mẫu, các hệ số n − 1 triệt tiêu. Dùng ba tổng trên thì không chia lần nữa."
+      ],
+      [
+        "Từ r = 0 suy ra độc lập",
+        "Nếu X nhận −1, 0, 1 với tần số bằng nhau và Y = X² thì các tích độ lệch triệt tiêu. Y vẫn do X quyết định."
+      ]
+    ],
+    "check": "Kết quả phải thuộc [−1, 1]. Các tích khác 0 trong ví dụ đều dương nên dấu của r phải dương.",
+    "quiz": [
+      "Giữ X, thay Y bằng số câu sai Z = 10 − Y. Pearson giữa X và Z bằng bao nhiêu? Làm tròn ba chữ số thập phân.",
+      -0.645,
+      "Độ lệch của Z bằng đối của độ lệch Y. Tử số đổi dấu còn tổng bình phương giữ nguyên, nên r mới là −5/√60 ≈ −0,645."
+    ],
+    "decimals": 3
+  },
+  {
+    "group": 3,
+    "title": "Spearman khi có và khi không có hạng hòa",
+    "goal": "Chuyển mỗi biến sang hạng rồi tính Pearson trên hai dãy hạng. Nhận ra khi nào dùng được công thức rút gọn.",
+    "lesson": "2.7",
+    "source": "2. Hieu du lieu (2).pdf · tr. 88–89, 94–95",
+    "problem": "Ví dụ tự luyện. Tính Spearman giữa X và Y của năm đối tượng. Xếp tăng ở cả hai cột, nhỏ nhất nhận hạng 1, các quan sát hòa nhận hạng trung bình. Làm tròn hệ số đến ba chữ số thập phân.",
+    "table": [
+      [
+        "Đối tượng",
+        "X",
+        "Y"
+      ],
+      [
+        "A",
+        "10",
+        "3"
+      ],
+      [
+        "B",
+        "20",
+        "1"
+      ],
+      [
+        "C",
+        "20",
+        "2"
+      ],
+      [
+        "D",
+        "40",
+        "5"
+      ],
+      [
+        "E",
+        "50",
+        "4"
+      ]
+    ],
+    "steps": [
+      [
+        "Gán hạng đúng cho giá trị trùng",
+        "Hai giá trị 20 chiếm chỗ thứ 2 và 3. Chia đều tổng hạng của hai chỗ để không phá hòa tùy ý. Hạng kế tiếp vẫn là 4.",
+        "Theo A–E, R = (1 | 2,5 | 2,5 | 4 | 5), trong đó B và C cùng nhận (2 + 3)/2 = 2,5. Y đã là các số từ 1 đến 5 nên S lần lượt bằng 3, 1, 2, 5, 4."
+      ],
+      [
+        "Trừ hạng trung bình",
+        "Với hạng bắt đầu từ 1 và dùng hạng trung bình khi hòa, tổng mỗi cột bằng n(n + 1)/2. Hạng trung bình là (n + 1)/2.",
+        "Tổng mỗi cột là 15 và trung bình là 3. Độ lệch R lần lượt là −2, −0,5, −0,5, 1, 2. Độ lệch S là 0, −2, −1, 2, 1."
+      ],
+      [
+        "Áp dụng Pearson trên hạng",
+        "Nhân các độ lệch cùng dòng rồi cộng, tiếp đó tính hai tổng bình phương. Dùng giá trị hạng thực, kể cả phần thập phân.",
+        "Tổng tích = 0 + 1 + 0,5 + 2 + 2 = 5,5. Hai tổng bình phương là 4 + 0,25 + 0,25 + 1 + 4 = 9,5 và 0 + 4 + 1 + 4 + 1 = 10. Vậy ρₛ = 5,5/√95 ≈ 0,564."
+      ],
+      [
+        "Đối chiếu với trường hợp không hòa",
+        "Khi cả hai cột không có hạng hòa, có thể dùng ρₛ = 1 − 6Σdᵢ²/[n(n² − 1)] với dᵢ = Rᵢ − Sᵢ. Khi có hòa, dùng cách trên vì tổng bình phương độ lệch của hạng đã thay đổi.",
+        "Nếu thay riêng X của C bằng 30, R thành 1, 2, 3, 4, 5. Khi đó Σd² = 4 + 1 + 1 + 1 + 1 = 8. Kết quả mới là 1 − 48/120 = 0,6."
+      ]
+    ],
+    "answer": "Dữ liệu gốc có hạng hòa cho Spearman ≈ 0,564. Sau khi đổi X của C thành 30 thì hệ số là 0,6.",
+    "traps": [
+      [
+        "Xếp 20, 20 thành 2, 2 rồi cho 40 hạng 3",
+        "Đó là cách đánh hạng dày. Tổng hạng bị thay đổi. Dùng 2,5 cho cả B và C, sau đó đến 4."
+      ],
+      [
+        "Coi ρₛ = 1 là bằng chứng đường thẳng",
+        "Đồng hạng hoàn toàn theo cùng thứ tự có thể xuất hiện với quan hệ tăng phi tuyến, chẳng hạn X dương và Y = X²."
+      ]
+    ],
+    "check": "Tổng hạng bằng 15 ở cả hai cột. Nếu mọi giá trị của một biến trùng nhau thì hạng biến đó là hằng, khiến mẫu số Pearson trên hạng bằng 0.",
+    "quiz": [
+      "Nếu mọi giá trị X gốc đều được bình phương còn Y giữ nguyên, Spearman mới bằng bao nhiêu? Làm tròn ba chữ số thập phân.",
+      0.564,
+      "X chỉ gồm số dương. Bình phương giữ nguyên thứ tự và cặp hòa nên cả hai dãy hạng không đổi."
+    ],
+    "decimals": 3
+  },
+  {
+    "group": 3,
+    "title": "Kiểm định χ² độc lập từ bảng chéo",
+    "goal": "Từ số đếm quan sát, lập bảng kỳ vọng, tính đóng góp từng ô và ra quyết định theo mức ý nghĩa.",
+    "lesson": "2.7",
+    "source": "2. Hieu du lieu (2).pdf · tr. 97–104, 106",
+    "problem": "Giải bài trang 104. Kiểm tra nhóm và loại có liên hệ hay không bằng χ² Pearson không hiệu chỉnh liên tục. Giả sử các quan sát độc lập, mỗi người chỉ góp một ô. Dùng α = 0,05 và giá trị tới hạn 3,841 khi bậc tự do bằng 1.",
+    "table": [
+      [
+        "Nhóm",
+        "Loại A",
+        "Loại B"
+      ],
+      [
+        "1",
+        "20",
+        "30"
+      ],
+      [
+        "2",
+        "25",
+        "25"
+      ]
+    ],
+    "steps": [
+      [
+        "Đặt giả thuyết và tính tổng biên",
+        "H₀ phát biểu nhóm và loại độc lập. H₁ phát biểu chúng có liên hệ. Tính riêng tổng hàng và tổng cột từ tần số quan sát O.",
+        "Hai hàng đều có 50 người. Cột A có 20 + 25 = 45 người, cột B có 30 + 25 = 55 người. Tổng N = 100."
+      ],
+      [
+        "Tính E nếu H₀ đúng",
+        "Nếu độc lập, mỗi nhóm có cùng tỷ lệ kỳ vọng như toàn mẫu. Eᵢⱼ = tổng hàng i × tổng cột j / N. Tần số kỳ vọng có thể lẻ vì là mức trung bình theo giả thuyết.",
+        "Mỗi hàng có E(A) = 50 × 45/100 = 22,5 và E(B) = 50 × 55/100 = 27,5. Cả bốn ô đều có E lớn hơn 5 nên không gặp vấn đề ô kỳ vọng nhỏ."
+      ],
+      [
+        "Cộng đóng góp của tất cả ô",
+        "Mỗi ô góp (O − E)²/E. Chênh lệch dương và âm đều là bằng chứng lệch khỏi độc lập. Chia cho E để xét độ lệch theo quy mô kỳ vọng.",
+        "Hàng 1 lệch −2,5 và +2,5. Hàng 2 lệch +2,5 và −2,5. Vì thế χ² = 2 × (6,25/22,5 + 6,25/27,5) ≈ 1,0101."
+      ],
+      [
+        "Chọn đúng bậc tự do và miền bác bỏ",
+        "Bảng r hàng và c cột không tính dòng tổng có df = (r − 1)(c − 1). Với tổng biên cố định, biết một ô của bảng 2 × 2 sẽ suy ra cả ba ô kia. Mức lệch lớn nằm ở đuôi phải.",
+        "df = (2 − 1)(2 − 1) = 1. Vì 1,0101 < 3,841 nên không bác bỏ H₀ ở mức 5%."
+      ],
+      [
+        "Diễn giải theo câu hỏi",
+        "Phân biệt chênh lệch quan sát và bằng chứng thống kê. Báo cả tỷ lệ từng nhóm để người đọc thấy chiều chênh lệch.",
+        "Tỷ lệ loại A là 20/50 = 40% ở nhóm 1 và 25/50 = 50% ở nhóm 2. Chênh 10 điểm phần trăm trong mẫu vẫn chưa đủ để kết luận có liên hệ ở mức đã chọn."
+      ]
+    ],
+    "answer": "χ² ≈ 1,0101, df = 1. Chưa đủ bằng chứng bác bỏ giả thuyết độc lập ở mức ý nghĩa 0,05.",
+    "traps": [
+      [
+        "Chỉ cộng hai ô vì các độ lệch đối nhau",
+        "Các độ lệch được bình phương trước khi cộng. Hãy tính đủ bốn ô và bỏ hàng, cột tổng."
+      ],
+      [
+        "Chia cho O thay vì E hoặc làm tròn E",
+        "Dùng tần số kỳ vọng nguyên độ chính xác ở mẫu số. Với E = 0 phải xem lại cấu trúc bảng, không chia trực tiếp."
+      ],
+      [
+        "Kết luận đã chứng minh độc lập",
+        "Không bác bỏ H₀ chỉ mô tả mức bằng chứng của mẫu này. Ngay cả khi bác bỏ H₀, kiểm định cũng không chứng minh quan hệ nhân quả."
+      ]
+    ],
+    "check": "Hai hàng kỳ vọng phải cộng lại thành 45 và 55 theo cột. Tổng E toàn bảng bằng 100, trùng tổng O. Đổi chỗ hai hàng không được làm thay đổi χ².",
+    "quiz": [
+      "Nếu lặp khảo sát trên mẫu độc lập lớn gấp 4 và tất cả số đếm O đều gấp 4, χ² mới bằng bao nhiêu? Làm tròn ba chữ số thập phân.",
+      4.04,
+      "E cũng tăng gấp 4. Mỗi đóng góp có tử tăng 16 lần và mẫu tăng 4 lần, nên χ² mới ≈ 4,0404. Giá trị này vượt 3,841."
+    ],
+    "decimals": 3
+  }
+]

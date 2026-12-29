@@ -1,0 +1,753 @@
+[
+  {
+    "group": 4,
+    "title": "Điền khuyết theo cột và theo nhóm",
+    "goal": "Nhận biết mẫu nào được dùng để ước lượng và cách một ngoại lệ tác động lên giá trị điền.",
+    "lesson": "3.1",
+    "source": "3. Tien xu ly du lieu (1).pdf · tr. 12–19",
+    "problem": "Dùng tập học để điền số phút xử lý còn thiếu của A. So sánh trung bình chung, trung vị chung và trung bình theo nhóm. Nhóm là loại dịch vụ đã biết trước. Không có bản ghi khác bị thiếu.",
+    "table": [
+      [
+        "Tập",
+        "Nhóm",
+        "Số phút"
+      ],
+      [
+        "Học",
+        "A",
+        "4, 6, ?"
+      ],
+      [
+        "Học",
+        "B",
+        "8, 42"
+      ],
+      [
+        "Kiểm tra",
+        "A",
+        "100"
+      ]
+    ],
+    "steps": [
+      [
+        "Khoanh dữ liệu hợp lệ",
+        "Giữ các giá trị quan sát được trong tập học. Ô trống chưa phải số 0. Dữ liệu kiểm tra không tham gia ước lượng.",
+        "Dãy sau sắp xếp là 4, 6, 8, 42. Có bốn giá trị đã biết trong năm dòng học."
+      ],
+      [
+        "Tính hai đại diện toàn cột",
+        "Trung bình chia tổng cho số giá trị đã biết. Khi số lượng chẵn, trung vị lấy trung bình hai vị trí giữa.",
+        "Tổng 60 cho trung bình 60/4 = 15 phút. Hai số giữa là 6 và 8 nên trung vị bằng 7 phút. Giá trị 42 kéo trung bình lên cao."
+      ],
+      [
+        "Thu hẹp về nhóm cần điền",
+        "Nếu đề yêu cầu trung bình theo nhóm, lọc đúng nhóm trước khi tính tổng và mẫu số.",
+        "A có 4 và 6 nên điền (4 + 6)/2 = 5 phút. Biết loại dịch vụ giúp chọn nhóm. Nếu nhóm không còn số hợp lệ, cần quy tắc dự phòng, chẳng hạn dùng trung vị toàn cột học."
+      ]
+    ],
+    "answer": "Ba cách lần lượt cho 15, 7 và 5 phút. Hãy ghi rõ cách đã áp dụng cho chính ô thiếu.",
+    "traps": [
+      [
+        "Chia 60 cho 5",
+        "Cách này ngầm thay ô thiếu bằng 0, cho 12 thay vì 15."
+      ],
+      [
+        "Dùng nhãn cần dự đoán làm nhóm",
+        "Khi triển khai chưa biết nhãn đó. Chỉ dùng khóa nhóm có sẵn lúc dự báo."
+      ],
+      [
+        "Gộp 100 vào nhóm A",
+        "Điểm kiểm tra làm thay đổi thông số học, gây rò rỉ dữ liệu."
+      ]
+    ],
+    "check": "Điền trung bình chung phải bảo toàn trung bình cột học, vì (60 + 15)/5 = 15. Phương sai vẫn có thể thay đổi.",
+    "quiz": [
+      "Thêm một quan sát học A có 11 phút. Dùng trung bình nhóm, ô trống nhận bao nhiêu phút?",
+      7,
+      "Ba giá trị đã biết của A có tổng 4 + 6 + 11 = 21. Chia cho 3 được 7 phút."
+    ]
+  },
+  {
+    "group": 4,
+    "title": "Nhận diện nhiễu bằng phần dư hồi quy",
+    "goal": "Tách giá trị lớn đúng xu hướng khỏi quan sát lệch nhiều so với dự đoán.",
+    "lesson": "3.1",
+    "source": "3. Tien xu ly du lieu (1).pdf · tr. 20–28, 48",
+    "problem": "Cảm biến có đường tham chiếu ŷ = 2x + 1. Gắn cờ khi |y − ŷ| > 3. Chỉ thay các điểm bị gắn cờ bằng ŷ sau khi xác nhận lỗi đo. Tìm dãy đã làm sạch và sai số tuyệt đối trung bình ban đầu.",
+    "table": [
+      [
+        "x",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      [
+        "y",
+        "3",
+        "8",
+        "13",
+        "9"
+      ]
+    ],
+    "steps": [
+      [
+        "Tính mức kỳ vọng",
+        "Giữ nguyên mô hình đề cho. Dùng từng x để tính mức tham chiếu thay vì đánh giá y tách biệt.",
+        "Tại x = 1, 2, 3, 4 lần lượt thu được ŷ = 3, 5, 7, 9."
+      ],
+      [
+        "So phần dư với ngưỡng",
+        "Tính e = y − ŷ. Lấy trị tuyệt đối khi cả sai lệch tăng lẫn giảm đều quan trọng.",
+        "e = 0, 3, 6, 0. Sai số tuyệt đối trung bình là (0 + 3 + 6 + 0)/4 = 2,25. Chỉ x = 3 thỏa |e| > 3."
+      ],
+      [
+        "Áp dụng quy tắc hiệu chỉnh",
+        "Gắn cờ nhằm chọn điểm cần xác minh. Ở đây đề cho phép sửa khi đã xác nhận nhiễu.",
+        "Thay 13 bằng 7. Giữ 8 vì độ lệch đúng 3. Nếu đề yêu cầu làm mịn toàn bộ bằng đường hồi quy thì cả 8 cũng sẽ thành 5."
+      ]
+    ],
+    "answer": "Sau xác nhận, dãy là 3, 8, 7, 9. Sai số tuyệt đối trung bình trước xử lý bằng 2,25.",
+    "traps": [
+      [
+        "Thấy 13 lớn nhất nên xóa ngay",
+        "Độ lệch phải được xét theo biến giải thích và quá trình đo. Giá trị hiếm có thể là tín hiệu thật."
+      ],
+      [
+        "Gắn cờ cả phần dư đúng 3",
+        "Quy tắc nghiêm ngặt > khác ≥. Ngưỡng này do bài đặt, không phải ngưỡng mặc định của hồi quy."
+      ]
+    ],
+    "check": "Tính lại phần dư của dãy đã sửa, chỉ còn 0, 3, 0, 0. Sai số tuyệt đối trung bình mới bằng 0,75.",
+    "quiz": [
+      "Giữ số liệu gốc nhưng gắn cờ khi |e| ≥ 3. Có bao nhiêu điểm cần kiểm tra?",
+      2,
+      "Các độ lệch 3 và 6 đều đủ điều kiện. Hai độ lệch 0 không được chọn."
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Chuyển thuộc tính định danh sang one-hot",
+    "goal": "Lập đủ cột chỉ báo và kiểm tra ý nghĩa khoảng cách sau khi mã hóa.",
+    "lesson": "3.3",
+    "source": "3. Tien xu ly du lieu (1).pdf · tr. 37, 44–45",
+    "problem": "Mã hóa màu của ba sản phẩm bằng one-hot đầy đủ theo thứ tự Đỏ, Xanh, Vàng. Giữ cột cân nặng. Tính số cột đầu vào và khoảng cách Euclid riêng trên các cột màu giữa P và Q.",
+    "table": [
+      [
+        "Sản phẩm",
+        "Màu",
+        "Cân nặng"
+      ],
+      [
+        "P",
+        "Đỏ",
+        "2"
+      ],
+      [
+        "Q",
+        "Vàng",
+        "3"
+      ],
+      [
+        "R",
+        "Xanh",
+        "2"
+      ]
+    ],
+    "steps": [
+      [
+        "Phân biệt khóa, số đo và loại",
+        "Mã sản phẩm chỉ dùng để nhận diện dòng. Cân nặng có đơn vị số. Màu là biến định danh với ba giá trị phân biệt.",
+        "Bỏ khóa khỏi đặc trưng. Thay một cột màu bằng ba cột nhị phân, giữ một cột số. Tổng 3 + 1 = 4."
+      ],
+      [
+        "Đặt 1 tại cột đúng loại",
+        "Khóa thứ tự từ đầu và dùng chung cho mọi dòng. Không bỏ cột gốc nào trong ba cột chỉ báo vì đề yêu cầu one-hot đầy đủ.",
+        "Ghép cân nặng vào cuối. P = (1,0,0,2), Q = (0,0,1,3), R = (0,1,0,2)."
+      ],
+      [
+        "Tính khoảng cách theo phạm vi đề",
+        "Chỉ trừ ba thành phần của màu. Với hai loại khác nhau, luôn có một vị trí chuyển 1 thành 0 và một vị trí chuyển 0 thành 1.",
+        "P − Q ở phần màu là (1,0,−1). Độ dài bằng √(1 + 0 + 1) = √2."
+      ]
+    ],
+    "answer": "Bốn cột đầu vào. Khoảng cách màu giữa P và Q bằng √2.",
+    "traps": [
+      [
+        "Gán Đỏ = 1, Xanh = 2, Vàng = 3 rồi trừ",
+        "Mã tùy ý khiến Đỏ có vẻ xa Vàng hơn Xanh dù ba màu chỉ là nhãn."
+      ],
+      [
+        "Giữ cả cột màu ban đầu",
+        "Ba cột chỉ báo thay thế cột màu. Không cộng thêm một cột loại vào ma trận số."
+      ]
+    ],
+    "check": "Mỗi dòng có đúng một số 1 trong ba cột màu. Khoảng cách màu giữa hai dòng cùng màu phải bằng 0.",
+    "quiz": [
+      "Nếu tính bình phương khoảng cách Euclid P, Q trên cả bốn cột chưa chuẩn hóa, kết quả là bao nhiêu?",
+      3,
+      "Phần màu góp 2. Chênh cân nặng góp (2 − 3)² = 1. Bình phương khoảng cách là 3."
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Rời rạc hóa đồng độ rộng và đồng độ sâu",
+    "goal": "Phân biệt chia miền số với chia số quan sát, nhất là khi có giá trị sát ranh giới.",
+    "lesson": "3.3",
+    "source": "3. Tien xu ly du lieu (1).pdf · tr. 38–43",
+    "problem": "Chia sáu số thành ba thùng theo từng phương pháp. Với đồng độ rộng, lấy khoảng đóng trái, mở phải, riêng thùng cuối đóng hai đầu. Với đồng độ sâu, chia đều theo vị trí đã sắp xếp.",
+    "table": [
+      [
+        "Dòng",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      [
+        "x",
+        "12",
+        "0",
+        "4",
+        "1",
+        "2",
+        "8"
+      ]
+    ],
+    "steps": [
+      [
+        "Sắp dãy và ghi cực trị",
+        "Số thùng k = 3. Muốn dùng vị trí phải sắp tăng dần. Ghi kèm mã dòng khi cần trả kết quả theo thứ tự nhập.",
+        "Dãy 0, 1, 2, 4, 8, 12 tương ứng các dòng 2, 4, 5, 3, 6, 1. Miền từ 0 đến 12."
+      ],
+      [
+        "Cắt theo trục giá trị",
+        "Đồng độ rộng dùng h = (max − min)/k. Mốc thứ j là min + jh. Xét dấu bằng đúng theo đề.",
+        "h = 4. Các thùng [0,4), [4,8), [8,12] chứa lần lượt (0,1,2), (4), (8,12). Hai mốc 4 và 8 đi sang phải."
+      ],
+      [
+        "Cắt theo số thứ tự",
+        "Đồng độ sâu dùng n/k khi chia hết. Các giá trị kề nhau trong dãy đã sắp được gộp vào cùng khối.",
+        "6/3 = 2 số mỗi thùng nên được (0,1), (2,4), (8,12). Nếu cần mốc giữa hai quan sát kế nhau, chọn (1 + 2)/2 = 1,5 và (4 + 8)/2 = 6."
+      ]
+    ],
+    "answer": "Số phần tử theo độ rộng là 3, 1, 2. Theo độ sâu là 2, 2, 2. Giá trị 2 đổi từ thùng 1 sang thùng 2.",
+    "traps": [
+      [
+        "Bắt mọi thùng đồng độ rộng chứa hai số",
+        "Độ rộng nói về miền giá trị, nên thùng trống cũng có thể xảy ra."
+      ],
+      [
+        "Tách tùy tiện hai giá trị bằng nhau tại ranh giới",
+        "Nếu cần một hàm gán theo giá trị, hai số trùng phải cùng nhãn. Khi đó chấp nhận lệch số lượng hoặc nêu quy ước của đề."
+      ],
+      [
+        "Nhầm đồng độ rộng với đồng độ rộng trên thang log",
+        "Với miền dương 1 đến 1.000 và ba khoảng đều theo log, các mốc là 1, 10, 100, 1.000 do tỷ số liên tiếp bằng nhau."
+      ]
+    ],
+    "check": "Mỗi dòng thuộc đúng một thùng. Cộng số phần tử của ba thùng được 6 ở cả hai cách.",
+    "quiz": [
+      "Chỉ thay cực đại 12 bằng 18. Chia ba khoảng đồng độ rộng như trên. Thùng đầu chứa bao nhiêu giá trị?",
+      4,
+      "Bề rộng mới bằng 6. Các số 0, 1, 2, 4 đều nằm trong [0,6)."
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Làm mịn bằng trung bình, trung vị và biên thùng",
+    "goal": "Tính ba kết quả từ cùng thùng gốc, xử lý hòa khoảng cách đúng quy ước.",
+    "lesson": "3.3",
+    "source": "3. Tien xu ly du lieu (1).pdf · tr. 25–26, 48",
+    "problem": "Sắp xếp tăng rồi tạo hai thùng đồng độ sâu. Làm mịn theo ba cách độc lập. Khi một số cách đều hai biên quan sát, chọn biên thấp.",
+    "table": [
+      [
+        "Dữ liệu",
+        "Giá trị"
+      ],
+      [
+        "Dãy gốc",
+        "9, 2, 1, 5, 20, 8, 14, 3"
+      ]
+    ],
+    "steps": [
+      [
+        "Chốt thành viên mỗi thùng",
+        "Tám giá trị chia đều hai nhóm. Giữ nguyên thùng để so ba cách, tránh dùng đầu ra của cách trước.",
+        "A = (1, 2, 3, 5), B = (8, 9, 14, 20). Mỗi nhóm có bốn số."
+      ],
+      [
+        "Thay bằng trung bình thùng",
+        "Cộng và chia trong từng nhóm. Thay mọi phần tử bằng cùng kết quả, không làm tròn khi chưa có yêu cầu.",
+        "A có tổng 11 nên mỗi số thành 2,75. B có tổng 51 nên mỗi số thành 12,75."
+      ],
+      [
+        "Thay bằng trung vị thùng",
+        "Với bốn số, lấy trung bình của số thứ hai và thứ ba trong từng thùng gốc.",
+        "A cho (2 + 3)/2 = 2,5. B cho (9 + 14)/2 = 11,5. Mỗi giá trị đại diện lặp lại bốn lần."
+      ],
+      [
+        "Thay bằng biên gần nhất",
+        "Mỗi thùng dùng hai cực trị quan sát. So khoảng cách tới từng đầu, hoặc so với trung điểm hai đầu.",
+        "A có biên 1 và 5, mốc giữa 3. B có biên 8 và 20, mốc giữa 14. Hai điểm hòa 3 và 14 đều về biên thấp."
+      ]
+    ],
+    "answer": "Theo trung bình, mỗi thùng lặp 2,75 hoặc 12,75. Theo trung vị, lặp 2,5 hoặc 11,5. Theo biên, dãy là (1,1,1,5) và (8,8,8,20).",
+    "traps": [
+      [
+        "Lấy biên chung 1 và 20 cho cả dãy",
+        "Phải xác định biên riêng sau khi chia thùng."
+      ],
+      [
+        "Dùng một nhãn thùng thay cho số đã làm mịn",
+        "Rời rạc hóa gán nhãn khoảng. Làm mịn ở đây thay giá trị bằng số đại diện."
+      ]
+    ],
+    "check": "Chỉ cách dùng trung bình bảo đảm bảo toàn tổng từng thùng trước làm tròn. 4 × 12,75 = 51 đúng bằng tổng B.",
+    "quiz": [
+      "Nếu hòa chọn biên cao, tổng mới của thùng B sau làm mịn theo biên bằng bao nhiêu?",
+      56,
+      "B trở thành 8, 8, 20, 20 vì 14 ở giữa được thay bằng 20. Tổng là 56."
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Min–max và phép tính ngược",
+    "goal": "Đổi miền tuyến tính, xử lý điểm mới ngoài miền và tìm lại x gốc.",
+    "lesson": "3.7",
+    "source": "3. Tien xu ly du lieu (1).pdf · tr. 51–52",
+    "problem": "Miền học của X là [20,60]. Đưa về [−1,1] theo min–max, không cắt ngưỡng. Tính giá trị cho 30 và 70 rồi tìm x ứng với điểm 0,25.",
+    "table": [
+      [
+        "Tập",
+        "Giá trị"
+      ],
+      [
+        "Học",
+        "20, 30, 60"
+      ],
+      [
+        "Mới",
+        "70"
+      ]
+    ],
+    "steps": [
+      [
+        "Tính tỷ lệ đã đi trên miền gốc",
+        "Đặt t = (x − min)/(max − min). Dùng cực trị của tập học cho cả điểm mới.",
+        "Miền có độ dài 40. Với 30, t = 10/40 = 0,25. Với 70, t = 50/40 = 1,25."
+      ],
+      [
+        "Đổi đơn vị và dời gốc",
+        "Đích [a,b] dùng x′ = a + t(b − a). Cộng a sau khi nhân độ rộng mới.",
+        "Với 30, x′ = −1 + 2 × 0,25 = −0,5. Với 70, x′ = −1 + 2 × 1,25 = 1,5."
+      ],
+      [
+        "Đảo từng phép tính",
+        "Lấy t = (x′ − a)/(b − a) rồi x = min + t(max − min).",
+        "Với x′ = 0,25, t = 1,25/2 = 0,625. Suy ra x = 20 + 0,625 × 40 = 45."
+      ]
+    ],
+    "answer": "30 thành −0,5. Điểm mới 70 thành 1,5. Điểm chuẩn hóa 0,25 xuất phát từ 45.",
+    "traps": [
+      [
+        "Đặt 70 làm cực đại mới",
+        "Điều này thay đổi toàn bộ thang đã học. Không tự cắt 1,5 xuống 1 nếu đề không yêu cầu."
+      ],
+      [
+        "Áp dụng công thức cho cột hằng",
+        "Khi max = min thì mẫu bằng 0. Cần bỏ cột hoặc dùng quy ước riêng."
+      ]
+    ],
+    "check": "Thế lần lượt 20, 40 và 60 phải được −1, 0 và 1. Thế lại x = 45 thu được 0,25.",
+    "quiz": [
+      "Vẫn dùng thang đã học, x′ = −0,25 ứng với x nào?",
+      35,
+      "Tỷ lệ t = (−0,25 + 1)/2 = 0,375. Suy ra x = 20 + 40 × 0,375 = 35."
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Chuẩn hóa z-score và co giãn thập phân",
+    "goal": "Phân biệt tham số của hai phép đổi thang và phát hiện nhầm mẫu số của phương sai.",
+    "lesson": "3.4",
+    "source": "3. Tien xu ly du lieu (1).pdf · tr. 51–55",
+    "problem": "Với dãy học bên dưới, tính z của 10 theo cả độ lệch chuẩn mẫu hiệu chỉnh và độ lệch chuẩn chia n. Độc lập với z, chuẩn hóa cả dãy bằng co giãn thập phân sao cho mọi trị tuyệt đối nhỏ hơn 1.",
+    "table": [
+      [
+        "Vị trí",
+        "1",
+        "2",
+        "3"
+      ],
+      [
+        "x",
+        "−10",
+        "0",
+        "10"
+      ]
+    ],
+    "steps": [
+      [
+        "Tìm tâm và tổng bình phương độ lệch",
+        "Dùng trung bình trên tập học. Bình phương từng độ lệch trước khi cộng để hai phía không triệt tiêu nhau.",
+        "Trung bình bằng 0. Tổng bình phương là (−10)² + 0² + 10² = 200."
+      ],
+      [
+        "Chọn mẫu số rồi lấy căn",
+        "Với n = 3, s = √[200/(n − 1)] theo quy ước hiệu chỉnh. Nếu chia n thì σ = √(200/n). Điểm z lấy độ lệch chia cho độ lệch chuẩn.",
+        "s = 10 nên z = 10/10 = 1. Với σ ≈ 8,165 thì z = √1,5 ≈ 1,225. Giữ căn chính xác tới cuối."
+      ],
+      [
+        "Tìm số chữ số cần dịch",
+        "Với co giãn thập phân, dùng j nguyên không âm nhỏ nhất sao cho max|x|/10ʲ < 1. Không trừ trung bình trước.",
+        "max|x| = 10. Với j = 1 còn 1, chưa đạt. Với j = 2 còn 0,1, nên chia cả dãy cho 100."
+      ]
+    ],
+    "answer": "z của 10 là 1 nếu chia phương sai cho n − 1, xấp xỉ 1,225 nếu chia cho n. Co giãn thập phân cho (−0,1, 0, 0,1).",
+    "traps": [
+      [
+        "Chia độ lệch cho phương sai",
+        "Phải lấy căn để mẫu số cùng đơn vị với x. Nếu phương sai bằng 0 thì z không xác định theo công thức."
+      ],
+      [
+        "Chọn j theo số dương lớn nhất",
+        "Số âm có thể có độ lớn lớn hơn mọi số dương. Dùng trị tuyệt đối trước khi lấy max."
+      ],
+      [
+        "Chép dấu của z từ bảng mẫu",
+        "Ở trang 59 của 03-data-preprocessing-and-preparation.pdf, tuổi 14 thấp hơn trung bình 27,2. Theo độ lệch chuẩn 9,76524 ở trang 58, z = (14 − 27,2)/9,76524 ≈ −1,35. Giá trị dương ở đây sẽ sai dấu."
+      ]
+    ],
+    "check": "Với s = 10, dãy z là −1, 0, 1. Trung bình bằng 0 và phương sai hiệu chỉnh bằng 2/2 = 1.",
+    "quiz": [
+      "Nếu thêm −100 vào dãy học, số mũ j nhỏ nhất để co giãn thập phân là bao nhiêu?",
+      3,
+      "Với j = 2, trị tuyệt đối lớn nhất còn bằng 1. Chia cho 1.000 mới cho 0,1 < 1."
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Minkowski, Manhattan, Euclid và cực đại",
+    "goal": "Dựng vectơ độ lệch và so láng giềng theo các chuẩn khác nhau.",
+    "lesson": "10.1",
+    "source": "06-distance-and-similarity.pdf · tr. 5, 7–9",
+    "problem": "Từ O tìm láng giềng gần nhất theo L₁, L₂ và L∞. Tính thêm khoảng cách Minkowski bậc 3 từ O đến A. Mọi trục đã dùng cùng thang đo.",
+    "table": [
+      [
+        "Điểm",
+        "x",
+        "y"
+      ],
+      [
+        "O",
+        "1",
+        "1"
+      ],
+      [
+        "A",
+        "4",
+        "−3"
+      ],
+      [
+        "B",
+        "1",
+        "7"
+      ]
+    ],
+    "steps": [
+      [
+        "Lấy độ lệch tuyệt đối từng trục",
+        "Giữ đúng cặp tọa độ và lấy trị tuyệt đối trước lũy thừa để hiệu âm không triệt tiêu hiệu dương.",
+        "O đến A có (|1−4|, |1−(−3)|) = (3,4). O đến B có (0,6)."
+      ],
+      [
+        "Áp dụng công thức chung",
+        "Lₚ = (Σ|Δᵢ|ᵖ)^(1/p). L₁ cộng trực tiếp, L₂ lấy căn tổng bình phương.",
+        "A cho L₁ = 7, L₂ = √25 = 5. B cho L₁ = 6 và L₂ = 6. Thứ tự đảo vì một độ lệch lớn bị phạt mạnh hơn khi bình phương."
+      ],
+      [
+        "Xét chuẩn cực đại và bậc ba",
+        "L∞ lấy độ lệch lớn nhất. Với p = 3, căn bậc ba là bước cuối sau khi cộng.",
+        "A cho L∞ = 4, B cho 6. L₃(O,A) = ∛(27 + 64) = ∛91 ≈ 4,498."
+      ]
+    ],
+    "answer": "L₁ chọn B. L₂ và L∞ chọn A. L₃(O,A) xấp xỉ 4,498. L∞ là trường hợp giới hạn của họ Minkowski.",
+    "traps": [
+      [
+        "Trả 25 khi hỏi khoảng cách Euclid",
+        "25 chỉ là bình phương khoảng cách. Chỉ dùng trực tiếp nếu đề cho phép so thứ tự hoặc yêu cầu bình phương."
+      ],
+      [
+        "Trừ hai số có dấu mà quên ngoặc",
+        "Hiệu 1 − (−3) bằng 4. Ghi riêng cột độ lệch để tránh lan lỗi sang mọi chuẩn."
+      ]
+    ],
+    "check": "Với A, kiểm thứ tự 4 ≤ 4,498 ≤ 5 ≤ 7. Với B chỉ một trục khác 0 nên cả bốn chuẩn trùng nhau.",
+    "quiz": [
+      "Giữ các điểm trên và dùng quả cầu Euclid đóng bán kính 5 quanh O. Trong A và B có bao nhiêu điểm được giữ?",
+      1,
+      "A nằm đúng biên nên được giữ. B cách 6 nên bị loại."
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Hamming, SMC và Jaccard trên dữ liệu nhị phân",
+    "goal": "Chọn mẫu số tùy việc cả hai cùng vắng mặt có đáng tính là giống nhau.",
+    "lesson": "10.2",
+    "source": "06-distance-and-similarity.pdf · tr. 10, 18, 26",
+    "problem": "Mỗi bit cùng vị trí biểu diễn cùng mặt hàng. Bit 1 là đã mua. Tính số vị trí khác nhau, tỷ lệ trùng SMC và khoảng cách Jaccard.",
+    "table": [
+      [
+        "Khách",
+        "Dãy bit"
+      ],
+      [
+        "A",
+        "1 1 1 0 0 0 0 0"
+      ],
+      [
+        "B",
+        "1 1 0 1 1 0 0 0"
+      ]
+    ],
+    "steps": [
+      [
+        "Đếm bốn loại cặp",
+        "Gọi a, b, c, d lần lượt đếm 11, 10, 01, 00. Dò hai dãy theo cùng chiều.",
+        "Các vị trí 1–2 cho a = 2. Vị trí 3 cho b = 1. Vị trí 4–5 cho c = 2. Ba vị trí cuối cho d = 3."
+      ],
+      [
+        "Xét toàn bộ vị trí",
+        "Hamming đếm b + c. SMC là tỷ lệ cặp bằng nhau, gồm cả 00, trên tổng số cặp.",
+        "Hamming = 1 + 2 = 3. SMC = (2 + 3)/8 = 0,625. Hamming chuẩn hóa theo chiều dài là 3/8 = 0,375."
+      ],
+      [
+        "Chỉ xét hợp các mặt hàng đã mua",
+        "Jaccard tương tự lấy giao chia hợp. Phần hợp có a + b + c vị trí. Khoảng cách là phần bù của độ tương tự.",
+        "J = 2/(2 + 1 + 2) = 0,4. Khoảng cách Jaccard = 1 − 0,4 = 0,6."
+      ]
+    ],
+    "answer": "Hamming bằng 3, SMC bằng 0,625 và khoảng cách Jaccard bằng 0,6. SMC được tính theo tỷ lệ khớp đơn giản.",
+    "traps": [
+      [
+        "Cộng tổng số bit 1 của hai dãy làm mẫu số Jaccard",
+        "Hai mặt hàng chung bị đếm hai lần. Hợp có 3 + 4 − 2 = 5 mặt hàng."
+      ],
+      [
+        "Cho Jaccard bằng 0 khi hai dãy đều toàn 0",
+        "Hợp rỗng làm công thức thành 0/0. Phải đọc quy ước bổ sung."
+      ]
+    ],
+    "check": "Hamming chia cho 8 cộng SMC bằng 1. Thêm các cột cùng vắng mặt chỉ thay đổi SMC và Hamming chuẩn hóa.",
+    "quiz": [
+      "Thêm hai cột cùng bằng 0 vào cả hai dãy. SMC mới ở dạng thập phân là bao nhiêu?",
+      0.7,
+      "Số vị trí khớp tăng từ 5 lên 7. Tổng số vị trí tăng từ 8 lên 10."
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Độ tương tự và khoảng cách cosine",
+    "goal": "So hướng khi độ dài hai vectơ khác nhau và phân biệt hai đại lượng bù nhau.",
+    "lesson": "10.2",
+    "source": "06-distance-and-similarity.pdf · tr. 8, 11",
+    "problem": "Hai văn bản có số lần xuất hiện ba từ như bảng. Tính độ tương tự cosine và khoảng cách 1 − cosine. Sau đó nhân đôi mọi tần số trong A.",
+    "table": [
+      [
+        "Tài liệu",
+        "a",
+        "b",
+        "c"
+      ],
+      [
+        "A",
+        "1",
+        "2",
+        "2"
+      ],
+      [
+        "B",
+        "2",
+        "0",
+        "1"
+      ]
+    ],
+    "steps": [
+      [
+        "Tính tích vô hướng",
+        "Nhân các tọa độ cùng cột rồi cộng. Từ vắng ở một phía không đóng góp vào tử số.",
+        "A·B = 1×2 + 2×0 + 2×1 = 4."
+      ],
+      [
+        "Tính độ dài từng vectơ",
+        "Cộng bình phương riêng cho từng dòng rồi lấy căn. Các cột không trùng vẫn góp vào độ dài.",
+        "‖A‖ = √(1 + 4 + 4) = 3. ‖B‖ = √(4 + 0 + 1) = √5."
+      ],
+      [
+        "Chia trước rồi lấy phần bù",
+        "Cosine bằng tích vô hướng chia tích hai độ dài. Nhân A với 2 làm cả tử và mẫu tăng hai lần.",
+        "cos = 4/(3√5) ≈ 0,5963. Khoảng cách ≈ 0,4037. Sau nhân đôi, cos = 8/(6√5) giữ nguyên."
+      ]
+    ],
+    "answer": "Cosine xấp xỉ 0,5963 và khoảng cách xấp xỉ 0,4037 trong cả hai trường hợp.",
+    "traps": [
+      [
+        "Chia cho tổng độ dài",
+        "Mẫu số là tích hai chuẩn. Nếu một vectơ bằng 0 thì công thức chưa xác định."
+      ],
+      [
+        "Chọn khoảng cách lớn nhất làm tài liệu giống nhất",
+        "Độ tương tự càng cao thì khoảng cách 1 − cosine càng thấp."
+      ]
+    ],
+    "check": "Tần số không âm nên cosine trong [0,1]. Hai kết quả cộng lại bằng 1. Với vectơ có tọa độ âm, khoảng cách có thể vượt 1.",
+    "quiz": [
+      "Thay B bằng (3,6,6). Khoảng cách cosine từ A đến B mới bằng bao nhiêu?",
+      0,
+      "B mới bằng 3A nên cùng hướng. Cosine bằng 1 và khoảng cách bằng 0."
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Khoảng cách hỗn hợp có giá trị thiếu",
+    "goal": "Đưa biến số, thứ bậc và định danh về cùng thang trước khi lấy trung bình có trọng số.",
+    "lesson": "10.3",
+    "source": "06-distance-and-similarity.pdf · tr. 18, 20–21, 24",
+    "problem": "Tuổi có miền [20,60]. Hạng có năm mức cách đều từ 1 đến 5. Trọng số tuổi bằng 2, các cột khác bằng 1. Bỏ qua cặp thiếu. Tính khoảng cách giữa P và Q.",
+    "table": [
+      [
+        "Cột",
+        "P",
+        "Q"
+      ],
+      [
+        "Tuổi",
+        "25",
+        "35"
+      ],
+      [
+        "Hạng",
+        "2",
+        "4"
+      ],
+      [
+        "Vùng",
+        "01",
+        "08"
+      ],
+      [
+        "Nghề",
+        "Thiếu",
+        "Giáo viên"
+      ]
+    ],
+    "steps": [
+      [
+        "Tạo chỉ báo hợp lệ",
+        "Với mỗi cột, đặt δ = 1 nếu hai phía đều có giá trị, ngược lại bằng 0. Nhân δ với trọng số cột.",
+        "Trọng số hiệu dụng của tuổi, hạng, vùng, nghề lần lượt là 2, 1, 1, 0. Tổng là 4."
+      ],
+      [
+        "Tính độ khác biệt trong từng cột",
+        "Chia chênh số cho độ rộng miền, chênh hạng cho số khoảng giữa các mức. Biến định danh chỉ xét bằng hay khác.",
+        "Tuổi cho 10/40 = 0,25. Hạng cho 2/(5 − 1) = 0,5. Vùng khác nhau nên góp 1 trước khi nhân trọng số."
+      ],
+      [
+        "Lấy trung bình có trọng số",
+        "Tử là tổng độ khác biệt nhân trọng số hiệu dụng. Mẫu là tổng trọng số hiệu dụng.",
+        "D = (2×0,25 + 1×0,5 + 1×1)/4 = 2/4 = 0,5."
+      ]
+    ],
+    "answer": "Khoảng cách bằng 0,5 trên ba cột có thể đối chiếu.",
+    "traps": [
+      [
+        "Giữ trọng số nghề ở mẫu vì cho rằng cột thiếu góp 0",
+        "Đó là coi như hai người cùng nghề. Phải loại trọng số ở cả tử lẫn mẫu."
+      ],
+      [
+        "Dùng độ chênh 7 giữa mã 01 và 08",
+        "Mã vùng chỉ là tên. Đổi mã không được làm thay đổi khoảng cách."
+      ]
+    ],
+    "check": "Mọi đóng góp hợp lệ thuộc [0,1] nên trung bình cũng thế. Nếu tổng trọng số bằng 0, chưa thể tính.",
+    "quiz": [
+      "Biết thêm P cũng là giáo viên. Khoảng cách mới bằng bao nhiêu ở dạng thập phân?",
+      0.4,
+      "Nghề góp độ lệch 0 nhưng có trọng số 1. Tử giữ 2, mẫu tăng lên 5."
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Single, complete, average và centroid linkage",
+    "goal": "Tính bốn cách đo giữa hai cụm và cập nhật sau khi gộp các cụm khác kích thước.",
+    "lesson": "5.3",
+    "source": "07-data-clustering.pdf · tr. 43–45",
+    "problem": "Trên trục số dùng d(x,y) = |x − y|. A = {0, 10}, B = {2, 4, 6}. Tính bốn khoảng cách giữa cụm và kiểm tra lại average khi B hình thành từ {2} và {4,6}.",
+    "table": [
+      [
+        "A so với B",
+        "2",
+        "4",
+        "6"
+      ],
+      [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      [
+        "10",
+        "8",
+        "6",
+        "4"
+      ]
+    ],
+    "steps": [
+      [
+        "Lập ma trận cặp chéo",
+        "Mỗi điểm A phải gặp mọi điểm B đúng một lần. Không dùng cặp nội bộ A hay nội bộ B.",
+        "Có 2 × 3 = 6 cặp. Ví dụ ô hàng 10, cột 2 là |10 − 2| = 8. Tổng theo hai hàng là 12 và 18."
+      ],
+      [
+        "Đọc cực trị đúng phạm vi",
+        "Single lấy khoảng cách nhỏ nhất giữa hai cụm. Complete lấy lớn nhất giữa hai cụm.",
+        "Ô nhỏ nhất bằng 2 từ cặp (0,2). Ô lớn nhất bằng 8 từ cặp (10,2). Nếu xét nhiều cặp cụm, sau bước này vẫn chọn cặp có giá trị linkage nhỏ nhất để gộp."
+      ],
+      [
+        "Tính average trên mọi cặp",
+        "Chia tổng khoảng cách cho tích hai kích thước. Khi cập nhật, cân theo số điểm mỗi cụm con.",
+        "Average = (12 + 18)/6 = 5. Với {2}, trung bình là (2 + 8)/2 = 5. Với {4,6}, trung bình là (4 + 6 + 6 + 4)/4 = 5. Gộp lại được (1×5 + 2×5)/3 = 5."
+      ],
+      [
+        "Tính centroid riêng từ tọa độ",
+        "Lấy trung bình tọa độ từng cụm rồi mới đo khoảng cách giữa hai tâm. Thao tác này không giữ lại phân tán bên trong.",
+        "Tâm A là 5, tâm B là 4. Khoảng cách tâm bằng |5 − 4| = 1, thậm chí nhỏ hơn single."
+      ]
+    ],
+    "answer": "Single = 2, complete = 8, average = 5, centroid = 1.",
+    "traps": [
+      [
+        "Tính complete rồi chọn cặp cụm xa nhất để gộp",
+        "Lấy max bên trong một cặp cụm, sau đó lấy min giữa các cặp cụm ứng viên."
+      ],
+      [
+        "Luôn lấy trung bình cộng hai khoảng cách cũ cho average",
+        "Kích thước khác nhau đòi hỏi trọng số. Hai giá trị cùng bằng 5 ở ví dụ này che mất sai lầm đó."
+      ],
+      [
+        "Đòi centroid phải nằm giữa single và complete",
+        "Tâm không nhất thiết là điểm quan sát. Chỉ average trên cặp chéo luôn bị chặn bởi hai cực trị này."
+      ]
+    ],
+    "check": "Có đúng sáu ô và 2 ≤ 5 ≤ 8. Đảo hai cụm chỉ chuyển vị ma trận, giữ nguyên bốn kết quả.",
+    "quiz": [
+      "Với cụm C khác, average(C,{2}) = 8 và average(C,{4,6}) = 5. Sau gộp, average(C,B) bằng bao nhiêu?",
+      6,
+      "Hai nhóm đóng góp số cặp theo tỷ lệ 1:2, nên (1×8 + 2×5)/3 = 6."
+    ]
+  }
+]

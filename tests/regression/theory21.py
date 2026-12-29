@@ -12,7 +12,27 @@ walk = """() => {
  for (const {id,g,n} of thUnits) {
    theory(g,n,'test')
    check(one('.deep21').closest('details:not([open])') && !one('.deep21').checkVisibility({contentVisibilityAuto:true}),id+' hidden')
+   check(one('.lessonReading').closest('details:not([open])'),id+' spoilers')
    theory(g,n)
+   {
+     const article=one('.lessonReading')
+     check(article.querySelector('footer').innerText.includes('.pdf'),id+' sources')
+     const refs=Array.from(document.querySelectorAll('.thArticle .mrefs li'),li=>li.textContent)
+     check(refs.join('\\n')===lessons21[id][0],id+' reference pages')
+     const links=article.querySelectorAll('.readingLinks button')
+     for(const [i,target] of ['summary','.thData'].entries()){
+       links[i].click()
+       check(document.activeElement===(i?one(target):article.querySelector(target)),id+' jump')
+     }
+     const checks=article.querySelectorAll('details')
+     check(checks.length>=(id==='1.1'?2:1),id+' recall')
+     for(const box of checks){
+       check(!box.open,id+' answer visible')
+       box.querySelector('summary').click()
+       check(box.open && box.querySelector('p').innerText.length>50 && fits(),id+' answer')
+     }
+   }
+   check(one('.lessonReading').querySelectorAll('h3').length>=2,id+' sections')
    check(one('.deep21').innerText.includes(lessons21[id][1]) && fits(),id)
    for (const [i,row] of (figures21[id]||[]).entries()){
      const buttons = document.querySelectorAll('.thFig button')
@@ -24,6 +44,8 @@ walk = """() => {
      count++
    }
  }
+ thSearch('hòa vốn')
+ check(one('#thHits .thLink').innerText.includes('CRISP-DM'),'intro search')
  thSearch('cổng ra đóng')
  check(one('#thHits .thLink'), 'search')
  for(let i=0;i<24;i++){
