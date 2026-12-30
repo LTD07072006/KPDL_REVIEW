@@ -1,6 +1,6 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
-const models=Function(fs.readFileSync("content/sim/sim.js","utf8")+";return sim17.models")();
+const models=Function(fs.readFileSync("content/sim/sim.js","utf8")+fs.readFileSync("content/v25/models.js","utf8")+";return sim17.models")();
 function check(k,answers,regexes){
  const m=models[k];
  assert.equal(m.cases.length,3);
@@ -48,3 +48,8 @@ for(const m of models)for(const data of m.cases){
  walk(0,{});
 }
 console.log("Parameter combinations",runs);
+
+check(8,[0,0.5714,0.5714],[/≈ 0\./,/0.5714/,/0.5714/]);
+check(9,[0.5,0.25,0.375],[/1.25/,/≈ 1\./,/0.75/]);
+assert.equal(models[9].build(models[9].cases[0],{direction:1}).answer,0.75);
+assert.equal(models[8].build(models[8].cases[0],{smooth:1}).answer,0.3453);

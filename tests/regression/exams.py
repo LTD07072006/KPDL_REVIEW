@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT
 INDEX = SITE / "index.html"
-REPORT = ROOT / "reports" / ("v24" if SITE.name=="dist-v23" else SITE.name[5:] if SITE.name in ("dist-v17", "dist-v18", "dist-v19", "dist-v20", "dist-v21", "dist-v22", "dist-v23") else "v16") / "EXAMS.md"
+REPORT = ROOT / "reports" / ("v25" if SITE.name=="dist-v23" else SITE.name[5:] if SITE.name in ("dist-v17", "dist-v18", "dist-v19", "dist-v20", "dist-v21", "dist-v22", "dist-v23") else "v16") / "EXAMS.md"
 
 # A fresh context for each mode, identical seeded generator and an empty history.
 CHECK = r"""
@@ -25,9 +25,9 @@ hard => {
     const multiLong = []
     const covered = new Set()
     const overlaps = []
-    const pool = Q.filter(q=>!hard || (q.id>=600 && q.id<1000))
+    const pool = Q.filter(q=>hard ? (q.id>=600 && q.id<1000) : q.id<1250)
     if(Q.length>1000){
-        check(Q.length===1250,"V24 size")
+        check(Q.length===1350,"V25 size")
         const fresh=[...Q.slice(1110,1125),...Q.slice(1000,1040)]
         check(fresh.filter(q=>q.o.length===4 && longest(q)).length===8,'new single length')
         check(fresh.slice(0,15).every(q=>!q.o.length) &&
@@ -35,7 +35,7 @@ hard => {
     }
     for (let i=0;i<330;i++) {
         exam(hard)
-        if (Q.length===1250 && !i){
+        if (Q.length===1350 && !i){
             check(!document.querySelector("button[onclick='check()']"),'premature hint')
             s.items[0].ans=String(Q[s.items[0].id].a)
             window.check()

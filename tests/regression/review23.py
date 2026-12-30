@@ -8,7 +8,7 @@ walk="""()=>{
  const assert=(ok,what)=>{if(!ok)throw Error(what)}
  const fits=()=>document.documentElement.scrollWidth<=innerWidth+1
  assert(typeof oral19==='undefined','oral module')
- assert(Q.length===1250 && new Set(skills23().flatMap(v=>v.ids)).size===Q.length,'coverage')
+ assert(Q.length===1350 && new Set(skills23().flatMap(v=>v.ids)).size===Q.length,'coverage')
  for(const q of Q){
    const {L,M}=target17(q)
    assert(thUnits.some(u=>u.id===L),'lesson '+q.id)

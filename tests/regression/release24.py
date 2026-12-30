@@ -19,13 +19,13 @@ def digest(data):
     return sha256(data).hexdigest()
 
 def validate(rows, metadata, conflicts):
-    assert [q['id'] for q in rows] == list(range(1250))
-    assert len(metadata) == 1250
+    assert [q['id'] for q in rows] == list(range(1350))
+    assert len(metadata) == 1350
     assert [i for i,m in enumerate(metadata) if m[2]] == list(range(600,1000))
     for q,(level,family,advanced) in zip(rows,metadata,strict=True):
         assert level in (1,2,3) and family and isinstance(advanced,bool)
         if q['id']>=1000:
-            assert q.get('skill') and q['phase'] in (33,34,35,36)
+            assert q.get('skill') and q['phase'] in (33,34,35,36,43)
         if q.get('phase')==35:
             assert q['image'].startswith('<svg') and 'aria-label=' in q['image'] and q['b']
         if q['o']:
@@ -44,9 +44,16 @@ def main():
     meta=data('const metadata24=')
     conflicts=data('const exclusions24=')
     validate(rows,meta,conflicts)
+    core=data('const core25=new Set(')
+    assert len(core)==len(set(core))==len({rows[i]['g'] for i in core})==300
+    assert all(0<=i<1250 for i in core)
+    assert not set(core).intersection(i for pair in conflicts for i in pair)
+    assert Counter(len(rows[i]['o']) for i in core)=={0:90,4:165,5:45}
+    assert Counter(rows[i]['t'] for i in core)==dict(enumerate([20]*13+[14,13,13]))
+    assert all(level==3 for level,_,_ in meta[1250:])
     audit=json.loads((REPORT/'duplicates24.json').read_text(encoding='utf8'))
     assert conflicts==audit['conflicts']
-    assert digest(json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode())==audit['bank_sha256']
+    assert digest(json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode())==(ROOT/'reports/v25/bank.sha256').read_text().strip()
     for i,key in [(1000,None),(1000,'skill'),(1180,'image'),(1249,'a')]:
         broken=deepcopy(rows)
         if key:
@@ -69,8 +76,8 @@ def main():
             for page in PAGES:
                 assert z.read(page)==(SITE/page).read_bytes()
     votes=json.loads((REPORT/'ratings.json').read_text())
-    agreement=sum(calibrate24.estimate(q)==v for q,v in zip(rows,votes,strict=True))
-    print('PASS 4 mutations, 9 pages, bank',audit['bank_sha256'],'agreement',agreement,
+    agreement=sum(calibrate24.estimate(q)==v for q,v in zip(rows[:1250],votes,strict=True))
+    print('PASS 4 mutations, 9 pages, bank',digest(json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()),'agreement',agreement,
           'levels',Counter(m[0] for m in meta),'advanced',Counter(m[0] for m in meta if m[2]))
 if __name__=='__main__':
     main()

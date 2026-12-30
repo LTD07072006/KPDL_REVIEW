@@ -21,7 +21,7 @@ def read(html, marker):
 def reference(old, new):
     marker = "const [Q,T,S,files]="
     base, bank = [read(html, marker)[0] for html in (old, new)]
-    assert len(base) == 1000 and [q["id"] for q in bank] == list(range(1250))
+    assert len(base) == 1000 and [q["id"] for q in bank] == list(range(1350))
     fixed = read(old, "const fixedData19=")
     for filename, prefix, questions in [("fifth", "", base), ("other", "D", fixed["original"])]:
         for line in (ROOT / "content/bank" / (filename + ".txt")).read_text("utf8").splitlines():
@@ -32,6 +32,8 @@ def reference(old, new):
                 q["o"].append(option)
                 if chosen == "1":
                     q["a"].append(4)
+    assert base[183]['o'][4].endswith('bằng 1.')
+    base[183]['o'][4]='Nếu đổi quy tắc hòa để 4 vào cụm hai, tâm mới của cụm một sẽ bằng 1.'
     for q, current in zip(base, bank):
         assert all(q[k] == current[k] for k in ("id", "q", "o", "a")), q["id"]
     papers = []
@@ -52,7 +54,7 @@ def reference(old, new):
 GRADE = r"""() => {
  const counts={single:0,multi:0,num:0,trials:0,errors:0,probes:0};
  const box=document.createElement('div');
- for(let id=0;id<1250;id++){
+ for(let id=0;id<1350;id++){
    const q=Q[id], eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
    const test=(ok,msg)=>{if(!ok)throw Error('#'+(id+1)+' '+msg)};
    test(q.id===id,'order');

@@ -5,7 +5,7 @@ const site=process.argv[2]||'dist-v23'
 const line=fs.readFileSync(site+'/index.html','utf8').split('\n').find(x=>x.startsWith('const [Q,T'))
 const bank=JSON.parse(line.slice(line.indexOf('=')+1,line.indexOf('], $=')+1))[0]
 const items=bank.filter(q=>!q.o.length).sort((a,b)=>a.id-b.id)
-assert.equal(items.length,350)
+assert.equal(items.length,450)
 const code=fs.readFileSync('content/review/numeric.js','utf8')
 const predict=vm.runInNewContext(code+'\nnumeric23',{Q:bank})
 const probes=vm.runInNewContext(code.replace('return function numeric23','return probes; return function numeric23')+'\nnumeric23',{Q:bank})

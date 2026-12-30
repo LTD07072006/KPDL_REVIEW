@@ -83,3 +83,12 @@ Từ 455a207, dựng hai mốc và nghiệm thu gói V20 tại c17ebe8. [Kiểm 
 | P29 | P0 | Kiểm tra cấu trúc 1.000 câu, đối chiếu mẫu 48 câu, 44 bẫy, 12 bài tính. Còn 18 lượt dẫn nguồn chưa khớp PDF |
 
 Bỏ vấn đáp khỏi gói V23. [Hướng dẫn và giới hạn](reports/v23/RELEASE_NOTES.md) · [Nghiên cứu](reports/v23/RESEARCH.md) · [Kiểm định học thuật](reports/v23/ACADEMIC.md).
+
+## V25.1 và V25.2 · 30/12/2026
+
+- P40–41. [Đối chiếu 1.250 câu](reports/v25/ACADEMIC.md) và [15 câu mẫu](reports/v25/RESEARCH.md). Làm rõ #184, #1006, #1036 và #1072. Còn thiếu nguồn phụ cho 18 câu. Các khóa cũ được tái sử dụng theo phạm vi ghi trong báo cáo.
+- P42. Mở [Luyện chuyên sâu](https://ltd07072006.github.io/KPDL_REVIEW/#chuyen-sau) để luyện 300 câu. Mỗi chủ đề đầu lấy 20 câu, ba chủ đề cuối lấy 14, 13, 13. Chọn luân phiên bài số, chọn nhiều và chọn một, ưu tiên phân tán họ cách giải, mức dự kiến, hình và bảng. Loại các đầu mút xung đột P37 và chỉ lấy một câu mỗi nhóm g. Đây là quy tắc biên tập, chưa có số liệu tần suất thi.
+- P43. Thêm #1251–1350 cho luyện riêng, gồm 4 lượt × 25 dạng. Mỗi bài có công thức, bước giải và một kết quả sai điển hình. Độ khó 3 là dự kiến. [Kiểm lại bằng định nghĩa và tìm nghiệm](tests/regression/hard25.py).
+- P44. 15 dạng theo 9 nhóm phần I đề cương, kèm 45 bước, thay dữ kiện và liên kết sang bài có chấm.
+- P45. Bổ sung Naive Bayes và luật kết hợp. Tổng cộng 10 mô phỏng, 30 bộ dữ kiện, 326 cấu hình tham số.
+- Nghiệm thu. [660 lượt trên Chrome](reports/v25/EXAMS.md), [1.980 đề với ba seed](reports/v25/draws.json), 13.550 phép kiểm chấm điểm. Chạy lại bằng các lệnh CI và các bài Playwright study25.py, compat24.py, review23.py, exams.py, worked.py, focus22.py, theory21.py, visual17.py, sim17.py, ui.py trên dist-v23.

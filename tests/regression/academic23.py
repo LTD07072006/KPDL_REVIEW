@@ -161,9 +161,9 @@ def main():
             q['o'], q['why'] = q['o'][:4], q['why'][:4]
             q['a'] = [i for i in q['a'] if i < 4]
     validate(dict(bank,Q=original),json.loads((ROOT/'audits/v15/base/batches.json').read_bytes()))
-    check([q['id'] for q in rows] == list(range(1250)), 'IDs')
+    check([q['id'] for q in rows] == list(range(1350)), 'IDs')
     check(Counter(min(len(q['a']),2) if q['o'] else 0 for q in rows) ==
-          {0:350,1:700,2:200}, 'Question types')
+          {0:450,1:700,2:200}, 'Question types')
     expected = [44-28,(11+12)/2,4/12,8,-2+15/60*6,20+7/6*60,14,83-73,
                 (30/60)/(80/240),33,72/96,44-36,16+1+4+9,30-20,3/8,5-3,
                 11-(7+.8*4),11+4.8/.4,5/3,3*3+2,1-24/60,2,10,3+sqrt(61-36),
@@ -186,7 +186,7 @@ def main():
     check(len({q['g'] for q in rows[1110:1180]})==35,'Expected 35 pairs')
     for q,value in zip(rows[1110:1180],expected,strict=True):
         check(isclose(q['a'],value), q['q'])
-    check(len({q['q'].strip() for q in rows}) == 1250, 'Duplicate stems')
+    check(len({q['q'].strip() for q in rows}) == 1350, 'Duplicate stems')
     for q in rows:
         label = f"#{q['id']+1}"
         if q['o']:
@@ -207,7 +207,7 @@ def main():
     check(snapshot(original) == '87ca2f23108e5aca2e254f0981eaabfab3885fdce040ee2a1412dbd84774e3ad',
           'Bank changed since review. Re-audit changed rows.')
     focus_sample(index.read_text(encoding='utf8'))
-    print('PASS 1250 structural checks, 700 single, 200 multi, 350 numeric')
+    print('PASS 1350 structural checks, 700 single, 200 multi, 450 numeric')
 
 
 if __name__=='__main__':

@@ -3,7 +3,7 @@ const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/
 const html=fs.readFileSync('dist-v23/index.html','utf8')
 const section=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i); assert(i>=0&&j>i,a);return html.slice(i,j)}
 const [Q,T]=JSON.parse(section('const [Q,T,S,files]=',', $=x=>').slice('const [Q,T,S,files]='.length))
-assert.equal(Q.length,1250)
+assert.equal(Q.length,1350)
 const type=q=>q.o.length===0?2:q.a.length>1?1:0
 const long=q=>Math.max(...q.a.map(i=>q.o[i].length))>Math.max(...q.o.map((x,i)=>q.a.includes(i)?0:x.length))
 const report=[]
@@ -11,7 +11,7 @@ const picker=section('const shuffle=a=>','let db=')+section('const topics=T.map'
 const conflicts=JSON.parse(fs.readFileSync('reports/v24/duplicates24.json')).conflicts
 const stats=a=>{a.sort((a,b)=>a-b);return [a[0],(a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2,a.at(-1)]}
 for(const seed of [3209,3210,3211])for(const hard of [false,true]){
- const pool=Q.filter(q=>!hard||q.id>=600&&q.id<1000)
+ const pool=Q.filter(q=>hard?q.id>=600&&q.id<1000:q.id<1250)
  const db={usage:{},last:[]}
  const env={Q,T,db,randomSeed:seed}
  const api=vm.runInNewContext('Math.random=()=>((randomSeed=Math.imul(randomSeed,1664525)+1013904223>>>0)/4294967296);\n'+picker+';({draw,byTopic,preflight24,drawStats24})',env)
@@ -55,4 +55,4 @@ for(const seed of [3209,3210,3211])for(const hard of [false,true]){
  report.push(row)
 }
 assert(report.every(r=>!r.missing.length&&r.overlap[2]===0))
-fs.writeFileSync('reports/v24/draws.json',JSON.stringify(report,null,2)+'\n')
+fs.writeFileSync('reports/v25/draws.json',JSON.stringify(report,null,2)+'\n')

@@ -139,7 +139,7 @@ def run(browser, site, mobile):
         print(width, kind, page.evaluate(walk, kind), flush=True)
     page.reload()
     expect(page.locator("#thProgress")).to_contain_text(f"{total} / {total} đã làm · {total} đúng")
-    practice(page, 1250 if site.name=="dist-v23" else 1000)
+    practice(page, 1350 if site.name=="dist-v23" else 1000)
     if errors:
         raise AssertionError(errors)
     context.close()
