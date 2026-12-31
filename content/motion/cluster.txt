@@ -1,63 +1,15 @@
-@5/2
-agglo|Tích tụ · Agglomerative|K26–31|Mỗi điểm một cụm:1 2 8 10|Gộp gần nhất, d=1:[1,2] 8 10|Gộp tiếp, d=2:[1,2] [8,10]|Single link, d=6:[1,2,8,10]|Đọc cây từ lá lên. Cắt ở chiều cao 3 giữ hai cụm, không cần gộp tới gốc.
-divisive|Chia tách · Divisive|K20,33|Gốc chung:[1,2,8,10]|Khe lớn nhất:1 2 ⫶ 8 10|Tách theo khe:[1,2] [8,10]|Tách tiếp nếu cần:[1,2] 8 10|Ví dụ chọn khe lớn nhất trên một chiều. Phân cấp từ trên xuống có nhiều tiêu chí chia.
-@5/3
-single|Single linkage · Liên kết đơn|G44|Hai cụm:[1,3] [5,9]|Từ 1 đến cụm phải:4 8|Từ 3 đến cụm phải:2 6|Cặp gần nhất:3 ↔ 5 = 2|Chỉ một cặp gần đã làm hai cụm gần nhau. Dễ hình thành chuỗi cầu nối.
-complete|Complete linkage · Liên kết đầy đủ|G44|Hai cụm:[1,3] [5,9]|Từ 1 sang phải:4 8|Từ 3 sang phải:2 6|Cặp xa nhất:1 ↔ 9 = 8|Lấy khoảng cách lớn nhất giữa hai cụm rồi chọn cặp cụm có giá trị đó nhỏ nhất.
-average|Average linkage|G45|Hai cụm:[1,3] [5,9]|Mọi cặp chéo:4 8 2 6|Tổng khoảng cách:20|Chia số cặp:20 ÷ 4 = 5|Mẫu số là tích hai kích thước cụm. Không lấy trung bình riêng cặp gần nhất và xa nhất.
-centroid|Centroid linkage|G45|Hai cụm:[1,3] [5,9]|Tâm trái:(1+3)/2 = 2|Tâm phải:(5+9)/2 = 7|Khoảng cách hai tâm:7 − 2 = 5|Trùng kết quả average trong ví dụ thẳng hàng tách biệt này. Trong nhiều chiều hai phép tính có thể khác.
-radius|Gộp theo bán kính|G46|Thử gộp:[1,3] [8]|Tâm mới:12 / 3 = 4|Khoảng cách về tâm:3 1 4|Bán kính lớn nhất:4|Thử từng phép gộp và ưu tiên bán kính mới nhỏ nhất. Tâm mới phải tính theo số điểm.
-diameter|Gộp theo đường kính|G46|Thử gộp:[1,3] [8]|Khoảng cách cặp:2 7 5|Hai đầu xa nhất:1 ↔ 8|Đường kính:7|Xét cả các cặp nội bộ trong cụm mới. Complete link chỉ xét cặp chéo trước gộp.
-clustroid|Clustroid · Đại diện thực|K35|Các điểm:1 2 3 4 10|Tổng khoảng cách:15 12 11 12 30|Khoảng xa nhất:9 8 7 6 9|Hai lựa chọn:tổng → 3 / xa nhất → 4|Tối thiểu tổng và trung bình cho cùng thứ tự khi số điểm cố định. Tiêu chí minimax có thể chọn điểm khác.
-@5/4
-maximin|Khởi tạo xa nhất · Maximin|K44–45|Chọn tâm trước:1 10|Ứng viên:2 5 9|Khoảng cách tới tâm gần:1 4 1|Chọn giá trị lớn nhất:5|Với mỗi ứng viên lấy min trước, rồi lấy max giữa các ứng viên. Đây là chọn tất định sau bước đầu.
-sampleinit|Khởi tạo bằng mẫu con|K44|Lấy mẫu:1 2 3 7 8 9|Phân cấp đến k=2:[1,2,3] [7,8,9]|Tâm hai nhóm:2 8|Dùng trên toàn tập:C₁=2 C₂=8|Chọn điểm mẫu gần tâm từng nhóm. Mẫu quá nhỏ dễ bỏ sót cụm hiếm.
-medoids|K-medoids|G67–70|Một nhóm:1 2 9|Tổng chi phí từng tâm:9 8 15|Chọn điểm thật:2|So tâm trung bình:mean=4 medoid=2|Medoid tối thiểu tổng khoảng cách tới các điểm cùng nhóm, bắt buộc là quan sát thật.
-pam|PAM · Hoán đổi medoid|G68–69|Điểm 1,2,8,9, tâm:1 2|Tổng khoảng cách gần:0+0+6+7=13|Thử thay 2 bằng 8:0+1+0+1=2|Chấp nhận đổi:13 → 2|Khi thử đổi, mọi điểm đều được phép chọn lại medoid gần nhất. Lặp tới khi không còn cải thiện.
-clara|CLARA · PAM trên mẫu|G70|Tập lớn:1 2 3 8 9 10|Mẫu thứ nhất cho tâm:1 8|Mẫu thứ hai cho tâm:2 9|Chi phí toàn tập:6 → 4|Chạy PAM trên nhiều mẫu. So các bộ medoid trên toàn bộ dữ liệu, không chỉ trên từng mẫu.
-medians|K-medians|G71|Điểm trong cụm:1 2 12|Sắp từng tọa độ:1 2 12|Cập nhật trung vị:2|Chi phí L₁:1+0+10=11|Trong nhiều chiều, ghép trung vị từng trục có thể tạo ra điểm chưa xuất hiện. K-medoids không được làm vậy.
-@5/6
-dbscan|DBSCAN · Lõi, biên, nhiễu|K51–59|ε=1 và MinPts=3:0 1 2 3 8|Đếm cả chính nó:2 3 3 2 1|Mở rộng từ lõi:0 ← 1 ↔ 2 → 3|Kết quả:[0,1,2,3] nhiễu=8|0 và 3 là điểm biên. Chúng được nhận vào cụm nhưng không mở rộng tiếp. Một điểm bị đánh dấu nhiễu tạm thời có thể trở thành biên.
-reach|Khả đạt và liên thông mật độ|K53–56|ε=1 và MinPts=3:0 1 2 3|Lõi ở giữa:1 2|Từ 1 đi qua lõi:1 → 2 → 3|Hai biên chung nguồn:0 ← 1 → 2 → 3|0 và 3 liên thông mật độ vì cùng đạt được từ 1. Không thể khởi hành mở rộng từ điểm biên 0.
-optics|OPTICS · Thứ tự mật độ|K50|ε=6, MinPts=2:0 1 2 8 9|Từ 0 ưu tiên 1:0 → 1 → 2|Sang nhóm xa:2 → 8 → 9|Độ với tới:— 1 1 6 1|Cập nhật bằng max giữa khoảng lõi nguồn và khoảng đến đích, giữ đề xuất nhỏ nhất. Đỉnh 6 ngăn hai vùng dày. OPTICS trả thứ tự trước khi trích cụm.
-denclue|DENCLUE|G104|Mẫu dọc trục:1 2 8 9|Đặt nhân tại mẫu:∩ ∩ ∩ ∩|Leo dốc mật độ:1 → 1,5 / 9 → 8,5|Hai đỉnh xấp xỉ:1,5 8,5|Minh họa nhân Gaussian độ rộng 1. Điểm chảy về đỉnh đủ cao được nhóm lại. Độ rộng lớn có thể hợp hai đỉnh.
-grid|Phân cụm trên lưới|K20|Đếm theo ô kề:5 4 1 0 3|Ngưỡng ít nhất 3:✓ ✓ × × ✓|Nối ô dày liền kề:A A · · B|Số điểm trong vùng:A=9 B=3|Độ phân giải và quy tắc kề làm thay đổi cụm. Ô thưa không mặc nhiên là dữ liệu sai.
-hcs|HCS · Đồ thị liên kết mạnh|K20|Hai tam giác:ABC DEF|Cạnh cầu:C — D|Lát cắt nhỏ nhất:1 ≤ 6/2|Cắt thành hai khối:ABC DEF|Mỗi tam giác có độ liên thông cạnh 2 > 3/2 nên dừng. HCS so kích thước lát cắt nhỏ nhất với n/2.
-subspace|Phân cụm không gian con|G13|Hai tọa độ:(1,0) (1,9) (8,0)|Chiếu lên x:1 1 8|Nhóm gần theo x:[A,B] C|Chiếu lên y:[A,C] B|Một cụm có thể chỉ rõ trên vài thuộc tính. Không gian con thích hợp của hai cụm có thể khác nhau.
-som|SOM · Bản đồ tự tổ chức|G13|Ba nút lưới:1 5 9|Đưa vào x=3,5:2,5 1,5 5,5|Nút thắng:5 → 4,25|Cập nhật lân cận:1,25 4,25 8,45|Tốc độ học nút thắng 0,5 và hai nút kề 0,1. Mỗi nút dịch theo hệ số riêng nhân với x trừ trọng số cũ.
-@5/8
-gmm|GMM · Hỗn hợp Gaussian|G75–78|Trọng số hai thành phần:0,6 0,4|Mật độ tại x:0,2 0,1|Nhân trọng số:0,12 0,04|Chuẩn hóa:75% 25%|Tổng 0,16 là mật độ hỗn hợp tại x. Trách nhiệm 75% là xác suất thuộc thành phần thứ nhất khi biết x.
-em|EM · Kỳ vọng và cực đại|G79–87|Hai quan sát:0 10|Bước E, trách nhiệm A:0,8 0,2|Bước M cho tâm A:0×0,8 + 10×0,2|Hai tâm mới:2 8|Chia tổng có trọng số cho tổng trách nhiệm của mỗi thành phần, ở đây đều bằng 1. Cập nhật cả phương sai và tỷ trọng rồi lặp.
-emnd|EM nhiều chiều|G88–95|Hai vectơ:(0,2) (4,6)|Trách nhiệm thành phần:0,75 0,25|Trung bình có trọng số:(1,3)|Hiệp phương sai:[3,3] [3,3]|Ma trận ví dụ suy biến vì chỉ có hai điểm. Thực tế có thể cộng một số dương nhỏ lên đường chéo trước khi nghịch đảo.
-@5/5
-hopkins|Hopkins statistic|G32–36|Láng giềng mẫu thật:1 1 1|Điểm ngẫu nhiên đều:3 4 5|Tổng khoảng cách:a=3 b=12|Quy ước slide:12/15 = 0,8|Loại chính điểm thật khi tìm hàng xóm. Theo slide, H gần 1 gợi ý xu hướng cụm. Có tài liệu đảo tử số.
-cellentropy|Histogram không gian và entropy ô|G23–29|Chia thành bốn ô:4 4 0 0|Chuẩn hóa:½ ½ 0 0|Entropy cơ số 2:½ + ½ = 1 bit|Nếu đều bốn ô:2 bit|So trên cùng lưới. Quy ước 0 log 0 bằng 0. Đổi kích thước ô có thể làm thay đổi kết luận.
-pairdist|Phân bố khoảng cách|G30–31|Dữ liệu:1 2 9 10|Khoảng cách sáu cặp:1 8 9 7 8 1|Sắp xếp:1 1 7 8 8 9|Hai vùng tách:1 / 7–9|Khoảng cách ngắn trong nhóm và dài giữa nhóm gợi ý cấu trúc. Số đỉnh không trực tiếp bằng số cụm.
-elbow|Elbow · Khuỷu tay|G118–119|Thử k:1 2 3 4|SSE:100 36 30 27|Mức giảm:64 6 3|Khuỷu gợi ý:k=2|SSE giảm dần khi tăng k ở nghiệm tối ưu. Tìm nơi lợi ích bắt đầu giảm mạnh.
-clustercv|Chọn k bằng kiểm tra chéo|G120|Hai lượt kiểm tra:k=2 k=3|SSE lượt 1:12 10|SSE lượt 2:8 14|Trung bình:10 và 12|Học tâm trên phần huấn luyện, gán điểm kiểm tra về tâm gần nhất. Theo ví dụ chọn k=2.
-@5/7
-silhouette|Silhouette|K74–76|Khoảng cách nội cụm:1 3 → a=2|Trung bình tới cụm khác:5 9|Chọn gần nhất:b=5|Chuẩn hóa:(5−2)/5=0,6|Loại chính điểm khi tính a. b là trung bình nhỏ nhất theo cụm, không phải khoảng cách đến một điểm gần nhất.
-bcubed|B³ · BCubed precision và recall|K71–72|Cùng cụm với x:x a b|Cùng lớp thật:x a c d|Phần giao:x a|Điểm của x:P=2/3 R=2/4|Tính cả x. Sau đó lấy trung bình theo đối tượng, không theo số cụm.
-ssq|SSQ · SSE nội cụm|G123|Hai cụm:[1,3] [6,10]|Tâm:2 8|Sai số bình phương:1 1 4 4|Cộng:10|Một ngoại lệ xa có thể đóng góp rất lớn vì bình phương khoảng cách.
-intra|Tỷ lệ Intra / Inter|G124|Cặp cùng cụm:1 3|Cặp khác cụm:6 10|Hai trung bình:2 8|Tỷ lệ:2/8 = 0,25|Với cùng cách lấy mẫu, tỷ lệ nhỏ phản ánh trong cụm gần hơn giữa cụm.
-likelihood|Đánh giá bằng log-likelihood|G125|Mật độ tại hai mẫu:0,5 0,25|Likelihood:0,125|Log tự nhiên:−0,693 −1,386|Tổng:−2,079|So trên cùng tập dữ liệu và cùng thang đo. Log-likelihood cao hơn biểu thị mô hình khớp hơn, chưa đảm bảo tổng quát hóa.
 @10/1
-minkowski|Minkowski|D7|Hai vectơ:(1,2) (4,6)|Độ lệch tuyệt đối:3 4|Chọn p=3:27 + 64 = 91|Lấy căn bậc ba:∛91 ≈ 4,498|Lũy thừa áp dụng lên trị tuyệt đối. p=1 là Manhattan, p=2 là Euclid.
-euclid|Euclid · L₂|K13|Hai điểm:(1,2) (4,6)|Chênh tọa độ:3 4|Bình phương:9 16|Độ dài đường thẳng:√25 = 5|Tổng bình phương là 25, khoảng cách là 5. K-means tối thiểu hóa tổng bình phương.
-manhattan|Manhattan · L₁|K13|Hai điểm:(1,2) (4,6)|Đi ngang:1 → 4|Đi dọc:2 → 6|Cộng độ dài:3 + 4 = 7|Lấy trị tuyệt đối trên từng trục. Các bước trái và phải không triệt tiêu nhau.
-hamming|Hamming|K15|Chuỗi thứ nhất:1 0 1 1|Chuỗi thứ hai:1 1 0 1|Mặt nạ khác nhau:0 1 1 0|Cộng số vị trí:2|So các chuỗi cùng độ dài, không tự chèn hoặc xóa ký tự.
-@10/2
-cosine|Cosine|K14|Hai vectơ:(1,0) (1,1)|Tích vô hướng:1|Tích chuẩn:1 × √2|Độ tương tự:1/√2 ≈ 0,707|Nếu hỏi độ khác biệt 1−cos thì trả 0,293. Vectơ 0 không có hướng.
-jaccard|Jaccard|K16|Hai tập:ABC BCD|Giao:BC|Hợp:ABCD|Khoảng cách:1 − 2/4 = 0,5|Jaccard bỏ qua phần tử vắng ở cả hai tập. Không đếm D hai lần.
-@10/3
-nominal|So khớp thuộc tính định danh|D18–19|Hồ sơ thứ nhất:đỏ tròn S|Hồ sơ thứ hai:đỏ vuông M|Sai khác:0 1 1|Khoảng cách:2/3|Không lấy hiệu mã màu. Ví dụ cho ba thuộc tính trọng số bằng nhau.
-ordinal|Chuẩn hóa hạng thứ bậc|D20–21|Ba mức:S M L|Hạng:1 2 3|Đổi về đoạn đơn vị:0 0,5 1|Khoảng M tới L:1 − 0,5 = 0,5|Với M mức, lấy (r−1)/(M−1). Thứ tự được giữ, khoảng cách thật giữa các mức chưa chắc đều.
-mixed|Khoảng cách hỗn hợp · Gower|D24|Số, màu, cỡ:20 đỏ ?|Hồ sơ hai:30 xanh L|Miền số rộng 40:0,25 1 bỏ|Chia hai trường có dữ liệu:1,25/2 = 0,625|Không thay trường thiếu bằng 0 rồi chia cho 3. Nếu không có trường nào so được thì mẫu số bằng 0.
-edit|Levenshtein · Quy hoạch động|D28–30|Nguồn và đích:cat → cut|Hàng đầu:0 1 2 3|Sau c rồi ca:1012 → 2112|Sau cat:3221 → 1|Mỗi ô chọn nhỏ nhất giữa chèn, xóa và khớp hoặc thay. Chỉ cần thay a bằng u, đọc ô cuối hàng cuối.
-@10/4
-kl|Phân kỳ Kullback–Leibler|K17|Phân bố P và Q:(½,½) (¼,¾)|Tỷ số theo tọa độ:2 ⅔|Lấy log₂ có trọng số:0,5 − 0,2925|KL từ P tới Q:0,2075 bit|Trọng số lấy theo P. Đổi thứ tự P và Q có thể đổi kết quả. KL không phải metric.
+distances|Các độ đo khoảng cách · Euclid, Manhattan, Cosine, Jaccard|K12–18|Hai vectơ 2D:x = (1, 1) và y = (4, 5)|Euclid (L₂ đường thẳng):√(3² + 4²) = 5,00|Manhattan (L₁ theo lưới):∣1−4∣ + ∣1−5∣ = 7,00|Cosine (góc hai hướng):cos θ = 9/(√2·√41) ≈ 0,994|Jaccard (hai tập hợp):∣A∩B∣/∣A∪B∣ = 2/4 = 0,50|Hamming (chuỗi nhị phân):10110 vs 11100 → khác 2 vị trí|Euclid đo độ dài thẳng, Manhattan đi theo trục tọa độ, Cosine chỉ quan tâm góc hướng (bỏ độ lớn), Jaccard bỏ qua thuộc tính cùng bằng 0, Hamming đếm vị trí khác nhau.
+@5/2
+hierarchical|Phân cụm phân cấp · Agglomerative & Divisive|K26–33|4 điểm dữ liệu:A(1,2) B(2,2) C(7,5) D(8,6)|Gộp bước 1 (d=1,0):Gộp A và B → cụm {A,B}|Gộp bước 2 (d=1,4):Gộp C và D → cụm {C,D}|Gộp bước 3 (d=5,8):Gộp tất cả thành 1 gốc chung|Cắt Dendrogram theo ngưỡng:Cắt ở d=3,0 → thu 2 cụm rõ nét|So sánh Top-down (Divisive):Tách từ gốc chung xuống từng cụm nhỏ|Agglomerative đi từ dưới lên (mỗi điểm là 1 cụm rồi gộp dần), không cần chọn trước k — chỉ cần cắt cây Dendrogram ở độ cao mong muốn.
+@5/3
+linkage|Tiêu chí nối cụm · Single, Complete, Average & Centroid|K32|Hai cụm trên mặt phẳng:Cụm 1={A,B} · Cụm 2={C,D}|Single-linkage (gần nhất):Đo cặp ngắn nhất B↔C = 2,0|Complete-linkage (xa nhất):Đo cặp dài nhất A↔D = 7,2|Average-linkage (trung bình):Trung bình cả 4 cặp chéo = 4,6|Centroid-linkage (hai tâm):Khoảng cách tâm μ₁ ↔ μ₂ = 4,5|So sánh hình dạng cụm:Single dễ tạo chuỗi; Complete gọn tròn|Cùng 2 cụm nhưng 4 tiêu chí cho 4 giá trị khoảng cách khác nhau! Single-linkage dễ bị hiệu ứng chuỗi (chaining), còn Complete-linkage tạo cụm đặc nhưng nhạy ngoại lệ.
+@5/4
+kmedoids|K-medoids (PAM) · Tâm thực & chống nhiễu ngoại lệ|K20|Tập điểm có 1 ngoại lệ xa:1, 2, 3 và điểm nhiễu 20|Thử K-means (lấy trung bình):Tâm bị kéo lệch ra 6,5!|K-medoids chọn điểm thật:Thử tâm m = 2 (tổng d = 20)|Thử hoán đổi sang m = 3:Tổng d = 2 + 1 + 0 + 17 = 20|Kiểm tra m = 1 và m = 20:Tổng d = 22 và 54 (tệ hơn)|Chốt medoid m = 2:Nằm đúng giữa cụm, bất chấp ngoại lệ!|Khác K-means dùng trung bình ảo, K-medoids bắt buộc chọn tâm là một điểm dữ liệu thật nên cực kỳ bền vững trước điểm ngoại lệ (outlier).
+@5/6
+dbscan|DBSCAN · Điểm lõi, điểm biên, nhiễu & liên thông|K50–59|Tham số ε và MinPts = 3:Hai cụm cong không phải hình cầu|Quét vùng lân cận bán kính ε:Đếm số điểm (tính cả chính nó)|Xác định điểm lõi (Core):Có ≥ 3 điểm trong hình tròn ε|Mở rộng cụm theo mật độ:Nối chuỗi khả đạt (density-reachable)|Xác định điểm biên (Border):Ít hơn 3 hàng xóm nhưng nằm trong ε lõi|Cô lập điểm nhiễu (Noise):Không đủ mật độ, không thuộc lõi nào|DBSCAN tìm được cụm hình dạng bất kỳ (trăng khuyết, vòng cung) và tự phát hiện nhiễu mà không cần biết trước k, nhưng nhạy với cách chọn ε và MinPts.
+@5/8
+gmm|Mô hình trộn Gaussian & Thuật toán EM|K20|Dữ liệu 2 phân bố chồng lấn:Không tách cứng rạch ròi được|Khởi tạo 2 đường cong Gauss:N(μ₁, σ₁²) và N(μ₂, σ₂²)|Bước E (Kỳ vọng — gán mềm):Tính xác suất P(A∣x)=75%, P(B∣x)=25%|Bước M (Cực đại hóa):Cập nhật lại μ, σ² và tỷ trọng π|Lặp E → M cho tới hội tụ:Hai đường cong khớp sát đỉnh dữ liệu|So với K-means (gán cứng):GMM cho gán mềm theo xác suất cụm|Phân cụm dựa trên phân bố (GMM + EM) là phân cụm mềm: mỗi điểm có xác suất thuộc mọi cụm thay vì ép cứng về 1 cụm như K-means.
 @5/7
-homogeneity|Độ thuần nhất · Homogeneity|K67|Hai lớp thật:AAA BBB|Kết quả ban đầu:AAB ABB|Tách phần lẫn:AA A BB B|Mỗi cụm một lớp:✓ ✓ ✓ ✓|Đạt thuần nhất vẫn có thể chia một lớp thành nhiều cụm. Cần xem thêm tính đầy đủ.
-completeness|Tính đầy đủ · Completeness|K68|Lớp thật:AAA BBB|Chia nhỏ lớp A:AA A BBB|Gộp phần cùng lớp:AAA BBB|Cùng lớp cùng cụm:✓ ✓|Gộp tất cả vào một cụm cũng đạt đầy đủ, nhưng có thể không thuần nhất.
-ragbag|Tiêu chí Rag bag|K69|Hai cụm:AAA BCD|Thêm mẫu khác lớp:X|Phương án 1:AAAX BCD|Phương án 2:AAA BCDX|Tiêu chí này ưu tiên giữ nguyên cụm thuần và đưa mẫu lạc vào cụm đã lẫn nhiều lớp.
-smallcluster|Bảo toàn cụm nhỏ|K70|Hai lớp:AAAAAA BB|Tách một mẫu A:AAAAA A BB|Hoặc tách một mẫu B:AAAAAA B B|Mức chia nhỏ:1/6 so với 1/2|Phá đôi cụm chỉ hai phần tử có thể nghiêm trọng hơn tách một phần tử khỏi cụm lớn.
+silhouette|Đánh giá nội tại · Hệ số Silhouette s(i)|K73–76|Không có nhãn thật:3 cụm A, B, C đã phân hoạch|Tính a(i) (nội cụm):TB khoảng cách từ i tới cùng cụm = 1,2|Tính b(i) (cụm láng giềng):Chọn cụm khác có TB nhỏ nhất = 4,8|Công thức s(i) = (b−a)/max:(4,8 − 1,2) / 4,8 = +0,75 (tốt!)|Điểm nằm sát ranh giới:a ≈ b → s ≈ 0 (lơ lửng)|Điểm bị gán nhầm cụm:a lớn hơn b → s âm (cần xem lại!)|Silhouette nằm trong [−1, +1]. Nhớ bỏ chính điểm i khi tính a(i), và b(i) là trung bình khoảng cách đến cụm láng giềng gần nhất (không phải 1 điểm gần nhất).
+clusterval|Đánh giá cụm · Hopkins & Ngoại tại (BCubed)|K61–72|Kiểm tra xu hướng cụm:Dữ liệu có thực sự phân cụm không?|Chỉ số Hopkins (H):So khoảng cách điểm thật vs điểm đều|Ý nghĩa chỉ số H:H ≈ 0,5 (ngẫu nhiên) · H → 1 (có cụm)|Đánh giá ngoại tại (có nhãn):Độ thuần nhất & Tính đầy đủ|BCubed Precision của x:Tỷ lệ cùng lớp trong cùng cụm = 2/3|BCubed Recall của x:Tỷ lệ cùng cụm trong cùng lớp = 2/4|Trước khi chạy thuật toán phân cụm nên kiểm tra xu hướng cụm (Hopkins). Khi có nhãn chuẩn (ground truth), dùng Homogeneity, Completeness và BCubed P/R.
