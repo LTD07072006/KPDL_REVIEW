@@ -2,7 +2,7 @@
 
 Từ gốc repo, dùng Python 3.11, Playwright và Chrome với `python tests/regression/exams.py dist-v23`.
 
-SHA-256 của index.html (chuẩn hóa LF) `05df1043d69bb453b66a79361a89b543d0ed7e479beae94f4ffc1aafedf9277b`.
+SHA-256 của index.html (chuẩn hóa LF) `fe6eba533337d352a68e9361e4ff69ab7ff04777789d99ff324f4d6e6016d06b`.
 
 Mỗi chế độ bắt đầu với lịch sử trống và seed 3209 trong ngữ cảnh riêng. Chạy liên tục 330 lượt exam → draw → finish trên HTML cục bộ, giữ lịch sử giữa các lượt.
 

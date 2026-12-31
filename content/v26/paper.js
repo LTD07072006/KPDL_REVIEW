@@ -2,11 +2,19 @@
 function paper26(index, counts) {
  const {sets,tf,extra}=finalData26
  const letters='ABCD'
+ const selected=new Set()
  function part(k){
   const ids=[]
   for(let n=0;n<sets.length;n++){
-   ids.push(...sets[(index+n)%sets.length][k])
-   if(ids.length>=counts[k])return ids.slice(0,counts[k])
+   for(const id of sets[(index+n)%sets.length][k]){
+    // True/false and supplemental numeric items are outside the legacy Q namespace.
+    if(k!==2&&id>=0){
+     if(exclusions24.some(([a,b])=>(a===id&&selected.has(b))||(b===id&&selected.has(a))))continue
+     selected.add(id)
+    }
+    ids.push(id)
+    if(ids.length===counts[k])return ids
+   }
   }
   throw RangeError('Số câu vượt ngân hàng')
  }

@@ -50,24 +50,45 @@ def test_interactive():
 
 
 def test_print():
-    for i in range(1,9):
+    cases=[(i,[11,16,20]) for i in range(1,9)]+[(4,[20,16,20])]
+    for i,sizes in cases:
+        spec='-'.join(map(str,sizes))
+        total=sum(sizes)
         for view in ('de','phieu','dap-an','loi-giai'):
-            navigate(f'/{view}/{i}/11-16-20','#print26')
-            assert page.locator('.f26why').count()==(47 if view=='loi-giai' else 0)
+            navigate(f'/{view}/{i}/{spec}','#print26')
+            assert page.locator('.f26why').count()==(total if view=='loi-giai' else 0)
+            if view=='de':
+                rows=page.evaluate('([i,sizes])=>paper26(i,sizes)', [i-1,sizes])
+                blanks={'num':'..............','one':'A B C D','tf':'□ Đ □ S'}
+                expected=[]
+                for r in rows:
+                    if r['kind']=='num':
+                        expected.append(f"{r['key']:.6f}".rstrip('0').rstrip('.').replace('.',','))
+                    elif r['kind']=='one':
+                        expected.append('ABCD'[r['key']])
+                    else:
+                        expected.append(r['options'][r['key']])
             blob=page.pdf(prefer_css_page_size=True)
             with pymupdf.open(stream=blob,filetype='pdf') as pdf:
-                text=' '.join(p.get_text() for p in pdf)
+                text='\n'.join(p.get_text() for p in pdf)
                 assert all(p.get_text().strip() for p in pdf)
                 assert 'CK0'+str(i) in text
                 if view in ('de','loi-giai'):
                     ids=re.findall(r'Câu\s+(\d+)\.',text)
-                    assert list(map(int,ids))==list(range(1,48)),(i,view,ids)
+                    assert list(map(int,ids))==list(range(1,total+1)),(i,view,ids)
+                    if view=='loi-giai':
+                        assert re.findall(r'(?m)^Đáp án\s+(\S+)',text)==expected
                 else:
-                    assert page.locator('.f26sheet div').count()==47
+                    values=[blanks[r['kind']] for r in rows] if view=='phieu' else expected
+                    wanted=[f'{j}. {v}' for j,v in enumerate(values,1)]
+                    cells=page.locator('.f26sheet div').all_inner_texts()
+                    assert [' '.join(x.split()) for x in cells]==wanted
+                    printed=[' '.join(x.split()) for x in text.splitlines() if re.match(r'^\d+\.',x)]
+                    assert printed==wanted,(i,view,printed)
                     assert len(pdf)==1
                 if view in ('de','phieu'):
                     assert 'Đáp án' not in text and 'Lời giải' not in text
-                if archive:
+                if archive and spec=='11-16-20':
                     archive.writestr(f'{view}/CK0{i}.pdf',blob)
                 print('PASS',i,view,len(pdf),flush=True)
 
