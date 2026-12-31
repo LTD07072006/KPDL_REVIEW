@@ -19,8 +19,8 @@ function paper26(index, counts) {
   throw RangeError('Số câu vượt ngân hàng')
  }
  const numbers=part(0).map(id=>{
-  const [text,key,why]=id<0?extra[-id-1]:[Q[id].q,Q[id].a,Q[id].e]
-  return {kind:'num',id,text,key,why,table:id<0?null:Q[id].b}
+  const [text,key,why,table=null]=id<0?extra[-id-1]:[Q[id].q,Q[id].a,Q[id].e,Q[id].b]
+  return {kind:'num',id,text,key,why,table}
  })
  const single=part(1).map((id,j)=>{
   const q=Q[id],order=[0,1,2,3]

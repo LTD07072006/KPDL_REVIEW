@@ -1,32 +1,73 @@
 #final26{max-width:1100px;margin:auto;padding:8px 0}
-#final26 .f26q{background:#fff;border:1px solid #dce5e5;border-radius:12px;padding:14px;margin:10px 0;break-inside:avoid}
+#final26 .f26q{background:#fff;border:1px solid #dce5e5;border-radius:12px;padding:14px;margin:10px 0;break-inside:avoid;scroll-margin-top:128px;overflow-wrap:anywhere}
+#final26 .f26q.flagged{border-color:#d98a2b;box-shadow:0 0 0 1px #f3c481}
 #final26 .f26q p{line-height:1.5}
-#final26 .f26q label{margin:5px 14px 5px 0;display:block}
+#final26 .f26qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+#final26 .f26qhead>p{flex:1 1 200px;margin-top:0}
+#final26 .f26flag{font-size:13px;padding:6px 10px;min-height:36px;border-color:#d5dfe2;background:#f8fbfb;color:#2c4a52;white-space:nowrap}
+#final26 .f26flag[aria-pressed=true]{background:#fff3df;border-color:#d98a2b;color:#7a3307;font-weight:700}
+#final26 .f26q label{margin:5px 14px 5px 0;display:block;cursor:pointer;padding:8px;background:#f4f8fa;border-radius:8px}
+#final26 .f26q label:has(:checked){background:#def4ed;outline:1px solid #127165}
 #final26 .f26tools{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-#final26 .f26links{display:flex;gap:8px;flex-wrap:wrap}
-#final26 .f26sheet{columns:2;column-gap:40px}
-#final26 .f26sheet div{padding:5px 0;break-inside:avoid}
-#final26 .f26why{white-space:pre-line;background:#f4faf8;padding:10px;border-left:4px solid #258e77;margin:8px 0}
-#final26 .f26table{overflow:auto}.f26table table{border-collapse:collapse}.f26table td{border:1px solid #9aa;padding:5px 9px}
-#final26 .f26q input[type=text]{min-width:220px;padding:7px}
-#final26 a{color:#096158;font-weight:650}
-#final26 .f26links{align-items:center;margin:10px 0}
+#final26 .f26links{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 #final26 .f26links :is(a,strong){border:1px solid #a2ceca;background:#f1fbf9;border-radius:10px;text-decoration:none;padding:10px 14px}
 #final26 .f26links strong,#final26 .f26links a:hover{background:#075e55;color:white}
+#final26 a.f26cta,#final26 .f26links a.f26cta{display:inline-flex;align-items:center;border:1px solid #086e68;background:#086e68;color:#fff;border-radius:10px;text-decoration:none;padding:10px 14px;font-weight:650}
+#final26 a.f26cta:hover,#final26 .f26links a.f26cta:hover{background:#06534e;color:#fff}
+#final26 .f26sheet{columns:2;column-gap:14px}
+#final26 .f26sheet div{padding:5px 0;break-inside:avoid;border-bottom:1px solid #d9e4e3}
+#final26 .f26why{white-space:pre-line;background:#f4faf8;padding:10px;border-left:4px solid #258e77;margin:8px 0}
+#final26 .f26table{overflow:auto;margin:8px 0;max-width:100%}
+#final26 .f26table table{border-collapse:collapse}
+#final26 .f26table :is(td,th){border:1px solid #9aa;padding:5px 9px;text-align:left}
+#final26 .f26table th{background:#eef5f4;font-weight:700}
+#final26 .f26q input[type=text]{min-width:min(100%,220px);width:min(100%,280px);padding:8px 10px}
 #final26 .f26q input[type=radio]{width:18px;height:18px;vertical-align:middle;accent-color:#075e55}
-#final26 .f26q label{cursor:pointer;padding:8px;background:#f4f8fa;border-radius:8px}
-#final26 .f26q label:has(:checked){background:#def4ed;outline:1px solid #127165}
-#final26 .f26table{margin:8px 0}
-#final26 .f26sheet div{border-bottom:1px solid #d9e4e3}
-#final26 .f26sheet{column-gap:14px}
+#final26 a{color:#096158;font-weight:650}
 #final26 .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}
 #final26 h1{font-size:clamp(1.5rem,3vw,2.2rem)}
-#final26 .f26q{overflow-wrap:anywhere}
-#final26 #err26{color:#a13015}
+#final26 .f26sec{scroll-margin-top:128px}
+#final26 #err26{color:#a13015;font-weight:650}
+#final26 .f26bar{position:sticky;top:0;z-index:20;background:#fff;border:1px solid #a2ceca;border-radius:12px;padding:10px 12px;margin:10px 0;box-shadow:0 4px 14px rgba(7,94,85,.09);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#final26 .f26barMeta,#final26 .f26barActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#final26 .f26timerWrap{font-variant-numeric:tabular-nums;background:#f1fbf9;border:1px solid #b6d6d2;padding:5px 10px;border-radius:8px;font-size:14px}
+#final26 .f26urgent{color:#9a260b}
+#final26 .f26warn{background:#fff3df;color:#7a2e08;border:1px solid #d97736;padding:4px 8px;border-radius:8px;font-weight:700;font-size:13px}
+#final26 #prog26{font-size:14px;font-weight:650;color:#124b45}
+#final26 .f26jump{padding:7px 10px;min-height:36px;font-size:13px;background:#f4f8fa;border-color:#c8dcda}
+#final26 #submitBtn26{padding:7px 14px;min-height:36px;font-size:14px}
+#final26 .f26idxbox{margin:10px 0}
+#final26 .f26idxbox summary{cursor:pointer;font-weight:650;color:#0a524a}
+#final26 #idx26{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:10px}
+#final26 .f26idx{padding:6px 2px;min-height:38px;font-size:13px;border:1px solid #c9d8d7;background:#fff;border-radius:8px;text-align:center;line-height:1}
+#final26 .f26idx.done{background:#d8f1ea;border-color:#2c8b78;color:#0b443b;font-weight:700}
+#final26 .f26idx.flag{border:2px solid #d98a2b;background:#fff8eb;color:#7a3307}
+#final26 .f26idx.done.flag{background:#e7f4e2;border-color:#c97316}
+#final26 .f26legend{font-size:13px;margin:8px 0 0}
+#final26 .f26confirm{background:#fff8eb;border:2px solid #d98a2b;border-radius:12px;padding:12px 14px;margin:10px 0}
+#final26 .f26confirm p{margin:0 0 8px;font-weight:650;color:#6e2f08}
+#final26 .f26summary{gap:8px;flex-wrap:wrap;margin:10px 0}
+#final26 .f26pill{background:#f1fbf9;border:1px solid #b6d6d2;border-radius:8px;padding:6px 10px;font-size:14px}
+#final26 .f26ok{color:#0b6a55}
+#final26 .f26no{color:#a13015}
+#final26 .f26histActions{gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+#final26 #history26{margin:14px 0}
+#final26 .f26moreHist{margin-top:8px}
+#final26 .f26iso{font-size:13px;margin:8px 0 0}
+#final26 #config26 .row{gap:8px 10px;flex-wrap:wrap;align-items:flex-end}
+#final26 #config26 label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+#final26 #config26 input[type=number]{width:84px;padding:8px 10px}
+#final26 #config26 select{padding:8px 34px 8px 10px}
+@media(max-width:540px){
+ #final26 .f26bar{padding:8px 10px;gap:6px}
+ #final26 .f26barMeta,#final26 .f26barActions{width:100%;justify-content:space-between;gap:6px}
+ #final26 .f26jump{padding:6px 8px;font-size:12px}
+ #final26 #idx26{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px}
+}
 @media print{
  @page{size:A4;margin:12mm}
  body:has(#final26){background:#fff!important;color:#000}
- body:has(#final26) :is(header,nav,footer,#foot,.skip20,.f26tools,.f26links,button,#err26){display:none!important}
+ body:has(#final26) :is(header,nav,footer,#foot,.skip20,.f26tools,.f26links,.f26bar,.f26idxbox,.f26confirm,.f26flag,button,#err26){display:none!important}
  body:has(#final26) main{max-width:none!important;margin:0!important;padding:0!important}
  #final26{max-width:none;padding:0;font:10.5pt/1.3 Arial}
  #final26 .f26q{border:0;padding:3px 0;margin:4px 0}
@@ -34,7 +75,8 @@
  #final26 h2{font-size:12pt;margin:3mm 0 1mm;break-after:avoid}
  #final26 .f26table{overflow:visible}
  #final26 .f26table table{width:auto;min-width:0;max-width:100%;font-size:9pt}
- #final26 .f26table td{white-space:normal;padding:2px 6px}
+ #final26 .f26table :is(td,th){white-space:normal;padding:2px 6px}
+ #final26 .f26table th{background:#fff}
  #final26 .f26why{background:white;border:0;padding:0}
  #final26 .f26q a{display:none}
  #final26 .f26q p{margin:3px 0}

@@ -5,7 +5,7 @@ sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/audit'))
 from extract import extract,encode
-from package_v16 import PAGES,package
+from package_v16 import LEGACY_PAGES as PAGES,package
 PATCH=ROOT/'patches/v16'
 
 def replace(src,old,new):

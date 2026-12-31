@@ -69,15 +69,23 @@ def main():
         page=(SITE/name).read_text(encoding='utf8')
         for href in re.findall(r"""(?:href|src)=['"]([^'"]+\.html)(?:#[^'"]*)?['"]""",page):
             assert href.removeprefix('./') in PAGES, href
+        assert not re.search(r'bo-(?:02|03|08|09|10|cu)\.html',page), name
         assert 'file:///' not in page
+    assert sorted(p.name for p in SITE.iterdir()) == sorted([*PAGES, 'assets'])
+    motion_names=sorted(f'{n}{e}' for n in ('apriori','knn','kmeans','self') for e in ('.gif','.png'))
+    motion_dir=SITE/'assets/motion'
+    assert sorted(p.name for p in motion_dir.iterdir()) == motion_names
+    for name in motion_names:
+        assert (motion_dir/name).read_bytes()==(ROOT/'content/motion'/name).read_bytes(), name
+    expected_zip=[*PAGES,*('assets/motion/'+n for n in motion_names)]
     if len(sys.argv)>1:
         with ZipFile(sys.argv[1]) as z:
-            assert not z.testzip() and z.namelist()==PAGES
-            for page in PAGES:
-                assert z.read(page)==(SITE/page).read_bytes()
+            assert not z.testzip() and z.namelist()==expected_zip
+            for item in expected_zip:
+                assert z.read(item)==(SITE/item).read_bytes()
     votes=json.loads((REPORT/'ratings.json').read_text())
     agreement=sum(calibrate24.estimate(q)==v for q,v in zip(rows[:1250],votes,strict=True))
-    print('PASS 4 mutations, 9 pages, bank',digest(json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()),'agreement',agreement,
+    print('PASS 4 mutations, 3 pages, 8 motion assets, bank',digest(json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()),'agreement',agreement,
           'levels',Counter(m[0] for m in meta),'advanced',Counter(m[0] for m in meta if m[2]))
 if __name__=='__main__':
     main()

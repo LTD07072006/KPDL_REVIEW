@@ -141,10 +141,20 @@ function showMotion(hash) {
  browse.querySelector('details').ontoggle = e => {
   if (e.target.open) { results(); input.focus() }
  }
+ const isAssetUrl = val => typeof val === 'string' && val.startsWith('./')
+ const mediaSrc = (val, mime) => isAssetUrl(val) ? val : 'data:' + mime + ';base64,' + val
  const download = root.querySelector('[download]')
  function ensureGif() {
   if (!gif) gif = drawMotion(item, true)[0]
-  download.href = 'data:image/gif;base64,' + gif
+  download.href = mediaSrc(gif, 'image/gif')
+ }
+ if (isAssetUrl(gif)) {
+  download.href = gif
+  if (location.protocol === 'file:') {
+   download.target = '_blank'
+   download.rel = 'noopener'
+   download.title = 'Mở tệp GIF cục bộ (nhấn Ctrl+S hoặc chuột phải để lưu)'
+  }
  }
  download.onclick = ensureGif
  const img = root.querySelector('img')
@@ -165,7 +175,7 @@ function showMotion(hash) {
   playing = false
   select(n)
   img.alt = item.steps[n].join('. ')
-  img.src = 'data:image/png;base64,' + still
+  img.src = mediaSrc(still, 'image/png')
   img.style.transform = 'translateY(-' + (n * 100 / totalSteps) + '%)'
   play.textContent = 'Phát lại GIF'
  }
@@ -175,7 +185,7 @@ function showMotion(hash) {
   select(0)
   img.alt = item.title + '. Sáu bước minh họa chậm 6,5 giây mỗi bước.'
   img.style.transform = ''
-  img.src = 'data:image/gif;base64,' + gif
+  img.src = mediaSrc(gif, 'image/gif')
   play.textContent = 'Dừng GIF'
   timer = setInterval(() => {
    if (!root.isConnected) return clearInterval(timer)

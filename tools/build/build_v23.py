@@ -3,8 +3,10 @@ import argparse
 from pathlib import Path
 import build_v22 as prior
 import worked, bank, v25, final26
+from package_v16 import PAGES as RELEASE_PAGES, LEGACY_PAGES
 
 base = prior.base
+MOTION_ASSETS = tuple(f'{name}{ext}' for name in ('apriori','knn','kmeans','self') for ext in ('.gif','.png'))
 
 
 def read(path):
@@ -61,18 +63,34 @@ def build():
     if out.resolve()!=out or out.is_symlink():
         raise ValueError('Unsafe output path')
     out.mkdir(exist_ok=True)
-    if any(p.is_symlink() or p.name not in base.PAGES for p in out.iterdir()):
+    for name in set(LEGACY_PAGES) - set(RELEASE_PAGES):
+        stale = out/name
+        if stale.exists() and not stale.is_symlink():
+            stale.unlink()
+    if any(p.is_symlink() or p.name not in (*RELEASE_PAGES, 'assets') for p in out.iterdir()):
         raise ValueError('Unexpected output file')
-    for name in base.PAGES:
-        if name in ('index.html', 'dm01.html', 'ly-thuyet.html'):
-            page = src if name == 'index.html' else (site/name).read_text(encoding='utf8')
-            page = bank.integrate(page, name)
-            if name == 'index.html':
-                page = v25.integrate(page, bank.update)
-                page = final26.integrate(page, base.replace)
-            (out/name).write_bytes(page.encode())
-        else:
-            (out/name).write_bytes((site/name).read_bytes())
+    for name in RELEASE_PAGES:
+        page = src if name == 'index.html' else (site/name).read_text(encoding='utf8')
+        page = bank.integrate(page, name)
+        if name == 'index.html':
+            page = v25.integrate(page, bank.update)
+            page = final26.integrate(page, base.replace)
+        (out/name).write_bytes(page.encode())
+    assets_dir = out/'assets'
+    if assets_dir.is_symlink():
+        raise ValueError('Unsafe assets path')
+    assets_dir.mkdir(exist_ok=True)
+    if any(p.is_symlink() or p.name != 'motion' for p in assets_dir.iterdir()):
+        raise ValueError('Unexpected file in assets')
+    motion_out = assets_dir/'motion'
+    if motion_out.is_symlink():
+        raise ValueError('Unsafe motion assets path')
+    motion_out.mkdir(exist_ok=True)
+    if any(p.is_symlink() or p.name not in MOTION_ASSETS for p in motion_out.iterdir()):
+        raise ValueError('Unexpected file in assets/motion')
+    motion_src = base.ROOT/'content/motion'
+    for name in MOTION_ASSETS:
+        (motion_out/name).write_bytes((motion_src/name).read_bytes())
     if len(base.extract(out/'index.html')['Q']) != 1350:
         raise ValueError('Unexpected bank size')
     return out
