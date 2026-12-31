@@ -1,9 +1,9 @@
 # Báo cáo nghiên cứu V26 về câu Đúng/Sai và cách ra đề INT3209
 
-**Chưa có căn cứ xác nhận cô Quỳnh dành riêng một phần thi cho Đúng/Sai.** Slide gốc ghi vấn đáp. Các nhóm 4 nhận định có thể dùng để luyện, nhưng số ý, cách chia điểm và tỷ lệ chủ đề đều cần ghi là lựa chọn của người soạn.
+**Thông báo mới xác nhận thi giấy và có nhận định Đúng/Sai.** Chưa có mẫu đề cuối kỳ chính thức để suy ra số ý, cách chia điểm hay tỷ lệ chủ đề. Các ví dụ dưới đây minh họa cách tự luyện theo slide và tài liệu chiến thuật.
 
 - **SHA nền** `4291576e9940ee672696c85fba2e2dc20cca442d`
-- **Phạm vi** · Đọc trực tiếp `../Tai-lieu-KPDL/INT3209-Khai-pha-du-lieu-Chien-thuat-ra-de-Le-Hoang-Quynh.md`, `slides.json`, mã V25 trong `dist-v23/index.html` và `content/`, cùng toàn bộ 23 PDF ở `../Tai-lieu-KPDL/`. PyMuPDF đọc được **4.866 trang**. Số trang dưới đây là số trang PDF, bắt đầu từ 1. Không sửa mã và không commit.
+- **Phạm vi** · Đọc trực tiếp `../Tai-lieu-KPDL/INT3209-Khai-pha-du-lieu-Chien-thuat-ra-de-Le-Hoang-Quynh.md`, `slides.json`, mã V25 trong `dist-v23/index.html` và `content/`, cùng toàn bộ 23 PDF ở `../Tai-lieu-KPDL/`. PyMuPDF đọc được **4.866 trang**. Số trang dưới đây là số trang PDF, bắt đầu từ 1.
 
 ## Căn cứ ưu tiên cho kỳ thi ngày 09/01/2027
 
@@ -135,7 +135,7 @@ Ghi một dòng cho mỗi mệnh đề với mã đề, câu, mệnh đề, ch�
 
 ## Từ mẫu thử đến đề giấy
 
-Thiết kế dùng một quyết định Đúng hoặc Sai cho từng nhận định. Kiểm tra trước bằng bốn mẫu, sau đó áp dụng cùng tiêu chí vào 40 nhận định mỗi nhóm. Các câu tự biên dưới đây minh họa cách xét một điều kiện. Số liệu lấy từ bài luyện, không phải câu của giảng viên.
+Thiết kế dùng một quyết định Đúng hoặc Sai cho từng nhận định. Bốn mẫu dưới đây minh họa tiêu chí dùng cho 40 nhận định mỗi nhóm. Các câu tự biên dưới đây minh họa cách xét một điều kiện. Số liệu lấy từ bài luyện, không phải câu của giảng viên.
 
 | Mục lý thuyết | Nhận định thử | Khóa và điểm cần xét |
 |---|---|---|
