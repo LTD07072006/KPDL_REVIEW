@@ -76,17 +76,19 @@ def integrate(src, replace):
     js = 'const finalData26='+json.dumps(pack,ensure_ascii=False,separators=(',',':'))+'\n'
     js += read('paper.js')+'\n;\n'+read('final.js')
     end = '\nroute20()\n</script>'
+    # Replace the accumulated home shortcuts in this release only.
+    start = src.index('<p>Mỗi đề có 55 câu', src.index('function home()'))
+    stop = src.index('</div></section>', start)
+    src = src[:start] + read('home.html').strip() + src[stop:]
     for old,new in [
         ('Có thể kiểm tra ngay từng câu.', 'Lời giải mở khi nộp bài.'),
-        ('Bản 25.2</div>', 'Bản 26</div>'), ('INT3209 · V25.2 ·','INT3209 · V26 ·'),
+        ('Phòng thi thử · DM01 · 1.350 câu · Bản 25.2</div>', 'Phòng thi thử · 1.350 câu</div>'),
+        ('INT3209 · V25.2 ·','INT3209 · V26 ·'),
         ('const release20=25.2;', 'const release20=26;'),
-        ('Mỗi đề có 55 câu từ 16 nhóm kiến thức. Học sâu, Xử lý ngôn ngữ và Hệ gợi ý chiếm tổng cộng 5–6 câu.',
-         'Ôn thi giấy với 8 đề, 160 nhận định Đúng/Sai và bài tập theo 11 nhóm. Đề 55 câu kiểu cũ vẫn có trong Phòng thi.'),
-        ('<a class="lesson" href="#chuyen-sau">','<a class="lesson" href="#cuoi-ky">Thi cuối kỳ · Đề giấy</a><a class="lesson" href="#chuyen-sau">'),
         ("[0,'Tổng quan','home()'],", """[0,'Tổng quan','home()'],[19,'Thi cuối kỳ',"location.hash='#cuoi-ky'"],"""),
         ('<h1>Phòng thi</h1>', '<h1>Phòng thi</h1><p><a href="#cuoi-ky">Đề giấy cuối kỳ · Điền số, chọn một và Đúng/Sai</a></p>'),
         ("  if(h==='#chuyen-sau')", "  if(h==='#cuoi-ky'||h.startsWith('#cuoi-ky/'))return final26(h)\n  if(h==='#chuyen-sau')"),
-        ('</style>',read('final.css')+'\n</style>'),
+        ('</style>',read('final.css')+'\n'+read('home.css')+'\n</style>'),
         (end,'\n;\n'+js+end),
     ]:
         src = replace(src,old,new)

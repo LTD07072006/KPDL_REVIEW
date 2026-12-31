@@ -174,6 +174,16 @@ def boundary(p, number):
     p.goto(URL)
     layout(p)
     button = lambda name: p.get_by_role("button", name=name, exact=True).first
+    more = button("Thêm lựa chọn")
+    panel = p.locator("#homeMore")
+    assert more.get_attribute("aria-expanded") == "false" and panel.is_hidden()
+    assert p.locator('.hero a[href="#cuoi-ky"]').is_visible()
+    more.press("Space")
+    assert more.get_attribute("aria-expanded") == "true" and panel.is_visible()
+    layout(p)
+    more.press("Enter")
+    assert panel.is_hidden()
+    more.press("Enter")
     button("250 câu mới").press("Enter")
     assert p.locator("#list b").first.inner_text() == "250 câu"
     p.get_by_placeholder("Từ khóa hoặc mã, ví dụ #905").fill(f"#{number}")

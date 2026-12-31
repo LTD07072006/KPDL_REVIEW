@@ -1,0 +1,24 @@
+<p>8 đề thi giấy · 160 câu Đúng/Sai · <span>11 nhóm bài tập</span></p>
+<div class="row homeActions">
+  ${btn(active()?'Tiếp tục làm bài':'Bắt đầu thi thử',active()?'play()':'exam()','primary')}
+  <a class="lesson" href="#cuoi-ky">Thi cuối kỳ</a>
+  <button class="bare" aria-expanded="false" aria-controls="homeMore"
+    onclick="this.setAttribute('aria-expanded', $('homeMore').toggleAttribute('hidden') ? 'false' : 'true')">Thêm lựa chọn</button>
+</div>
+<div id="homeMore" hidden>
+  <div>
+    <h2>Ôn luyện</h2>
+    ${btn('Ôn theo chủ đề','openStudy()')}
+    <a href="#cap-toc">Ôn cấp tốc</a>
+    <a href="./ly-thuyet.html">Luyện 12 câu từ slide</a>
+    <a href="#chuyen-sau">300 câu trọng tâm · 100 bài suy luận</a>
+  </div>
+  <div>
+    <h2>Đề thi và câu hỏi</h2>
+    ${active()?btn('Tạo đề mới','exam()'):''}
+    <a href="#phong-thi">Bộ đề DM01–DM10</a>
+    <a href="./dm01.html">DM01 gốc</a>
+    ${btn('250 câu mới','extraBank(3)')}
+    ${btn('400 câu nâng cao','extraBank()')}
+  </div>
+</div>
