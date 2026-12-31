@@ -1,4 +1,5 @@
 """Build the separate final practice pack without changing the legacy exam contract."""
+from base64 import b64encode
 import json
 from pathlib import Path
 from random import Random
@@ -75,6 +76,11 @@ def integrate(src, replace):
         return (ROOT/name).read_text('utf8')
     js = 'const finalData26='+json.dumps(pack,ensure_ascii=False,separators=(',',':'))+'\n'
     js += read('paper.js')+'\n;\n'+read('final.js')
+    # Keep the offline ZIP self-contained, including reduced-motion stills.
+    motion = ROOT.parent/'motion'
+    art = {name: [b64encode((motion/(name+ext)).read_bytes()).decode('ascii')
+                  for ext in ('.gif', '.png')] for name in ('apriori','knn','kmeans','self')}
+    js += '\n;\nconst motionArt='+json.dumps(art)+'\n'+(motion/'lesson.js').read_text('utf8')
     end = '\nroute20()\n</script>'
     # Replace the accumulated home shortcuts in this release only.
     start = src.index('<p>Mỗi đề có 55 câu', src.index('function home()'))
@@ -88,7 +94,9 @@ def integrate(src, replace):
         ("[0,'Tổng quan','home()'],", """[0,'Tổng quan','home()'],[19,'Thi cuối kỳ',"location.hash='#cuoi-ky'"],"""),
         ('<h1>Phòng thi</h1>', '<h1>Phòng thi</h1><p><a href="#cuoi-ky">Đề giấy cuối kỳ · Điền số, chọn một và Đúng/Sai</a></p>'),
         ("  if(h==='#chuyen-sau')", "  if(h==='#cuoi-ky'||h.startsWith('#cuoi-ky/'))return final26(h)\n  if(h==='#chuyen-sau')"),
-        ('</style>',read('final.css')+'\n'+read('home.css')+'\n</style>'),
+        ("[5,'Ôn tập lý thuyết','theory()'],", """[5,'Ôn tập lý thuyết','theory()'],[20,'Minh họa',"location.hash='#minh-hoa'"],"""),
+        ("  if(h==='#chuyen-sau')", "  if(h==='#minh-hoa'||h.startsWith('#minh-hoa/'))return showMotion(h)\n  if(h==='#chuyen-sau')"),
+        ('</style>',read('final.css')+'\n'+read('home.css')+'\n'+(motion/'lesson.css').read_text('utf8')+'\n</style>'),
         (end,'\n;\n'+js+end),
     ]:
         src = replace(src,old,new)

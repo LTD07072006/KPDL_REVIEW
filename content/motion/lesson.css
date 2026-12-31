@@ -1,0 +1,57 @@
+.motionLab,.motionView {scroll-margin-top:12px}
+.motionLab h1 {font-size:clamp(1.65rem,3vw,2.15rem)}
+.motionTopics {display:flex;gap:6px;border-bottom:1px solid #c8dadd;margin-bottom:22px}
+.motionTopics a {
+  padding:11px 18px;border-bottom:3px solid transparent;
+  color:#435d6b;font-weight:650;text-decoration:none;text-align:center
+}
+.motionTopics a:hover {background:#e4f3ef}
+.motionTopics a[aria-current] {color:#066760;border-color:#087669}
+.motionLab article {background:white;border:1px solid #d6e3e5;border-radius:18px;padding:24px}
+.motionLab h2 {font-size:clamp(1.22rem,2.4vw,1.65rem);margin-bottom:8px}
+.motionLab p {max-width:80ch;color:#425c69;margin-bottom:20px}
+.motionBody {display:grid;grid-template-columns:1.45fr 1fr;gap:22px;align-items:start}
+.motionView {aspect-ratio:3/2;background:#0c2737;border-radius:14px;overflow:hidden}
+.motionView img {display:block;width:100%;max-height:none}
+.motionControls {display:flex;align-items:center;gap:6px;margin:12px 0;flex-wrap:wrap}
+.motionControls button {min-height:44px;padding:8px 12px}
+.motionControls button[aria-label] {min-width:42px;font-size:18px}
+.motionControls a,.motionLab footer a {color:#076862;font-weight:650;text-underline-offset:4px}
+.motionControls a {margin-left:auto;font-size:14px;padding:10px 0}
+.motionNotes {display:grid;gap:4px}
+.motionCaption {display:none}
+.motionNotes button {
+  display:flex;gap:12px;padding:12px;text-align:left;border:0;
+  font-weight:400;font-size:15px;line-height:1.5;color:#395363
+}
+.motionNotes button[aria-pressed=true] {background:#e3f6f0;color:#123f40}
+.motionNotes b {
+  flex:none;border-radius:50%;background:#eaf0f4;color:#354e5a;
+  width:28px;height:28px;text-align:center;line-height:28px
+}
+.motionNotes button[aria-pressed=true] b {background:#086e68;color:white}
+.motionNotes strong {display:block;font-size:16px;color:#102f3e;margin-bottom:3px}
+.motionLab aside {margin:20px 0 14px;padding:13px 18px;background:#fff6e5;border-left:4px solid #dd9839}
+.motionLab aside strong {color:#835308;margin-right:7px}
+.motionLab footer {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#526673;font-size:14px}
+@media(min-width:921px) {
+ .motionBody>div:first-child {position:sticky;top:12px}
+}
+@media(max-width:920px) {
+ .motionBody {grid-template-columns:1fr;gap:0}
+ .motionLab article {padding:16px}
+ .motionNotes {grid-template-columns:repeat(4,1fr)}
+ .motionNotes button {justify-content:center;padding:8px}
+ .motionNotes button span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .motionCaption {display:block;grid-column:1/-1;padding:12px 0 0;font-size:15px;min-height:150px}
+}
+@media(max-width:600px) {
+ .motionTopics {display:grid;grid-template-columns:1fr 1fr;gap:4px;border:0;margin-bottom:14px}
+ .motionTopics a {padding:10px 2px;font-size:14px;border-radius:9px;background:#e6eef0;border:0}
+ .motionTopics a[aria-current] {background:#086e68;color:white}
+ .motionLab article {padding:12px}
+ .motionView {margin-inline:-12px;border-radius:0}
+ .motionNotes button {padding:10px 6px;gap:8px}
+ .motionControls button {font-size:13px;padding:8px}
+ .motionControls a {font-size:13px}
+}
