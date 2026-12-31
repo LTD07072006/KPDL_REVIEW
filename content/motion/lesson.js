@@ -49,15 +49,54 @@ const motionLessons = [
  }
 ]
 
+function motionSection(m){
+ if(['forest','bagging','boost','xgboost'].includes(m.id))return 'Tổ hợp mô hình'
+ if(['cover','aq','cn2','ripper','oner','c45rules','beam','conflict','mdl','specialize','rulequality'].includes(m.id))return 'Học luật phân lớp'
+ if(['gis','iis','newton','lbfgs','conjugate','ascent','descent','sgd'].includes(m.id))return 'Tối ưu hóa'
+ if(['fptree','fpgrowth','project'].includes(m.id))return 'FP-Tree và FP-Growth'
+ if(['grid','hcs','subspace','som'].includes(m.id))return 'Lưới, đồ thị và không gian con'
+ if(m.lesson.startsWith('7/'))return 'Mạng nơron và học sâu'
+ if(m.lesson.startsWith('10/'))return 'Khoảng cách và độ tương tự'
+ return ({
+  '4/2':'Tìm tập phổ biến','4/3':'Tập cực đại','4/4':'Sinh luật','4/6':'Đánh giá và lọc luật',
+  '5/2':'Phân cấp','5/3':'Tiêu chí gộp cụm','5/4':'Phân hoạch và khởi tạo',
+  '5/5':'Xu hướng cụm và chọn k','5/6':'Mật độ','5/7':'Đánh giá cụm','5/8':'Mô hình trộn',
+  '6/1':'Chia dữ liệu và so sánh mô hình','6/2':'Cây quyết định','6/3':'Độ thuần của nút',
+  '6/4':'Bayes','6/5':'Láng giềng và tìm kiếm','6/6':'SVM và hồi quy',
+  '6/7':'Đường cong đánh giá','6/8':'Độ đo phân lớp','6/9':'Học bán giám sát'
+ })[m.lesson]||m.group
+}
+
 function showMotion(hash){
- const item=motionLessons.find(m=>m.id===hash.split('/')[1]) || motionLessons[0]
- const [gif,still]=motionArt[item.id]
+ const all=[...motionLessons,...motionCatalog]
+ const item=all.find(m=>m.id===hash.split('/')[1]) || motionLessons[0]
+ const sections=new Map()
+ for(const m of all.filter(m=>m.group===item.group)){
+  const section=motionSection(m)
+  if(!sections.has(section))sections.set(section,[])
+  sections.get(section).push(m)
+ }
+ const group=[...sections.values()].flat()
+ const idx=group.indexOf(item)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let [gif,still]=motionArt[item.id] || drawMotion(item,!reduced)
+ const name=m=>motionArt[m.id]?m.title.split(' · ')[0]:m.title
+ const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9]/g,'')
+ const options=list=>list.map(m=>`<option value="${m.id}" ${m===item?'selected':''}>${name(m)}</option>`).join('')
+ const neighbor=(j,label)=>`<a href="#minh-hoa/${group[(idx+j+group.length)%group.length].id}">${label}</a>`
  screen(20,`<div class="motionLab">
   <h1>Minh họa thuật toán</h1>
-  <div class="motionTopics">${motionLessons.map(m=>`<a href="#minh-hoa/${m.id}" ${m===item?'aria-current="page"':''}>${m.group}</a>`).join('')}</div>
+  <div class="motionTopics">${motionLessons.map(m=>`<a href="#minh-hoa/${m.id}" ${m.group===item.group?'aria-current="page"':''}>${m.group} (${all.filter(x=>x.group===m.group).length})</a>`).join('')}</div>
+  <div class="motionBrowse">
+   <select aria-label="Chọn minh họa theo nhóm">${[...sections].map(([title,list])=>`<optgroup label="${title}">${options(list)}</optgroup>`).join('')}</select>
+   <details><summary>Tìm trong ${all.length} minh họa</summary>
+    <input type="search" placeholder="Ví dụ: DBSCAN, C4.5, EM…" aria-label="Tìm theo tên thuật toán">
+    <div class="motionResults"></div>
+   </details>
+  </div>
   <article>
    <h2>${item.title}</h2>
-   <p>${item.lead}</p>
+   <p>${item.lead||item.trap}</p>
    <div class="motionBody">
     <div>
      <div class="motionView"><img alt=""></div>
@@ -65,7 +104,7 @@ function showMotion(hash){
       <button class="primary" type="button"></button>
       <button type="button" aria-label="Bước trước">←</button>
       <button type="button" aria-label="Bước sau">→</button>
-      <a href="data:image/gif;base64,${gif}" download="${item.id}.gif">Tải GIF</a>
+      <a href="#" download="${item.id}.gif">Tải GIF</a>
      </div>
     </div>
     <div class="motionNotes" role="group" aria-label="Chọn bước để xem hình tĩnh">
@@ -73,11 +112,33 @@ function showMotion(hash){
      <div class="motionCaption"></div>
     </div>
    </div>
-   <aside><strong>Dễ nhầm</strong> ${item.trap}</aside>
-   <footer>Ví dụ tự dựng theo PDF ${item.source} <a href="#ly-thuyet/${item.lesson}">Xem lý thuyết →</a></footer>
+   ${item.lead?`<aside><strong>Dễ nhầm</strong> ${item.trap}</aside>`:''}
+   <footer>Ví dụ tự dựng · Tham chiếu PDF ${item.source} <a href="#ly-thuyet/${item.lesson}">Lý thuyết liên quan →</a></footer>
+   <div class="motionPager">${neighbor(-1,'← Mục trước')}<span>${idx+1} / ${group.length}</span>${neighbor(1,'Mục sau →')}</div>
   </article>
  </div>`)
  const root=app.querySelector('.motionLab')
+ const browse=root.querySelector('.motionBrowse')
+ browse.querySelector('select').onchange=e=>location.hash='#minh-hoa/'+e.target.value
+ const input=browse.querySelector('input')
+ function results(){
+  const query=fold(input.value)
+  const found=all.filter(m=>fold(m.title+' '+m.group+' '+motionSection(m)).includes(query)||fold(m.id)===query)
+  browse.querySelector('.motionResults').innerHTML=found.map(m=>`<a href="#minh-hoa/${m.id}">${name(m)}<small>${m.group}</small></a>`).join('')||'Không tìm thấy. Thử tên viết tắt hoặc bỏ dấu.'
+ }
+ input.oninput=results
+ browse.querySelector('.motionResults').onclick=e=>{
+  if(e.target.closest('a'))browse.querySelector('details').open=false
+ }
+ browse.querySelector('details').ontoggle=e=>{
+  if(e.target.open){results();input.focus()}
+ }
+ const download=root.querySelector('[download]')
+ function ensureGif(){
+  if(!gif)gif=drawMotion(item,true)[0]
+  download.href='data:image/gif;base64,'+gif
+ }
+ download.onclick=ensureGif
  const img=root.querySelector('img')
  const [play,prev,next]=root.querySelectorAll('.motionControls button')
  const steps=[...root.querySelectorAll('.motionNotes button')]
@@ -101,6 +162,7 @@ function showMotion(hash){
   play.textContent='Phát lại GIF'
  }
  function start(){
+  ensureGif()
   playing=true
   select(0)
   img.alt=item.title+'. Bốn bước được giải thích trong phần văn bản.'
@@ -121,6 +183,6 @@ function showMotion(hash){
   if(img.parentElement.getBoundingClientRect().top<0)
    img.parentElement.scrollIntoView({block:'start'})
  })
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)freeze(0)
+ if(reduced)freeze(0)
  else start()
 }

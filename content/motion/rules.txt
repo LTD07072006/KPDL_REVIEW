@@ -1,0 +1,23 @@
+@4/2
+brute|Vét cạn · Brute force|L23–27|Ba mục trong kho:A B C|Sinh tập đơn:A B C|Sinh cặp và bộ ba:AB AC BC ABC|Quét đủ 7 ứng viên:2³ − 1 = 7|Với d mục, có 2^d − 1 tập khác rỗng. Kiểm tra trực tiếp từng tập trên từng giỏ rất tốn công.
+join|Apriori · Nối và tỉa|L29–37|Cặp đạt ngưỡng:AB AC AD BC|Nối chung tiền tố A:ABC ABD ACD|Kiểm tra cặp con:BC ✓ BD ✗ CD ✗|Chỉ đếm ứng viên:ABC|Tất cả tập con phải phổ biến. ABC qua bước tỉa vẫn cần đếm hỗ trợ thực tế.
+tid|AprioriTID|L60|Ba giỏ:ABC AB BC|Mã hóa ứng viên đôi:AB=1 AC=2 BC=3|Giỏ chứa mã nào:123 1 3|Số lần theo mã:2 1 2|Sau lượt đầu dùng bảng mã ứng viên theo giao dịch thay cho việc đọc lại món gốc. Mã 1 và 3 đạt ngưỡng 2.
+hybrid|AprioriHybrid|L60|Lượt đầu đọc giỏ:D → C₁|Nhiều cặp ứng viên:D → C₂|Bảng mã đã nhỏ:chuyển sang TID|Đếm trên mã:TID → L₃|Bắt đầu với Apriori, chỉ đổi khi bảng trung gian đủ nhỏ để chuyển có lợi. Lượt chuyển trong ví dụ không cố định.
+eclat|ECLAT · Giao TID|L60|Các giỏ có bánh:1 2 3 4|Các giỏ có sữa:1 2 4 5|Giao hai tập mã:1 2 4|Có cả hai món:3 / 5 = 60%|Mỗi mục giữ một tập mã giao dịch. Giao tiếp với tập mã của C để tính hỗ trợ ABC, không cộng hai số đếm.
+hmine|H-Mine · H-struct|L60|Giỏ đã lọc:ABC AC BC|Theo liên kết của A:ABC → AC|Chiếu phần sau A:BC C|Đếm trong hình chiếu:AB=1 AC=2|Liên kết đưa ta tới các lần xuất hiện của A. Khi đổi tiền tố, điều hướng lại liên kết để khai phá phần còn lại.
+dic|DIC · Đếm động|L60|Ngưỡng 2, đọc nửa đầu:AB AB|Bắt đầu đếm AB:0 / 2|Đọc nửa sau:A B|Quay vòng nửa đầu:AB → 2|Khi A và B đã đủ số đếm, có thể khởi động AB giữa lần quét. AB phải được theo dõi đủ một vòng từ lúc khởi động.
+lcm|LCM · Khai phá tập đóng|L60|Ba giao dịch:ABC AB C|Giỏ chứa A:1 2|Giao nội dung giỏ:ABC ∩ AB|Đóng của A:AB|LCM mở rộng tập đóng theo thứ tự để tránh sinh lặp. A và AB cùng hỗ trợ 2 nên A không đóng.
+fptree|Dựng FP-Tree|L43–49|Thứ tự cố định:A B C|Chèn AB:A¹ → B¹|Chèn AC:A² → B¹ / C¹|Chèn AB lần nữa:A³ → B² / C¹|B và C là hai con của A. Chỉ tiền tố chung được gộp. Các nút cùng tên ở nhánh khác được nối qua bảng đầu mục.
+fpgrowth|FP-Growth · Đệ quy|L50–57|Nhánh có hậu tố C:ABC×2 AC×1|Bỏ C, giữ trọng số:AB×2 A×1|Cây điều kiện của C:A³ → B²|Ghép C, ngưỡng 2:AC³ BC² ABC²|Số đếm theo đường đi lấy tại nút C. Đệ quy trên cây điều kiện chứ không liệt kê mọi tập ứng viên.
+project|FP-Tree · Chiếu và lọc|P59–62|Đường dẫn đến D:ABD×2 ACD×1|Cơ sở mẫu điều kiện:AB×2 AC×1|Đếm lại cục bộ:A=3 B=2 C=1|Lọc với ngưỡng 2:A³ → B²|Dù C phổ biến toàn cục, C vẫn có thể bị loại trong cây điều kiện của D.
+@4/4
+generate|Sinh luật mạnh|L38–39|Tập phổ biến:ABC × 3|Tách vế phải C:AB → C|Có bốn giỏ AB:3 ÷ 4 = 75%|So ngưỡng 70%:75% ≥ 70% ✓|Hai vế rời nhau và không rỗng. Một tập ba mục có sáu cách tách thành luật có hướng.
+ruleprune|Tỉa vế phải của luật|P43–46|Cố định tập ABC:ABC × 3|AB có 6 giỏ:AB → C = 50%|A có 10 giỏ:A → BC = 30%|Ngưỡng 60%:C ✗ → BC ✗|Khi mở rộng vế phải và giữ hợp hai vế cố định, mẫu số không giảm. Có thể bỏ nhánh đã trượt ngưỡng.
+@4/3
+maximal|Tập phổ biến cực đại|P87–88|Ngưỡng 2, ba giỏ:AB AB AC|Tập đơn đạt:A³ B²|Cặp đạt:AB²|Không còn cha đạt:AB|Tập cực đại không có siêu tập thực sự phổ biến. Tập đóng chỉ yêu cầu không có siêu tập cùng hỗ trợ.
+@4/6
+lift|Lift · Độc lập|L68|Trong 10 giỏ:A=5 B=4 AB=3|Tin cậy A → B:3/5 = 0,6|Tỷ lệ B nền:4/10 = 0,4|Chia cho tỷ lệ nền:0,6 / 0,4 = 1,5|Lift trên 1 cho biết cùng xuất hiện nhiều hơn kỳ vọng độc lập. Không suy ra nguyên nhân.
+leverage|Leverage|P79–81|Tỷ lệ A và B:0,5 0,4|Kỳ vọng độc lập:0,5 × 0,4 = 0,2|Tỷ lệ giao:0,3|Chênh lệch:0,3 − 0,2 = 0,1|Leverage đo độ chênh tuyệt đối giữa hỗ trợ chung quan sát và kỳ vọng độc lập.
+conviction|Conviction|L69|B xuất hiện:4 / 10|Xác suất thiếu B:1 − 0,4 = 0,6|Thiếu B khi đã có A:1 − 0,6 = 0,4|Tỷ số phản ví dụ:0,6 / 0,4 = 1,5|Conviction phụ thuộc chiều luật. Khi tin cậy bằng 1 phải xét riêng mẫu số bằng 0.
+improve|Improve · Cải thiện luật|L70|Luật chi tiết:AB → C = 80%|Luật đơn giản:A → C = 70%|Các mốc khác:B → C = 60%, C = 50%|Trừ mốc tốt nhất:80% − 70% = 10 đpt|So với luật tổng quát mạnh nhất cùng kết luận. Đơn vị ở đây là điểm phần trăm.
+redundant|Loại luật dư thừa|P89–90|Luật tổng quát:A → C|Luật chi tiết:AB → C|So hỗ trợ:AC=3 ABC=3|Theo tiêu chí slide:giữ A → C|Khi hỗ trợ bằng nhau và cùng vế phải, slide coi luật thêm B là dư thừa. Độ tin cậy hai luật vẫn có thể khác.

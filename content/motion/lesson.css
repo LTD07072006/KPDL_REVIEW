@@ -7,6 +7,18 @@
 }
 .motionTopics a:hover {background:#e4f3ef}
 .motionTopics a[aria-current] {color:#066760;border-color:#087669}
+.motionBrowse,.motionPager {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.motionBrowse select {width:min(60%,550px);font-weight:600;color:#13484b;text-overflow:ellipsis}
+.motionBrowse details {color:#096862}
+.motionBrowse:has(details[open]) {display:block}
+.motionBrowse details[open] {margin-top:12px}
+.motionBrowse input {margin:10px 0;width:100%}
+.motionResults {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));max-height:42vh;overflow:auto;background:white;border-radius:12px;padding:8px}
+.motionResults a {display:grid;text-decoration:none;padding:8px 12px;color:#124c51;border-radius:8px}
+.motionResults a:hover,.motionResults a:focus {background:#dcf5ef}
+.motionResults small {color:#486470}
+.motionPager {margin:16px 0 0;border-top:1px solid #d6e3e5;padding-top:8px;font-size:14px}
+.motionPager a {padding:10px 0;color:#096862;font-weight:600}
 .motionLab article {background:white;border:1px solid #d6e3e5;border-radius:18px;padding:24px}
 .motionLab h2 {font-size:clamp(1.22rem,2.4vw,1.65rem);margin-bottom:8px}
 .motionLab p {max-width:80ch;color:#425c69;margin-bottom:20px}
@@ -46,6 +58,9 @@
  .motionCaption {display:block;grid-column:1/-1;padding:12px 0 0;font-size:15px;min-height:150px}
 }
 @media(max-width:600px) {
+ .motionBrowse {display:block;font-size:14px;margin-bottom:4px}
+ .motionBrowse select {width:100%}
+ .motionBrowse summary {padding:10px 0}
  .motionTopics {display:grid;grid-template-columns:1fr 1fr;gap:4px;border:0;margin-bottom:14px}
  .motionTopics a {padding:10px 2px;font-size:14px;border-radius:9px;background:#e6eef0;border:0}
  .motionTopics a[aria-current] {background:#086e68;color:white}

@@ -1,0 +1,105 @@
+@6/2
+hunt|Hunt · Dựng cây đệ quy|R16–20|Nút gốc chưa thuần:+ + − −|Thử thuộc tính A:A=0 A=1|Phân nhánh:[+,+] [−,−]|Gán lá:0 → + / 1 → −|Nút thuần trở thành lá. Nếu không thể tách nữa thì dùng lớp đa số và quy tắc phá hòa đã chọn.
+tree|Dự đoán bằng cây quyết định|C25–29|Hồ sơ:tuổi=23 nợ=0|Kiểm tra tuổi:23 ≥ 18 ✓|Kiểm tra nợ:0 = 0 ✓|Lá:duyệt|Chỉ đi theo một đường từ gốc đến lá. Không bỏ qua điều kiện ở nút cha.
+id3|ID3 · Information gain|C32–34|Lớp tại gốc:+ + − −|Entropy ban đầu:1 bit|Entropy sau chia:A=0 B=1|Gain lớn nhất:A → 1 bit|Chọn thuộc tính giảm entropy nhiều nhất rồi đệ quy. Thuộc tính có nhiều giá trị riêng dễ được ưu tiên.
+c45|C4.5 · Gain ratio|F52–54|Hai phép tách đạt lọc:gain 0,6 0,6|Thông tin chia:2 1|Tỷ số:0,3 0,6|Chọn nhánh:B|Ví dụ hai ứng viên đều đạt điều kiện về gain. Tránh chọn chỉ vì mẫu số rất nhỏ. C4.5 còn hỗ trợ ngưỡng số và cắt tỉa.
+c50|C5.x · C5.0|C25|Tập huấn luyện:A A B B|Học cây đầu:✓ ✗ ✓ ✓|Tăng chú ý mẫu sai:1 2 1 1|Tổ hợp cây:bỏ phiếu|Minh họa tùy chọn boosting của C5.0 với trọng số tương đối giả định. C5.0 cũng có thể chạy một cây đơn.
+cart|CART · Tách nhị phân|F29,55–61|Giá trị đã sắp:1⁺ 2⁺ 5⁻ 8⁻|Thử ngưỡng giữa:1,5 3,5 6,5|Gini có trọng số:⅓ 0 ⅓|Chọn:x ≤ 3,5|CART phân lớp tách thành hai nhánh. Khi dùng cho hồi quy, tiêu chí có thể là sai số bình phương.
+sliq|SLIQ|C36|Sắp cột X một lần:1 2 5 8|Ánh xạ mã dòng:r3 r1 r4 r2|Tra danh sách lớp:+ + − −|Cập nhật lá:L L R R|Danh sách lớp giữ nhãn và con trỏ tới lá hiện tại. Danh sách thuộc tính đã sắp được quét lại theo từng tầng.
+sprint|SPRINT|C36|Bộ ba giá trị, lớp, mã:1⁺a 2⁺b 5⁻c|Tìm điểm chia:3,5|Tách danh sách mã:ab / c|Đồng bộ cột khác:a,b → L / c → R|Mang nhãn trong danh sách thuộc tính và dùng mã dòng để phân hoạch các cột còn lại. Khác SLIQ ở cách lưu danh sách lớp.
+prune|Cắt tỉa cây|C42|Cây con:4 lá|Lỗi trên tập xác thực:3/20|Thay bằng lá đa số:2/20|Giữ lá đơn:4 → 1|Ví dụ hậu cắt tỉa theo lỗi xác thực. Đừng dùng tập thi cuối để chọn cây.
+forest|Random Forest · Rừng ngẫu nhiên|C42|Lấy mẫu có hoàn lại:aab bcc abc|Chọn tập biến tại nút:AC BC AB|Ba cây dự đoán:+ − +|Đa số:2/3 → +|Khác bagging cây thông thường ở việc lấy ngẫu nhiên tập đặc trưng ứng viên tại mỗi lần chia.
+bagging|Bagging|F6|Dữ liệu ban đầu:a b c d|Bootstrap:aabd bcdd accd|Học độc lập:A B A|Bỏ phiếu:A|Từng mô hình dùng mẫu có hoàn lại và có thể học song song. Mẫu lặp lại là hợp lệ.
+boost|Boosting · Tăng cường|C42|Vòng đầu dự đoán:✓ ✓ ✗ ✓|Nhấn mạnh mẫu khó:1 1 3 1|Học tiếp:✓ ✗ ✓ ✓|Cộng phiếu có trọng số:α₁h₁ + α₂h₂|Ví dụ tăng trọng số kiểu AdaBoost. Các vòng phụ thuộc nhau, không huấn luyện độc lập như bagging.
+xgboost|XGBoost|C42|Một lá có tổng:G=−4 H=3|Phạt L₂:λ=1|Điểm lá:−G/(H+λ)=1|Tốc độ học 0,3:0,5 → 0,8|G và H là tổng đạo hàm bậc một và hai. Cập nhật điểm thô của mô hình trước khi đổi sang xác suất.
+@6/3
+gini|Gini index|R33–38|Nút có bốn mẫu:+ + + −|Tần suất:¾ ¼|Tổng bình phương:9/16 + 1/16|Gini:1 − 10/16 = 0,375|Đánh giá một phép chia bằng tổng Gini con có trọng số kích thước, không lấy trung bình đều nếu nhánh lệch.
+entropy|Entropy và Information Gain|R39–40|Gốc cân bằng:2⁺ 2⁻|Chia một lá thuần:[+] [+,−,−]|Entropy sau chia:¼×0 + ¾×0,918|Gain:1 − 0,689 ≈ 0,311|Dùng log cơ số 2 cho đơn vị bit và quy ước 0 log 0 bằng 0.
+error|Classification error tại nút|R44–46|Tần số lớp:A=6 B=3 C=1|Chọn lớp đa số:A|Đếm lớp còn lại:3 + 1|Lỗi nút:4/10 = 40%|Bằng 1 trừ tỷ lệ lớp lớn nhất. Dịch chuyển giữa hai lớp thiểu số không làm thay đổi con số này.
+@6/2
+cover|Sequential covering · Phủ tuần tự|F72–74|Mẫu cần phủ:a⁺ b⁺ c⁺ d⁻|Luật 1 phủ:a b|Gỡ mẫu đã phủ:c⁺ d⁻|Luật 2 phủ:c|Học từng luật rồi loại các mẫu đã giải thích theo quy ước của thuật toán. Cần lớp mặc định nếu không khớp luật nào.
+aq|AQ · Học luật từ hạt giống|F72|Mẫu dương:đỏ tròn|Mẫu âm 1:xanh tròn|Giữ điều kiện:đỏ|Loại mẫu âm đỏ vuông:đỏ ∧ tròn|Bắt đầu từ mẫu dương, thêm điều kiện phân biệt nó với từng phản ví dụ âm. Sau đó chọn luật phủ tốt.
+cn2|CN2|C45|Khởi đầu:mọi mẫu|So entropy ứng viên:A=0,81 B=1|Mở rộng A:A∧C → 0|Lớp đa số:+ + + → +|Giữ một số ứng viên tốt khi mở rộng điều kiện. Cần kiểm tra độ phủ để tránh luật thuần nhưng quá hẹp.
+ripper|RIPPER · FOIL gain|C46|Luật rỗng:4⁺ 4⁻|Thêm điều kiện A:3⁺ 1⁻|Gain với log₂:3 × log₂(0,75/0,5)|Kết quả:1,755|Minh họa giai đoạn phát triển luật. Sau đó còn cắt tỉa và tối ưu tập luật. Hệ số 3 là số dương còn được phủ.
+oner|Holte’s 1R|C44|Một thuộc tính màu:đỏ xanh|Đếm nhãn từng giá trị:++− −−|Dự đoán theo đa số:đỏ⁺ xanh⁻|Lỗi:1/5|Lặp cho từng thuộc tính và chọn bảng quy tắc một thuộc tính có ít lỗi nhất. 1R có thể chứa nhiều nhánh.
+c45rules|C4.5rules · Rút luật|C47–50|Đường đến lá:A → B → +|Viết luật:A ∧ B ⇒ +|Thử bỏ B:A ⇒ +|Nếu lỗi ước tính giảm:giữ luật ngắn|Mỗi đường là một phép và. Sau khi rút gọn, các luật có thể chồng lấn nên cần cách giải quyết xung đột.
+beam|Beam search · Tìm luật|F77–80|Điểm ứng viên:A=8 B=7 C=4|Giữ độ rộng 2:A B|Mở rộng:AD=9 BD=6 BE=8|Giữ tiếp:AD BE|Chỉ các nhánh còn sống được mở rộng. Độ rộng nhỏ có thể loại sớm nhánh dẫn tới nghiệm tốt nhất.
+@6/4
+bayes|Bayes · Hậu nghiệm|F10–14|Tiên nghiệm:A=0,6 B=0,4|Likelihood x:0,2 0,6|Điểm chung:0,12 0,24|Chuẩn hóa:A=⅓ B=⅔|Hai lớp bao phủ mọi khả năng. Khi chỉ cần argmax, có thể bỏ mẫu số chung.
+nb|Naive Bayes|C55–64|Tiên nghiệm:A=0,6 B=0,4|Hai thuộc tính lớp A:0,6×0,5×0,8=0,24|Hai thuộc tính lớp B:0,4×0,5×0,4=0,08|Hậu nghiệm A:0,24/0,32=75%|Giả thiết độc lập có điều kiện theo lớp. Không nhân các xác suất biên của thuộc tính.
+gnb|Gaussian Naive Bayes|F16|Hai lớp cùng σ=1:μA=0 μB=3|Mẫu x=1, z:1 −2|Mật độ Gaussian:0,242 0,054|Prior bằng nhau:chọn A|Với thuộc tính số liên tục dùng mật độ, không đếm riêng số lần bằng chính xác x.
+laplace|Làm trơn Laplace|F17–19|Ba màu trong lớp A:4 2 0|Cộng một mỗi ô:5 3 1|Mẫu số mới:6 + 3 = 9|Màu hiếm:0 → 1/9|Phải cộng cả số giá trị có thể vào mẫu số. Một tần suất bằng 0 có thể triệt tiêu cả tích.
+bbn|Mạng tin cậy Bayes|C24,56|Cấu trúc:Mưa → Ướt|Xác suất mưa:0,3|Ướt khi mưa:0,9|Xác suất đồng thời:0,3 × 0,9 = 0,27|Phân rã theo cha của từng nút. Muốn tính xác suất ướt nói chung phải cộng cả nhánh không mưa.
+@6/5
+wknn|k-NN có trọng số|F85|Ba láng giềng:A B B|Khoảng cách:1 3 4|Trọng số nghịch đảo:1 ⅓ ¼|So hai tổng:A=1 B≈0,583|A thắng dù ít phiếu hơn. Nếu khoảng cách bằng 0 cần quy ước riêng, chẳng hạn chỉ xét các mẫu trùng.
+lwr|LWR · Hồi quy cục bộ|F82|Hai đáp ứng gần:2 8|Trọng số:0,75 0,25|Đóng góp:1,5 2|Dự báo cục bộ:3,5|Ví dụ mô hình hằng cục bộ. Với hồi quy tuyến tính cục bộ cần khớp cả hệ số góc bằng bình phương tối thiểu có trọng số.
+lvq|LVQ · Lượng tử hóa vectơ|F82|Hai nguyên mẫu:A=2 B=8|Mẫu có nhãn A:x=4|Chọn gần nhất:A|Bước học 0,5:2 + 0,5×2 = 3|LVQ1 kéo nguyên mẫu đúng lớp lại gần. Nếu nguyên mẫu thắng sai lớp thì đẩy nó ra xa.
+lsh|LSH · Tìm gần đúng|F85|Hai phép chiếu:a b|Mã dấu các điểm:++ +− ++ −−|Truy vấn mã ++:1 3|Đo lại ứng viên:d₁=2 d₃=1|Ví dụ LSH siêu phẳng cho góc. Cùng mã chỉ cho ứng viên, không đảm bảo tìm đúng láng giềng gần nhất.
+@6/6
+svm|SVM · Siêu phẳng lề lớn|C67–70|Hai lớp một chiều:1⁻ 3⁻ 7⁺ 8⁺|Điểm đỡ:3 7|Biên giữa:5|Với x=6:6 − 5 > 0 → +|Ở ví dụ phân tách được, khoảng từ biên đến mỗi điểm đỡ là 2. Bề rộng hai phía cộng lại là 4.
+logit|Hồi quy logistic|F88–96|Đầu vào:x=2 w=1 b=−1|Điểm thô:wx+b=1|Hàm sigmoid:1/(1+e⁻¹)=0,731|Ngưỡng 0,5:lớp dương|Sigmoid biến điểm thô thành số trong (0,1). Ngưỡng quyết định có thể thay đổi theo chi phí lỗi.
+softmax|Logistic đa lớp · MaxEnt|F97–104|Điểm ba lớp:0 ln2 ln3|Lấy hàm mũ:1 2 3|Chia tổng 6:1/6 2/6 3/6|Lớp cao nhất:C|Đây là các lớp loại trừ nhau. Có thể trừ cùng một hằng số khỏi mọi điểm để tránh tràn số.
+linear|Hồi quy tuyến tính|C6|Đường dự đoán:ŷ = 2x + 1|Đầu vào:x=3|Dự đoán:7|Quan sát 9, phần dư:9 − 7 = 2|Phần dư có dấu. Học bằng bình phương tối thiểu dùng tổng bình phương phần dư.
+poly|Hồi quy đa thức|C6|Đầu vào:x=3|Mở rộng đặc trưng:1 3 9|Hệ số:1 2 1|Tổng:1+6+9=16|Quan hệ cong theo x nhưng tuyến tính theo hệ số.
+lasso|Hồi quy Lasso|C6|Hệ số chưa phạt:2 −0,3|Ngưỡng mềm:λ=0,5|Trừ trên độ lớn:1,5 0|Giữ dấu:1,5 0|Ví dụ thiết kế trực chuẩn với mất mát nửa tổng bình phương. Phạt L₁ có thể đưa hệ số về đúng 0.
+@6/2
+continuous|Tìm ngưỡng liên tục|R26–27,38|Sắp giá trị:2⁻ 4⁻ 8⁺ 10⁺|Các trung điểm:3 6 9|Số lỗi mỗi cách:1 0 1|Giữ ngưỡng:6|Chuyển lần lượt các mẫu từ phải qua trái để cập nhật bảng đếm. Không tách hai mẫu cùng giá trị bằng một ngưỡng.
+multiway|Chia nhiều nhánh và nhị phân|R22–25|Ba mức có thứ tự:S M L|Chia ba:S / M / L|Thử ngưỡng một:S / ML|Thử ngưỡng hai:SM / L|Với biến thứ bậc, không gom S với L rồi đặt M riêng nếu yêu cầu bảo toàn thứ tự.
+conflict|Giải quyết xung đột luật|F68–70|Luật khớp theo thứ tự:R₁→A R₂→B|Số điều kiện:1 3|Theo danh sách:R₁ → A|Theo độ dài:R₂ → B|Size ordering chọn tiền đề nhiều điều kiện nhất. Rule ordering lấy luật khớp đầu tiên. Chỉ dùng luật mặc định khi không có luật nào khớp.
+mdl|Độ dài mô tả · MDL|C48|Hai bộ luật:A B|Chi phí lỗi:4 6|Chi phí mô hình:8 3|Với g=1:12 > 9 → B|Tối thiểu hóa L(lỗi) + g × L(mô hình). Ít lỗi hơn chưa chắc có mô tả ngắn hơn.
+@6/5
+fuzzy|Tìm chuỗi gần đúng · SimString|F85|Hai chuỗi:cat car|Bigram không đệm:ca,at ca,ar|Giao và hợp:1 3|Jaccard:1/3 ≥ 0,3 ✓|Ví dụ dùng n-gram với ngưỡng 0,3 để tìm ứng viên. Đây là phép so theo tập, khác khoảng cách chỉnh sửa.
+faiss|Faiss · Truy vấn vectơ|F85|Lập chỉ mục phẳng:1 4 9|Truy vấn x=3:k=2|Bình phương L₂:4 1 36|Hai điểm gần:4 1|Faiss là thư viện. Ví dụ IndexFlatL2 tìm chính xác và trả bình phương khoảng cách. Các chỉ mục gần đúng có đánh đổi khác.
+@6/6
+softmargin|SVM lề mềm|C70|Biên có dấu y·f(x):1,5 0,6 −0,2|Thiếu so với 1:−0,5 0,4 1,2|Chặn dưới bằng 0:0 0,4 1,2|Phạt với C=2:2×1,6 = 3,2|Điểm đúng phía nhưng ở trong lề vẫn chịu phạt. C lớn tăng chi phí vi phạm lề.
+gis|GIS · Generalized Iterative Scaling|F104|Kỳ vọng thực nghiệm:0,6|Kỳ vọng mô hình:0,3|Tổng đặc trưng C=2:ln(0,6/0,3)/2|Độ tăng trọng số:0,347|Trong GIS cổ điển tổng đặc trưng không âm được đưa về hằng C. Đây là một lần cập nhật không phạt.
+iis|IIS · Improved Iterative Scaling|F104|Mục tiêu kỳ vọng:0,6|Hai tổng đặc trưng:1 2|Phương trình cập nhật:0,1eᵟ+0,1e²ᵟ=0,6|Nghiệm:δ = ln 2|Thay eᵟ=2 được 0,2+0,4. IIS giải riêng độ tăng của từng trọng số khi tổng đặc trưng có thể thay đổi.
+newton|Newton|F104|Hàm mục tiêu:f=(w−3)²|Tại w=1:g=−4 H=2|Giải Hs=−g:s=2|Cập nhật:1 + 2 = 3|Với hàm bậc hai này một bước tới nghiệm. Log-loss thường cần nhiều lần lặp.
+lbfgs|Quasi-Newton · L-BFGS|F104|Hai trọng số liên tiếp:1 2|Hai gradient:−4 −2|Lưu chênh lệch:s=1 y=2|Ước lượng nghịch đảo:s/y = 0,5|Ví dụ một chiều. Nhiều chiều dùng lịch sử hữu hạn các cặp s,y để áp dụng xấp xỉ nghịch đảo Hessian.
+conjugate|Gradient liên hợp|F104|Hessian đường chéo:1 2|Hai hướng:p=(1,1) q=(2,−1)|Nhân H với q:(2,−2)|Kiểm tra pᵀHq:2 − 2 = 0|Minh họa tính liên hợp trên hàm bậc hai. Hai hướng không nhất thiết vuông góc theo tích vô hướng thường.
+ascent|Gradient ascent|F94|Tối đa log-likelihood:w=0|Đạo hàm:0,6|Tốc độ học:0,1|Cộng gradient:0 + 0,06 = 0,06|Tăng log-likelihood tương đương giảm âm log-likelihood nếu đổi đúng dấu.
+descent|Gradient descent|F95|Trọng số:w=2|Gradient ba mẫu:1 2 3|Lấy trung bình:2|Trừ với η=0,1:2 − 0,2 = 1,8|Tính gradient trên toàn bộ dữ liệu trước khi cập nhật. Kiểm tra đề dùng tổng hay trung bình.
+sgd|Stochastic gradient descent|F96|Trọng số:w=2|Rút một mẫu:gradient=3|Bước η=0,1:2 − 0,3 = 1,7|Mẫu tiếp, g mới=−1:1,7 + 0,1 = 1,8|Mỗi mẫu sau được đánh giá ở tham số vừa cập nhật. Kết quả có thể phụ thuộc thứ tự.
+@6/7
+roc|ROC · Quét ngưỡng|F124–127|Xếp điểm giảm:0,9⁺ 0,8⁻ 0,6⁺ 0,1⁻|Xuất phát:(0,0)|Dương lên, âm sang:(0,½) (½,½)|Hai điểm cuối:(½,1) (1,1)|Trục ngang FPR, trục đứng TPR. Nếu nhiều mẫu cùng điểm, xử lý chung tại một ngưỡng.
+auc|AUC · Diện tích ROC|C22|Điểm dương:0,9 0,6|Điểm âm:0,8 0,1|Số cặp dương thắng:2 + 1|Tỷ lệ:3/4 = 0,75|Mỗi cặp hòa đóng góp nửa điểm. AUC không phải accuracy tại một ngưỡng cụ thể.
+prcurve|Precision–Recall curve|F128–130|Xếp theo điểm:+ − + −|Lấy một mẫu:R=½ P=1|Lấy hai mẫu:R=½ P=½|Lấy ba mẫu:R=1 P=⅔|Tiếp tục lấy cả bốn thì recall vẫn 1, precision còn ½. Trục hoành là recall.
+@6/8
+confusion|Ma trận nhầm lẫn|C15–18|Nhãn thật:+ + + − −|Dự đoán:+ − + + −|Đối chiếu:TP FN TP FP TN|Độ chính xác:3/5 = 60%|Luôn ghi rõ lớp dương. FN là dương thật bị bỏ sót, FP là báo động nhầm.
+fbeta|Precision, Recall, F₁ và Fβ|F117–119|Số đếm:TP=3 FP=1 FN=3|Precision và recall:¾ ½|Trung bình điều hòa:F₁ = 0,6|Ưu tiên recall:F₂ = 15/28 ≈ 0,536|Fβ = (1+β²)TP / [(1+β²)TP + FP + β²FN]. β lớn hơn 1 làm bỏ sót bị phạt mạnh hơn.
+micro|Micro average|C19–21|TP theo lớp:8 1|FP và FN mỗi lớp:1 1|Cộng trước:TP=9 FP=2 FN=2|P = R = F₁:9/11 ≈ 0,818|Trong phân lớp đơn nhãn đủ mọi lớp, micro-F1 trùng accuracy. Lớp đông có ảnh hưởng lớn hơn.
+macro|Macro average|C19–21|TP theo lớp:8 1|FP và FN mỗi lớp:1 1|F₁ từng lớp:8/9 1/2|Trung bình:25/36 ≈ 0,694|Ở đây dùng trung bình F1 từng lớp. Lấy F1 của macro-P và macro-R có thể cho giá trị khác.
+@6/1
+holdout|Holdout|F133|Dữ liệu:100 mẫu|Chia cố định:60 20 20|Học và chọn:train → validation|Đo lần cuối:test 20|Tách dữ liệu trước khi học tham số chuẩn hóa. Chỉ đánh giá cuối sau khi đã chốt mô hình.
+kfold|K-fold cross-validation|F134|Ba phần:A B C|Học BC, kiểm A:80%|Đổi vai kiểm B, C:90% 85%|Trung bình:85%|Mỗi phần làm tập kiểm tra đúng một lần. Fit lại các bước tiền xử lý trong mỗi lượt.
+stratified|Stratified cross-validation|F135|Hai lớp:8⁺ 4⁻|Chia bốn phần:3 3 3 3|Mỗi phần giữ tỷ lệ:2⁺ 1⁻|Mỗi lượt học:6⁺ 3⁻|Bảo toàn tỷ lệ lớp gần đúng. Nếu một lớp có ít hơn k mẫu thì không thể có mặt trong mọi phần.
+loo|Leave-one-out|F136|Bốn mẫu:A B C D|Mỗi lượt giữ một:A → B → C → D|Kết quả:✓ ✓ ✗ ✓|Độ chính xác:3/4|Trường hợp k bằng số mẫu. Mỗi lần huấn luyện trên n−1 mẫu.
+fivecv|5×2 cross-validation|F137|Chia ngẫu nhiên:A / B|Học A, kiểm B:A → B|Đổi vai:B → A|Lặp 5 lần chia:5 × 2 = 10|Năm lần chia đôi mới. Không phải mười fold rời nhau.
+bootstrap|Bootstrap · Lấy mẫu hoàn lại|F138–139|Bốn mẫu:A B C D|Rút bốn lần:A C A B|Mẫu ngoài túi:D|Rút lại lượt khác:C B B D|Một lượt có thể lặp mẫu và bỏ sót mẫu khác. Ngoài túi là các điểm không được rút trong lượt đó.
+mcnemar|Kiểm định McNemar|F141–142|Hai mô hình, cùng tập:A B|Chỉ A sai:20|Chỉ B sai:10|Có hiệu chỉnh:9²/30 = 2,7|Chỉ đếm các cặp bất đồng. Công thức với hiệu chỉnh liên tục lấy trị tuyệt đối hiệu số rồi trừ 1.
+ttest|Paired t-test · Resampled và k-fold|F143–150|Hiệu ba lượt:1 2 3|Trung bình và độ lệch mẫu:2 1|Sai số chuẩn:1/√3|Thống kê t:2√3 ≈ 3,46|Ghép hai mô hình trên đúng các lần chia. Lấy mẫu lặp hoặc các fold có tập học chồng nhau nên giả thiết độc lập có giới hạn.
+fivepaired|5×2 CV paired t-test|F152–156|Hiệu lượt đầu:2 0|Trung bình và s²:1 2|Giả sử cả năm s²=2:Σs²/5 = 2|Thống kê:2/√2 ≈ 1,414|Tử số là hiệu ở lượt đầu tiên. Mẫu số tổng hợp phương sai từ năm lần chia đôi, không lấy t thông thường của mười hiệu.
+@6/3
+mutual|Mutual Information|C34|Bốn nhãn cân bằng:+ + − −|Entropy của nhãn:1 bit|Biết A xác định hết nhãn:H(Y∣A)=0|Thông tin tương hỗ:1 − 0 = 1 bit|Ở phép chia rời rạc, I(Y,A) bằng mức giảm entropy của Y sau khi biết A.
+@6/2
+specialize|LearnOneRule · Từ tổng quát đến cụ thể|F74–78|Điều kiện rỗng:5⁺ 5⁻|Thêm A:4⁺ 2⁻|Thêm B:3⁺ 0⁻|Chốt tiền đề:A ∧ B|Khi chuyên biệt hóa bằng phép và, số mẫu được phủ không tăng. Phải cân bằng độ chính xác và độ phủ.
+rulequality|Độ phủ và độ chính xác luật|F65–67|Tổng số mẫu:20|Khớp tiền đề:5|Khớp cả kết luận:4|Hai tỷ lệ:5/20 4/5|Coverage của luật phân lớp tính theo tiền đề. Accuracy trên mẫu được phủ dùng 5 làm mẫu số.
+@7/2
+perceptron|Perceptron|N31–33|Đầu vào x, nhãn thật:(2,1) +1|Trọng số, b=0:(−1,0)|Tích âm, dự đoán sai:−2 → −1|Bước học 1:w'=(1,1)|Dùng quy tắc w mới = w + ηyx khi sai với y thuộc {−1,+1}. Nếu học cả bias thì b tăng thêm 1.
+activation|Sigmoid, tanh và ReLU|N44–47|Đầu vào:−1 0 1|Sigmoid:0,269 0,5 0,731|Tanh:−0,762 0 0,762|ReLU:0 0 1|ReLU chặn phần âm. Sigmoid nằm trong (0,1), tanh có thể âm.
+mlp|Mạng nơron đa lớp · MLP|N48–50|Hai đầu vào:2 1|Lớp ẩn tổng và hiệu:3 1|Sau ReLU:3 1|Đầu ra sigmoid:σ(3−1) ≈ 0,881|Một lớp ẩn có hai nơron với trọng số (1,1) và (1,−1), bias bằng 0. Đầu ra minh họa phân lớp nhị phân.
+@7/3
+backprop|Lan truyền ngược · Backpropagation|N49–51|Một trọng số, x=2:w=3 → ŷ=6|Nhãn thật 4, nửa lỗi bình phương:L=2|Quy tắc dây chuyền:(6−4)×2=4|Giảm gradient η=0,1:w=2,6|Lan truyền ngược tính đạo hàm. Bộ tối ưu dùng đạo hàm này để cập nhật tham số.
+minibatch|Mini-batch|N42–43|Sáu mẫu:a b c d e f|Chia lô kích thước 2:ab cd ef|Cập nhật theo lô:w₁ w₂ w₃|Hai epoch:6 lần cập nhật|Mỗi lần cập nhật dùng gradient một lô. Một epoch đi qua toàn bộ dữ liệu một lần.
+momentum|Momentum|N35|Vận tốc cũ:0,4|Hệ số 0,9:0,36|Gradient 2 và η=0,1:v=0,36−0,2|Trọng số tăng:1 → 1,16|Ví dụ quy ước v mới = βv − ηg rồi cộng v mới vào w. Quán tính có thể tạm thời lấn át gradient hiện tại.
+rmsprop|RMSProp|N35|Bình phương tích lũy:1|Gradient g=3:0,9×1 + 0,1×9|Tích lũy mới:1,8|Bước với η=0,1:0,3/√1,8 ≈ 0,224|Bỏ qua epsilon nhỏ trong minh họa. Dùng trung bình trượt bình phương gradient để điều chỉnh độ lớn từng bước.
+@7/4
+cnn|CNN · Tích chập|N55–60|Tín hiệu:1 3 2 6|Bộ lọc trượt:−1 1|Tích vô hướng từng cửa sổ:2 −1 4|Sau ReLU:2 0 4|Ví dụ một chiều, stride 1, không đệm. Theo quy ước CNN dùng tương quan chéo, không lật bộ lọc.
+@7/5
+pooling|Max pooling và Average pooling|N58|Đặc trưng:2 6 3 5|Hai cửa sổ:[2,6] [3,5]|Lấy cực đại:6 5|Hoặc lấy trung bình:4 4|Cửa sổ 2, stride 2. Đây là hai phép thay thế nhau, không tính trung bình sau cực đại.
+@7/6
+rnn|RNN · Mạng hồi quy|N65–72|Trạng thái ban đầu:h₀=0|Nhận x₁=1:tanh(1) ≈ 0,762|Nhận x₂=0:tanh(0,762) ≈ 0,642|Đọc trạng thái:h₂ → nhãn|Dùng h mới = tanh(x + h cũ). Cùng bộ trọng số được dùng lại ở mỗi bước thời gian.
+lstm|LSTM|N73–78|Bộ nhớ cũ:c=0,8|Cổng quên 0,5:0,4|Ghi 0,6×0,5:c mới = 0,7|Cổng ra 0,8:h ≈ 0,483|Đầu ra là 0,8 × tanh(0,7). Cổng quên tác động lên bộ nhớ cũ, cổng vào điều tiết nội dung mới.
+@7/7
+attention|Attention|N79–81|Hai điểm tương thích:0 ln3|Chuẩn hóa softmax:0,25 0,75|Hai giá trị:4 8|Tổng có trọng số:1+6 = 7|So truy vấn với khóa để lấy trọng số, sau đó áp dụng trọng số lên giá trị.
+transformer|Transformer|N85|Chuỗi có vị trí:t₁ t₂|Tự chú ý từng vị trí:Q K V|Trộn thông tin:softmax(QKᵀ/√d) V|Qua khối tiếp theo:chuẩn hóa → FFN|Minh họa một đầu attention trong khối encoder. Mạng đầy đủ còn có nhiều đầu, kết nối tắt và chuẩn hóa.

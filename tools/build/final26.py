@@ -3,6 +3,7 @@ from base64 import b64encode
 import json
 from pathlib import Path
 from random import Random
+from motion import compile_lessons
 
 ROOT = Path(__file__).resolve().parents[2] / "content/v26"
 
@@ -80,7 +81,9 @@ def integrate(src, replace):
     motion = ROOT.parent/'motion'
     art = {name: [b64encode((motion/(name+ext)).read_bytes()).decode('ascii')
                   for ext in ('.gif', '.png')] for name in ('apriori','knn','kmeans','self')}
-    js += '\n;\nconst motionArt='+json.dumps(art)+'\n'+(motion/'lesson.js').read_text('utf8')
+    catalog = compile_lessons(motion, data('const [lessons21,figures21,readingNotes]=')[0])
+    js += '\n;\nconst motionArt='+json.dumps(art)+'\nconst motionCatalog='+catalog+'\n'
+    js += (motion/'draw.js').read_text('utf8')+'\n'+(motion/'lesson.js').read_text('utf8')
     end = '\nroute20()\n</script>'
     # Replace the accumulated home shortcuts in this release only.
     start = src.index('<p>Mỗi đề có 55 câu', src.index('function home()'))
