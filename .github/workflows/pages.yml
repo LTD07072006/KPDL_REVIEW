@@ -22,14 +22,15 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check focused practice
         run: node tests/regression/focus22.cjs
-      - name: Build V25.2
+      - name: Build V26
         run: python3 -B tools/build/build_v23.py
-      - name: Check V25.2 bank and numeric pairs
+      - name: Check V26 bank and numeric pairs
         run: |
           python3 -B tests/regression/academic23.py dist-v23
           python3 -B tests/regression/release24.py
           python3 -B tests/regression/hard25.py
           node tests/regression/sim17.cjs
+          node tests/regression/final26.cjs
       - name: Verify diagnostics and sprint
         run: |
           node tests/regression/draw24.cjs

@@ -1,0 +1,40 @@
+5.4+|K-means trên trục số có tâm 0 và 10. Điểm 4 được gán về tâm 0 ở lần gán đầu.|Khoảng cách lần lượt là 4 và 6. Dùng tâm hiện tại trước khi cập nhật.
+5.4-|Cụm chứa 0, 2, 10 có tâm K-means sau cập nhật là 2.|Tâm là trung bình 12/3 = 4. Số 2 là trung vị.
+5.4-|K-means chuẩn yêu cầu mỗi tâm mới phải trùng với một mẫu thuộc cụm.|Cụm gồm 1 và 3 có tâm 2 dù không có mẫu nào bằng 2.
+5.4+|Điểm 3 cách đều hai tâm 1 và 5. Đổi quy tắc phá hòa có thể làm thay đổi tâm sau cập nhật.|Với ba điểm 1, 3, 5, gán 3 sang trái cho tâm 2 và 5, sang phải cho 1 và 4.
+5.4+|Giữ nguyên các thành viên cụm khác rỗng, thay tâm bằng trung bình không làm tăng tổng bình phương khoảng cách Euclid nội cụm.|Trung bình tối thiểu hóa tổng bình phương độ lệch trong cụm cố định.
+5.4-|Một vòng gán và cập nhật K-means hợp lệ phải làm SSE giảm nghiêm ngặt.|Khi gán không đổi và tâm đã là trung bình, SSE giữ nguyên.
+5.4+|Với cụm gồm 2, 4, 6, thay 6 bằng 60 làm tâm tăng đúng 18 nếu giữ thành viên.|Tổng tăng 54 và số điểm vẫn là 3 nên trung bình tăng 18.
+5.4-|Trong K-means theo lô, ngay khi gán xong một điểm ta dùng tâm mới của nó để gán điểm kế tiếp cùng vòng.|Phiên bản theo lô gán toàn bộ bằng tâm cũ rồi mới cập nhật đồng thời.
+5.1-|Đổi từ mét sang cm cho mọi tọa độ làm đổi thứ tự các khoảng cách Euclid đôi một.|Mọi khoảng cách cùng nhân 100. Thứ tự và các trường hợp hòa được giữ.
+5.1+|Hai tập điểm có cùng tâm vẫn có thể có độ phân tán khác nhau.|Hai cặp −1, 1 và −10, 10 đều có tâm 0 nhưng bán kính khác nhau.
+5.1+|Giảm mạnh trọng số của một chiều có thể làm hai nhóm tách biệt theo chiều đó trở nên khó phân biệt.|Đóng góp của chênh lệch theo chiều này vào khoảng cách giảm.
+5.5-|Với n điểm phân biệt, chọn k bằng cách tối thiểu hóa SSE tối ưu trên 1 đến n sẽ ưu tiên một k nhỏ.|Ở k = n mỗi điểm tự tạo cụm cho SSE bằng 0. Cần xét thêm độ phức tạp.
+5.5+|Hai lần chạy K-means với cùng k trên cùng dữ liệu có thể kết thúc ở hai phân hoạch khác nhau.|Khởi tạo khác nhau có thể dẫn tới các cực tiểu địa phương khác nhau.
+5.5-|K-medoids và K-means đều bắt buộc dùng trung bình cộng của cụm làm đại diện.|Medoid là một đối tượng thực được chọn, còn tâm trung bình có thể không thuộc dữ liệu.
+5.2+|Cây gộp bắt đầu từ 8 cụm đơn, mỗi lần gộp đúng hai cụm. Sau ba lần gộp còn 5 cụm.|Mỗi lần gộp giảm một cụm. Số còn lại là 8 − 3.
+5.2-|Hai lá nằm cạnh nhau trên hình dendrogram đủ để kết luận chúng được gộp với nhau đầu tiên.|Cần đọc độ cao và quan hệ nhánh. Xoay nhánh có thể đổi thứ tự lá.
+5.2+|Nếu không có nút gộp ở độ cao từ 4 đến 6, cắt cùng cây ở 4,5 và 5,5 cho cùng phân hoạch.|Không đi qua lần gộp nào khi thay độ cao cắt giữa hai mức đó.
+5.3-|Bốn khoảng cách chéo là 1, 4, 6, 9. Complete-link của hai cụm là 1.|Complete-link lấy lớn nhất là 9. Giá trị 1 thuộc single-link.
+5.3-|Hai cụm có 2 và 3 điểm. Average-link theo mọi cặp chéo chia tổng khoảng cách chéo cho 5.|Có 2 × 3 = 6 cặp chéo. Không dùng tổng số điểm.
+5.3+|Nếu thêm một điểm vào cụm A và giữ nguyên cụm B, single-link giữa A và B không thể tăng.|Tập cặp cũ vẫn còn. Lấy min trên tập lớn hơn chỉ giữ hoặc giảm giá trị.
+5.3+|Khi gộp A có 2 điểm với B có 6 điểm, average-link tới C bằng 1/4 khoảng cách A–C cộng 3/4 khoảng cách B–C theo cách đếm mọi cặp.|Số cặp chéo tỷ lệ với 2 và 6 do cùng nhân với cỡ C.
+5.3-|Hai cụm trên trục số là {0, 4} và {2}. Khoảng cách hai tâm bằng 0 nên average-link cũng bằng 0.|Hai cặp chéo đều cách 2. Trung bình của các khoảng cách là 2.
+5.6+|Với ε = 2, MinPts = 3, lân cận đóng tính cả chính điểm, điểm 2 trong tập {0, 2, 4} là lõi.|Ba điểm đều nằm cách 2 không quá 2 đơn vị, vừa đủ ngưỡng.
+5.6-|Một điểm không đủ MinPts trong DBSCAN phải nhận nhãn nhiễu cuối cùng.|Nếu thuộc lân cận của một lõi, nó có thể là biên.
+5.6-|Khi dùng khoảng cách đối xứng, quan hệ đạt trực tiếp theo mật độ giữa một lõi và một biên cũng đối xứng.|Điểm xuất phát phải là lõi. Chiều từ biên về lõi không đạt yêu cầu đó.
+5.6+|Giữ ε cố định và tăng MinPts, một điểm đang không phải lõi không thể trở thành lõi trên cùng dữ liệu.|Số điểm lân cận giữ nguyên còn điều kiện đếm chặt hơn.
+5.6+|Giữ MinPts và tăng ε với cùng độ đo, một điểm lõi vẫn là lõi.|Lân cận mới chứa toàn bộ lân cận cũ nên số điểm không giảm.
+5.6-|Hai lõi ở cách nhau hơn ε chắc chắn thuộc hai cụm DBSCAN khác nhau.|Một chuỗi lõi trung gian cách nhau không quá ε có thể nối chúng.
+5.9+|Điểm không lõi từng bị đánh dấu nhiễu khi duyệt sớm có thể được đưa vào cụm sau đó.|Khi mở rộng từ một lõi có điểm ấy trong lân cận, thuật toán có thể gán nó làm biên.
+5.9-|Một điểm biên chung của hai vùng lõi đủ để nối chúng thành một cụm DBSCAN dù không có đường nối qua các lõi.|Biên không thể mở rộng chuỗi đạt mật độ sang vùng còn lại.
+5.7-|Trong silhouette, a(i) chia tổng khoảng cách đến các điểm khác cùng cụm cho cỡ cụm kể cả i.|Với cụm có m > 1 điểm, loại i nên chia cho m − 1.
+5.7+|Nếu khoảng cách từ i tới hai cụm khác lần lượt là (1, 9) và (3, 3, 3), b(i) bằng 3.|Trung bình từng cụm là 5 và 3. Lấy nhỏ hơn trong hai trung bình.
+5.7-|Với a = 6 và b = 3, hệ số silhouette bằng −1.|Chia b − a cho max(a,b) được −3/6 = −0,5.
+5.7+|Khi a = b > 0, silhouette của điểm bằng 0.|Tử số bằng 0 và mẫu số dương.
+5.7+|Nhân mọi khoảng cách với cùng hệ số dương giữ nguyên silhouette nếu phân hoạch giữ nguyên và mẫu số khác 0.|Cả tử và mẫu nhân cùng hệ số nên tỷ số không đổi.
+5.7-|Hai cụm cỡ 2 và 8 có silhouette trung bình 0,8 và 0,3. Trung bình theo toàn bộ điểm là 0,55.|Dùng trọng số theo cỡ cụm. Kết quả là (2 × 0,8 + 8 × 0,3)/10 = 0,4.
+5.8+|Trong mô hình hỗn hợp hai thành phần, một điểm có thể có xác suất thành viên 0,6 và 0,4.|Gán mềm cho phép hai xác suất dương có tổng bằng 1.
+5.8-|Khi hai thành phần có xác suất thành viên 0,51 và 0,49, gán cứng theo xác suất lớn nhất giữ đầy đủ thông tin bất định.|Nhãn cứng giống trường hợp 0,99 và 0,01 dù độ chắc chắn khác xa.
+5.3+|Với cùng hai cụm hữu hạn khác rỗng, single-link không lớn hơn average-link tính trên mọi cặp chéo.|Giá trị nhỏ nhất của một tập số không vượt trung bình của tập đó.
+5.7-|Silhouette âm chứng minh nhãn cụm của điểm sai so với nhãn chuyên gia.|Giá trị âm chỉ cho biết a lớn hơn b. Phép tính không dùng nhãn chuyên gia.

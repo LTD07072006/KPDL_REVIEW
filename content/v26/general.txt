@@ -1,0 +1,40 @@
+1.2+|Nhóm đã đạt AUC mục tiêu nhưng chi phí liên hệ vượt lợi nhuận. Quay lại xác định mục tiêu nghiệp vụ vẫn phù hợp CRISP-DM.|Chỉ số kỹ thuật đạt chưa bảo đảm lợi ích kinh doanh. Các pha cho phép quay lại.
+1.2-|Trong CRISP-DM, xác định ngân sách gọi khách lần đầu thuộc pha hiểu dữ liệu.|Ngân sách là ràng buộc nghiệp vụ. Hiểu dữ liệu xem dữ liệu hiện có và chất lượng của nó.
+1.2+|Khảo sát xem cột thu nhập thiếu ở những vùng nào có thể thực hiện ngay trong pha hiểu dữ liệu.|Khám phá và kiểm tra chất lượng nằm trong pha này, trước khi quyết định cách điền.
+1.2-|Chọn cách điền và tạo bảng đã điền thu nhập để huấn luyện là công việc chính của pha triển khai.|Đây là chuẩn bị dữ liệu. Triển khai đưa kết quả vào sử dụng.
+1.2-|Một mô hình có accuracy cao hơn mô hình cũ đủ để kết luận dự án đạt mục tiêu giảm chi phí.|Cần xét chi phí mỗi loại lỗi. Một lỗi hiếm nhưng đắt có thể làm tổng chi phí tăng.
+1.2+|Bàn giao một báo cáo để bộ phận vận hành ra quyết định có thể là một hình thức triển khai kết quả khai phá.|Sản phẩm sử dụng được có thể là tri thức trong báo cáo, không nhất thiết là dịch vụ dự đoán.
+1.2+|Sau khi huấn luyện, phát hiện một đặc trưng chỉ có sau thời điểm dự đoán là lý do hợp lệ để quay lại chuẩn bị dữ liệu.|Phải loại hoặc thay đặc trưng gây rò rỉ rồi đánh giá lại.
+1.2-|Trong CRISP-DM, phải đợi triển khai xong mới được đánh giá kết quả theo mục tiêu nghiệp vụ.|Pha đánh giá xem xét mục tiêu trước quyết định triển khai. Theo dõi sau đó vẫn cần thiết.
+1.3+|Dự báo số tiền một khách sẽ chi tháng sau trên thang liên tục là bài toán hồi quy.|Đại lượng đích là số tiền, sai khác về độ lớn mang ý nghĩa.
+1.3-|Đích là mã 0, 1, 2 tương ứng ba loại sản phẩm. Dùng mã số khiến dự đoán loại sản phẩm trở thành hồi quy.|Các số chỉ mã hóa ba nhãn rời rạc. Dự đoán nhãn là phân lớp.
+1.3-|Tìm nhóm khách tương đồng mà chưa có nhãn nhóm là phân lớp vì cuối cùng mỗi khách nhận một mã nhóm.|Phân cụm tự tìm cấu trúc. Mã đầu ra không phải nhãn đã biết để huấn luyện.
+1.3+|Cùng dữ liệu điểm thi, dự báo điểm trên thang liên tục và dự báo đỗ hoặc trượt có thể cần hai loại mô hình khác nhau.|Đích đầu là số, đích sau là nhãn nhị phân. Biến đích quyết định dạng bài.
+1.3+|Có thể dùng nhãn chuyên gia chỉ để đánh giá phân cụm mà không đưa nhãn vào bước tạo cụm.|Đánh giá ngoài tách biệt với cách tạo phân hoạch.
+1.3-|Khi đặt trước k = 3, K-means đã được cung cấp nhãn lớp cho từng mẫu.|Số nhóm yêu cầu không cho biết mẫu nào thuộc nhóm nào.
+1.3-|Tìm các mặt hàng thường xuất hiện cùng nhau trong giỏ cần một cột nhãn đích cho mỗi giỏ.|Khai phá mẫu đồng xuất hiện dùng giao dịch, không cần nhãn dự đoán.
+1.3+|Dự đoán một thư thuộc loại rác hay thường từ thư đã gán nhãn là học có giám sát.|Nhãn đã biết đóng vai trò tín hiệu huấn luyện.
+1.4-|Một bảng có 800 dòng sản phẩm bán ra trong ngày thì ngày đó có đúng 800 đơn hàng.|Một đơn có thể sinh nhiều dòng. Cần đếm mã đơn phân biệt.
+1.4+|Nếu mỗi dòng là một đơn, trung bình giá trị đơn có thể khác trung bình tổng chi tiêu của mỗi khách.|Khách có thể đặt nhiều đơn. Tổng tiền có thể như nhau nhưng hai mẫu số khác nhau.
+1.4+|Trong dữ liệu theo dõi có hướng, số tài khoản một người theo dõi có thể khác số người theo dõi họ.|Bậc ra và bậc vào được tính từ hai chiều cạnh khác nhau.
+1.4-|Đảo thứ tự các lần đo nhịp tim giữ nguyên trung bình nên cũng bảo toàn xu hướng theo thời gian.|Dãy 1, 2, 3 và dãy đảo có cùng trung bình nhưng xu hướng ngược nhau.
+1.4-|Một khách mua A sáng và B chiều trong hai hóa đơn riêng. Theo đơn vị hóa đơn, khách này tạo một giao dịch chứa cả A và B.|Hai hóa đơn là hai giỏ riêng. Chỉ khi gộp theo khách mới thấy cả hai.
+1.4+|Một hóa đơn có ba dòng cùng mã sản phẩm X vẫn chỉ đóng góp một lần vào số hóa đơn chứa X.|Đang đếm sự có mặt theo hóa đơn, không đếm số lượng bán.
+1.4-|Khi mỗi khách có đúng một dòng trong bảng khách, nối với bảng nhiều đơn theo mã khách vẫn giữ đúng một dòng cho mỗi khách có đơn.|Quan hệ một–nhiều lặp dòng khách theo số đơn khớp.
+1.4+|Số dòng sau khi gộp giao dịch theo ngày có thể nhỏ hơn số giao dịch ban đầu.|Nhiều giao dịch cùng ngày được tổng hợp thành một dòng.
+1.1+|Một mẫu dự báo đúng trên dữ liệu lịch sử vẫn cần kiểm tra khả năng áp dụng cho khách hàng sắp tới.|Dữ liệu hoặc hành vi có thể thay đổi giữa hai thời kỳ.
+1.1-|Một quan hệ có tần suất cao đủ để chứng minh can thiệp vào thuộc tính thứ nhất sẽ làm thuộc tính thứ hai thay đổi.|Đồng xuất hiện có thể do một biến thứ ba, chưa chỉ ra quan hệ nhân quả.
+1.1+|Cùng một mẫu mua hàng có thể hữu ích cho bố trí quầy nhưng ít giá trị cho dự đoán gian lận.|Giá trị sử dụng phụ thuộc mục tiêu của người ra quyết định.
+1.1-|Tra cứu chính xác số điện thoại đã lưu của một khách theo mã là ví dụ phát hiện một quy luật mới trong dữ liệu.|Tra cứu trả lại bản ghi đã biết, chưa khái quát thành mẫu hay quy luật.
+1.6-|Muốn đo hiệu quả với khách hoàn toàn mới, chia ngẫu nhiên từng hóa đơn bảo đảm khách kiểm thử chưa xuất hiện trong huấn luyện.|Một người có nhiều hóa đơn có thể nằm ở cả hai tập. Cần tách theo khách.
+1.6+|Nếu mục tiêu là dự đoán tháng sau, đánh giá trên giai đoạn muộn hơn giai đoạn huấn luyện giúp mô phỏng chiều thời gian sử dụng.|Thông tin muộn không được dùng khi dự đoán thời điểm sớm hơn.
+1.6-|Xóa mã khách khỏi biến đầu vào đủ để hai bản sao của cùng một hồ sơ ở train và test trở thành hai quan sát độc lập.|Xóa mã không xóa thông tin trùng trong các thuộc tính khác.
+1.6+|Hai bản ghi của cùng một bệnh nhân có thể phụ thuộc nhau dù có mã lượt khám khác nhau.|Đơn vị độc lập có thể là bệnh nhân, không phải từng lượt khám.
+1.2-|Để giảm chi phí bỏ sót, chọn thuật toán trước khi xác định thế nào là một ca bỏ sót đã hoàn tất bước hiểu nghiệp vụ.|Cần định nghĩa biến đích và tiêu chí thành công trước khi đánh giá thuật toán.
+1.2+|Dự án chưa xây mô hình vẫn có thể phát hiện rằng dữ liệu hiện tại thiếu nhãn cần thiết cho mục tiêu phân lớp.|Kiểm tra dữ liệu và đối chiếu yêu cầu có thể phát hiện khoảng trống này từ sớm.
+1.3+|Dự báo lượng mưa bằng milimét và dự báo ngày mai có mưa hay không có thể dùng cùng tập thuộc tính đầu vào.|Dữ liệu đầu vào có thể giống nhau dù dạng đầu ra khác nhau.
+1.3-|Vì tên KNN và K-means đều có K, hai tham số này cùng chỉ số nhóm cần tìm.|KNN dùng số láng giềng. K-means dùng số cụm.
+1.1-|Một quy luật mới với người phân tích đương nhiên đúng trên tổng thể nếu nó khớp mọi dòng trong mẫu nhỏ.|Khớp mẫu nhỏ có thể do ngẫu nhiên hoặc chọn mẫu lệch. Cần đánh giá trên dữ liệu khác.
+1.4+|Đếm khách phân biệt đã mua trong tuần có thể cho kết quả nhỏ hơn tổng số khách phân biệt của từng ngày.|Một khách quay lại nhiều ngày sẽ bị đếm nhiều lần khi cộng theo ngày.
+1.6+|Một lần chia tập có thể giữ đúng tỷ lệ lớp mà vẫn để cùng khách xuất hiện ở hai phía.|Phân tầng theo nhãn và chia theo nhóm giải quyết hai vấn đề riêng.
+1.2-|Khi đã bàn giao mô hình, theo dõi sự thay đổi của dữ liệu đầu vào nằm ngoài mọi hoạt động triển khai CRISP-DM.|Kế hoạch giám sát và bảo trì là một phần của triển khai.

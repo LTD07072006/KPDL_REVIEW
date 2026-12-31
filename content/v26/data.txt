@@ -1,0 +1,40 @@
+2.1-|Mã bưu chính gồm toàn chữ số nên lấy trung bình các mã cho vị trí trung tâm địa lý.|Mã là định danh. Không có quan hệ khoảng cách địa lý từ phép trừ mã.
+2.1+|Đổi từ độ C sang Kelvin giữ nguyên chênh lệch nhiệt độ giữa hai ngày.|Cùng cộng 273,15 nên hiệu không đổi.
+2.1-|Mã hóa nhẹ, vừa, nặng lần lượt bằng 1, 2, 3 chứng minh hai bước tăng có cùng mức độ đau.|Thứ tự không xác định khoảng cách giữa các mức.
+2.1+|Đổi cân nặng từ kg sang gam không làm thay đổi tỷ số hai cân nặng dương.|Cùng nhân với 1.000 nên hệ số triệt tiêu.
+2.3+|Trong dãy 1, 2, 2, 8, 9, thay 9 bằng 90 giữ nguyên trung vị.|Vị trí thứ ba vẫn là 2 sau khi sắp xếp.
+2.3-|Dãy 2, 2, 5, 5, 9 có một mốt duy nhất bằng 5.|Cả 2 và 5 đều có tần số lớn nhất là 2.
+2.3+|Giữ nguyên hai cực trị của một dãy thì midrange không đổi dù thay các giá trị ở giữa.|Midrange chỉ dùng nửa tổng của min và max.
+2.3-|Hai lớp có 10 và 30 người, trung bình lần lượt là 6 và 8. Trung bình chung là 7.|Phải tính theo sĩ số. Tổng điểm 300 chia 40 được 7,5.
+2.3-|Với Q1 = 4 và Q3 = 10, điểm 19 là ngoại lai trên theo quy tắc vượt rào 1,5 IQR.|Rào trên là 10 + 1,5 × 6 = 19. Bằng rào chưa vượt rào.
+2.3+|Nếu rào trên là 20 và hai quan sát lớn nhất là 17, 23 thì râu trên kiểu Tukey kết thúc ở 17.|Lấy giá trị quan sát lớn nhất không vượt rào, không vẽ tới chính rào.
+2.8-|Cùng một dãy hữu hạn thì mọi quy ước nội suy phân vị cho cùng Q1.|Với 0, 10, 20, 30, nội suy ở vị trí 1,75 cho 7,5 còn lấy phần tử dưới cho 0.
+2.8+|Cộng 7 vào từng giá trị giữ nguyên IQR khi dùng cùng quy ước phân vị dựa trên vị trí.|Q1 và Q3 cùng tăng 7 nên hiệu không đổi.
+2.6+|Nếu cả hai biến có phương sai dương và Y = 7 − 2X thì Pearson bằng −1.|Hai biến liên hệ tuyến tính chính xác với hệ số góc âm.
+2.6-|Khi X không đổi trên mọi dòng, hệ số Pearson giữa X và Y bằng 0.|Độ lệch chuẩn X bằng 0 làm mẫu số bằng 0. Hệ số không xác định.
+2.6-|Với X nhận đều −1, 0, 1 và Y = X², Pearson bằng 0 chứng tỏ hai biến độc lập.|Y được xác định từ X. Hai tích trái dấu triệt tiêu chỉ làm mất tương quan tuyến tính.
+2.7+|Với dữ liệu dương có hạng biến thiên, thay X bằng ln(X) giữ hệ số Spearman với Y nếu hệ số ban đầu xác định.|Logarit tăng nghiêm ngặt, bảo toàn thứ tự và các nhóm đồng hạng.
+2.7-|Xếp tăng 3, 5, 5, 9 theo hạng trung bình thì cả hai số 5 cùng nhận hạng 2.|Chúng chiếm vị trí 2 và 3 nên mỗi số nhận hạng 2,5.
+2.7+|Bảng chéo có tổng hàng 20, tổng cột 30 và tổng chung 100. Dưới giả thuyết độc lập, ô giao có tần số kỳ vọng 6.|Áp dụng 20 × 30 / 100, không dùng số quan sát ở ô giao.
+2.7+|Trong kiểm định χ² Pearson không hiệu chỉnh, hai ô có cùng độ lệch tuyệt đối khác 0 thì ô có kỳ vọng dương nhỏ hơn đóng góp nhiều hơn.|Mỗi số hạng bằng bình phương độ lệch chia kỳ vọng.
+2.7-|Không bác bỏ độc lập ở mức 5% đồng nghĩa đã chứng minh hai biến độc lập.|Dữ liệu chưa đủ để bác bỏ. Cỡ mẫu nhỏ có thể làm kiểm định thiếu lực.
+3.1+|Trung bình các số đã biết là 12. Điền mọi ô thiếu bằng 12 giữ trung bình cột ở 12.|Mỗi giá trị thêm bằng trung bình hiện tại nên trung bình không đổi.
+3.1-|Điền một ô bằng trung bình ba số 1, 2, 3 giữ nguyên phương sai tổng thể của cột.|Tổng bình phương độ lệch vẫn là 2 nhưng mẫu số tăng từ 3 lên 4.
+3.1-|Khi phân lớp hồ sơ mới chưa có nhãn, có thể dùng trung bình của lớp thật để điền thiếu ngay lúc dự đoán.|Chưa biết lớp thật khi dự đoán. Cách này dùng chính thông tin cần dự báo.
+3.1+|Một phần dư hồi quy rất lớn là lý do kiểm tra bản ghi, kể cả khi giá trị đích nằm trong miền hợp lệ.|Sai lệch có thể chỉ lộ ra khi xét quan hệ với các biến còn lại.
+3.2-|Hai nguồn đều đặt tên cột là “giá” nên có thể nối dọc rồi lấy trung bình trước khi kiểm tra đơn vị.|Cùng tên vẫn có thể khác tiền tệ hoặc đơn vị tính. Cần đồng nhất trước.
+3.2+|Nếu bảng danh mục có hai dòng cùng khóa, nối với bảng đơn hàng có thể làm tăng tổng doanh thu tính theo dòng.|Một đơn khớp hai dòng danh mục sẽ bị cộng hai lần.
+3.3+|Mã hóa one-hot đầy đủ một thuộc tính có bốn giá trị đã biết tạo bốn cột nhị phân.|Mỗi giá trị có một cột riêng khi không bỏ cột tham chiếu.
+3.3-|Chia khoảng [0, 100] thành bốn thùng đồng độ rộng bảo đảm mỗi thùng nhận 25% số mẫu.|Độ rộng mỗi thùng là 25, số điểm còn phụ thuộc phân bố.
+3.3+|Làm mịn bằng trung bình của từng thùng giữ tổng toàn bộ dãy nếu không làm tròn.|Mỗi thùng có n giá trị mới bằng tổng cũ chia n. Tổng từng thùng được giữ.
+3.3-|Trong thùng 1, 5, 8, làm mịn theo biên gần nhất thay 5 bằng 1.|Khoảng cách tới 1 là 4, tới 8 là 3 nên thay bằng 8.
+3.3-|Chia đồng số lượng thì hai thùng liên tiếp phải có cùng độ rộng.|Dữ liệu dày và thưa có thể cần khoảng rất khác nhau để chứa cùng số mẫu.
+3.4+|Dùng cùng μ và σ dương, hai điểm đối xứng qua μ có z-score đối nhau.|Hai tử số trái dấu và cùng trị tuyệt đối, mẫu số giống nhau.
+3.4-|Giá trị có z-score −2 nằm cao hơn trung bình hai độ lệch chuẩn.|Dấu âm chỉ giá trị thấp hơn trung bình. Giá trị gốc bằng μ − 2σ.
+3.7+|Với min và max huấn luyện là 10 và 20, điểm mới 25 nhận 1,5 khi chuẩn hóa về [0,1] mà không cắt ngưỡng.|Tính (25 − 10)/(20 − 10). Điểm mới có thể nằm ngoài miền huấn luyện.
+3.4+|Nhân riêng một tọa độ với 100 có thể thay đổi láng giềng gần nhất theo Euclid.|So từ gốc tới (1,0) và (0,2). Nhân tọa độ đầu với 100 đảo thứ tự.
+3.5-|Giữ hai thành phần chính đầu tiên bảo đảm tách hai lớp tốt nhất theo nhãn.|PCA tối đa hóa phương sai theo hướng chiếu, không dùng nhãn để tối ưu phân lớp.
+3.6+|Rút có hoàn lại n lần từ n dòng có thể để một dòng không được chọn lần nào khi n lớn hơn 1.|Một dòng có thể lặp lại và chiếm lượt của dòng khác.
+3.6-|Mẫu phân tầng tỷ lệ trên hai tầng cỡ 90 và 10 phải lấy cùng số người từ mỗi tầng.|Phân bổ tỷ lệ giữ tỷ số 9 trên 1 nếu cỡ mẫu cho phép.
+2.2+|Hoán vị dòng một bảng quan sát độc lập giữ nguyên tập giá trị mỗi cột nhưng hoán vị thứ tự trong chuỗi có thể làm mất thông tin.|Dữ liệu chuỗi dùng quan hệ trước sau giữa các quan sát.
+3.1-|Hai tập train và test không trùng dòng nên dùng trung vị của cả hai để điền train vẫn là đánh giá độc lập.|Thông tin phân bố test đã đi vào bước chuẩn bị train dù các dòng khác nhau.

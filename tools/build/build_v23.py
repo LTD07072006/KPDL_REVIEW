@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 import build_v22 as prior
-import worked, bank, v25
+import worked, bank, v25, final26
 
 base = prior.base
 
@@ -69,6 +69,7 @@ def build():
             page = bank.integrate(page, name)
             if name == 'index.html':
                 page = v25.integrate(page, bank.update)
+                page = final26.integrate(page, base.replace)
             (out/name).write_bytes(page.encode())
         else:
             (out/name).write_bytes((site/name).read_bytes())

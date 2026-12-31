@@ -92,3 +92,12 @@ Bỏ vấn đáp khỏi gói V23. [Hướng dẫn và giới hạn](reports/v23/
 - P44. 15 dạng theo 9 nhóm phần I đề cương, kèm 45 bước, thay dữ kiện và liên kết sang bài có chấm.
 - P45. Bổ sung Naive Bayes và luật kết hợp. Tổng cộng 10 mô phỏng, 30 bộ dữ kiện, 326 cấu hình tham số.
 - Nghiệm thu. [660 lượt trên Chrome](reports/v25/EXAMS.md), [1.980 đề với ba seed](reports/v25/draws.json), 13.550 phép kiểm chấm điểm. Chạy lại bằng các lệnh CI và các bài Playwright study25.py, compat24.py, review23.py, exams.py, worked.py, focus22.py, theory21.py, visual17.py, sim17.py, ui.py trên dist-v23.
+
+
+## V26 · 31/12/2026
+
+- Research V26 đối chiếu 23 PDF, 4.866 trang, slide, Markdown chiến thuật và mã V25. Thông báo mới ngày 31/12 được ưu tiên cho hình thức thi giấy, bài số, chọn một và Đúng/Sai. Chưa có ma trận số câu hoặc biểu điểm chính thức.
+- Thêm 160 nhận định Đúng/Sai, chia đều 40 câu cho bốn nhóm kiến thức theo thông báo. Mỗi nhận định có khóa, giải thích và mục lý thuyết. Nguồn và giới hạn ở [reports/v26/RESEARCH.md](reports/v26/RESEARCH.md).
+- Thêm 8 đề giấy CK01–CK08. Mặc định mỗi đề có 11 bài số, 16 câu chọn một, 20 nhận định Đúng/Sai. Có màn hình đề, phiếu trả lời, đáp án và lời giải tách riêng. Có thể đổi số lượng bằng biểu mẫu khi cô công bố ma trận.
+- Thêm ôn cấp tốc 12 câu gồm 3 bài số, 4 câu chọn một, 5 nhận định. Thêm lọc Đúng/Sai theo 4 nhóm và 4 bộ mỗi nhóm.
+- Bản in đề không chứa đáp án hoặc lời giải. Kiểm thử Playwright đã kiểm tra màn hình 360/1280 px và PDF 8 × 4 chế độ.

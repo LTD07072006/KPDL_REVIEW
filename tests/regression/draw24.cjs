@@ -55,4 +55,4 @@ for(const seed of [3209,3210,3211])for(const hard of [false,true]){
  report.push(row)
 }
 assert(report.every(r=>!r.missing.length&&r.overlap[2]===0))
-fs.writeFileSync('reports/v25/draws.json',JSON.stringify(report,null,2)+'\n')
+fs.writeFileSync('reports/v26/draws.json',JSON.stringify(report,null,2)+'\n')
